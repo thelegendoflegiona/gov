@@ -86,7 +86,14 @@ export function requireRole(allowedRoles, opts) {
       }
 
       const adminData = adminSnap.data();
-      const role = adminData.role || "super-admin"; // mirrors adminRole()'s default in firestore.rules
+      const role = adminData.role;
+
+      // Fail closed: an admin doc with no role gets no access. Give every
+      // admins/{uid} doc an explicit role (e.g. "super-admin").
+      if (!role) {
+        denyAccess("This admin account has no role assigned.");
+        return;
+      }
 
       if (!allowedRoles.includes(role)) {
         denyAccess(`Role "${role}" is not authorized for this portal.`);
@@ -136,5 +143,5 @@ export async function getCurrentRole({ auth, db, doc, getDoc }) {
   if (!user) return null;
   const adminSnap = await getDoc(doc(db, "admins", user.uid));
   if (!adminSnap.exists()) return null;
-  return adminSnap.data().role || "super-admin";
+  return adminSnap.data().role || null;
 }

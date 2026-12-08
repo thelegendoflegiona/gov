@@ -190,7 +190,21 @@
   // Where to send the user back to after login. Both portals link here as
   // e.g. /gov/login/?redirect=%2Fisc%2F or /gov/login/?redirect=%2Fgov%2Fsystems%2Fdashboard%2F
   const params = new URLSearchParams(window.location.search);
-  const redirectPath = params.get("redirect") || "/gov/systems/dashboard/";
+  // Only allow same-site paths under /gov/ or /isc/. Anything else (an
+  // external URL, "//host", or a script: URL) falls back to the dashboard,
+  // so a crafted login link can't send an admin elsewhere or run code.
+  const DEFAULT_REDIRECT = "/gov/systems/dashboard/";
+  function safeRedirect(raw) {
+    if (!raw || !/^\/(gov|isc)(\/|$)/.test(raw) || raw.includes("\\")) return DEFAULT_REDIRECT;
+    try {
+      const u = new URL(raw, window.location.origin);
+      if (u.origin !== window.location.origin || !/^\/(gov|isc)(\/|$)/.test(u.pathname)) return DEFAULT_REDIRECT;
+      return u.pathname + u.search + u.hash;
+    } catch (_) {
+      return DEFAULT_REDIRECT;
+    }
+  }
+  const redirectPath = safeRedirect(params.get("redirect"));
 
   // Light UX touch: if we can tell from the redirect path which portal sent
   // the user here, say so. Not a security boundary — just a label.

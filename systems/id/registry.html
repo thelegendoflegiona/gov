@@ -280,7 +280,7 @@
         div.onclick=()=>{ inp.value=r.id.replace('THELOL-',''); lookupID(); window.scrollTo({top:0,behavior:'smooth'}); };
         const ts=r.ts.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
         const cfg=STATUS_CFG[r.status]||STATUS_CFG.active;
-        div.innerHTML=`<span class="recent-item-id">${r.id}</span><span class="recent-item-ts">${cfg.valText} · ${ts}</span>`;
+        div.innerHTML=`<span class="recent-item-id">${String(r.id).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}</span><span class="recent-item-ts">${cfg.valText} · ${ts}</span>`;
         list.appendChild(div);
       });
     }

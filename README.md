@@ -32,7 +32,6 @@ and module scripts are more reliable through a local server.
 /
   gov/
     index.html                         Main government landing page
-    ms-my.html                         Malay version of the landing page
     404.html                           Custom not-found page
     about/                             Portal explanation and pAIz widget
     assets/                            Shared CSS, images, stats.js, banner scripts
@@ -64,7 +63,7 @@ This is a static site, but some features depend on external services:
   at runtime only, never in source files or the repository.
 - External CDNs for fonts, Firebase SDK modules, and selected page assets.
 - pAIz chatbot engine hosted at
-  `https://faizzzlol.github.io/PaizCorp/paiz-engine.js` and shared across
+  `https://faizzzlol.github.io/paizcorp/assets/js/pAIz-engine.js` and shared across
   the ecosystem via CDN import; do not duplicate the knowledge base locally.
 
 The Firebase web config in frontend files is not a password by itself. The real
