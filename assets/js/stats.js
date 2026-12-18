@@ -86,7 +86,11 @@ function detectPage() {
   if (p.includes('/id/registry'))        return 'page_registry';
   if ((p.includes('/gov') && p.endsWith('/gov/')) || p.endsWith('/gov')) return 'page_gov_home';
   if (p.includes('/isc'))                return 'page_isc';
-  if (p.includes('/main'))               return 'page_main';
+  // The LoL hub / visitor guide now lives at the domain root
+  // (thelegendoflegiona.github.io repo): /, /explore/, /visit/, /about/,
+  // /pack/ — plus old /main/... links. Counted together as page_main.
+  const top = p.split('/')[1] || '';
+  if (['', 'index.html', 'main', 'explore', 'visit', 'about', 'pack'].includes(top)) return 'page_main';
   return 'page_other';
 }
 
