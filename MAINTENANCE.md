@@ -35,7 +35,7 @@ deviate without updating this document.
 
 | Position | Label | Path |
 |----------|-------|------|
-| 1 | HUB | /main/ |
+| 1 | HUB | / (thelegendoflegiona.github.io repo) |
 | 2 | GOVERNMENT | /gov/ |
 | 3 | CITIZENSHIP | /gov/systems/citizenship/ |
 | 4 | IDENTITY CARD | /gov/systems/id/ |
