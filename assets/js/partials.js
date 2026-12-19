@@ -1,7 +1,9 @@
 /**
  * partials.js
- * Loads the canonical topbar and footer from /gov/assets/partials/ so every
- * page stays in sync automatically instead of hand-copying the same markup.
+ * Marks the current page in the government bar, and (for any page that still
+ * has a placeholder div) loads the topbar/footer from /gov/assets/partials/.
+ * Pages now get both from Jekyll: {% include topbar.html %} and
+ * {% include footer.html %}, edited in gov/_includes/.
  *
  * IMPORTANT: the `.notice-banner` div is intentionally NOT part of the
  * fetched topbar partial — it stays as static markup on every page, right
@@ -67,8 +69,11 @@ function markActiveTopbarLink() {
 }
 
 (async function initPartials() {
-  const topbarLoaded = await loadPartial('/gov/assets/partials/topbar.html', 'topbar-placeholder');
-  if (topbarLoaded) markActiveTopbarLink();
+  // The topbar and footer are now built into each page by Jekyll
+  // (gov/_includes/). The fetch below only runs on a page that still has an
+  // old placeholder div, so nothing breaks while pages move over.
+  await loadPartial('/gov/assets/partials/topbar.html', 'topbar-placeholder');
+  markActiveTopbarLink();
 
   await loadPartial('/gov/assets/partials/footer.html', 'footer-placeholder');
 

@@ -35,12 +35,15 @@ deviate without updating this document.
 
 | Position | Label | Path |
 |----------|-------|------|
-| 1 | HUB | / (thelegendoflegiona.github.io repo) |
-| 2 | GOVERNMENT | /gov/ |
-| 3 | CITIZENSHIP | /gov/systems/citizenship/ |
-| 4 | IDENTITY CARD | /gov/systems/id/ |
-| 5 | ARCHIVES | /gov/systems/archives/ |
-| 6 | ISC | /isc/ |
+| 1 | GOVERNMENT | /gov/ |
+| 2 | CITIZENSHIP | /gov/systems/citizenship/ |
+| 3 | IDENTITY CARD | /gov/systems/id/ |
+| 4 | ARCHIVES | /gov/systems/archives/ |
+
+Links to the other sites (The LoL, ISC, Gallery, TL Railways, Paiz Corp) are in
+the shared **network bar** above the topbar. It is drawn on every page by
+`<script src="/brand/v1/network-bar.js"></script>` right after `<body>`, and its
+links are edited in the root repo (`_data/navigation.yml`), not here.
 
 All links omit `.html`. Do not add, remove, or reorder links without updating
 every page that uses the topbar.
@@ -55,9 +58,17 @@ every page that uses the topbar.
 
 ### Shared partials
 
-Topbar and footer markup live in `assets/partials/topbar.html` and
-`assets/partials/footer.html`, loaded by `assets/js/partials.js`. Edit the
-partial files, never hand-copy the markup into a page. Exceptions:
+Topbar and footer markup live in `_includes/topbar.html` and
+`_includes/footer.html`. GitHub Pages builds them into each page with Jekyll
+(`{% include topbar.html %}`), so they are in the HTML from the first paint (no
+jump). Every page therefore starts with an empty front matter block (`---` /
+`---`). `assets/js/partials.js` now only marks the current topbar link.
+`assets/partials/*.html` are generated from the includes so old URLs still
+work. Edit the include files, never hand-copy the markup into a page.
+
+Every page also loads the shared design kit: `/brand/v1/lol.css` (before
+`style.css`), `data-lol-register="state"` on `<body>`, and a
+`<div data-lol-footer></div>` for the shared last line of the footer. Exceptions:
 `systems/id/registry.html` and `systems/id/id-card.html` keep a
 task-specific footer (Quick Verify / My ID Card links) instead of the
 canonical one — intentional, not drift. `systems/dashboard/index.html` uses
@@ -69,9 +80,8 @@ Playfair Display, DM Mono, Outfit — loaded via CDN. Do not substitute.
 
 ### Colours
 
-Gold accent: `#C9A84C` (`var(--gold)`). Pure dark backgrounds. The ISC portal
-uses its own gold `#c6a664` within the classified terminal aesthetic — do not
-mix the two palettes across portals. `systems/dashboard/index.html` links
+Gold accent: `#c8962a` (`var(--gold)`), the one national gold from `/brand/v1/lol.css`. Pure dark backgrounds. The ISC portal
+uses the same gold. `systems/dashboard/index.html` links
 the shared stylesheet and only keeps local `:root` tokens that have no exact
 canonical equivalent (dashboard-only shades, or shades that differ from the
 canonical value on purpose) — don't reintroduce a duplicate `--gold`,

@@ -1,3 +1,6 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/brand/v1/lol.css">
 <link rel="stylesheet" href="/gov/assets/css/style.css">
 
 <style>
@@ -30,7 +34,7 @@
   .login-card {
     width: 100%;
     max-width: 400px;
-    border: 1px solid rgba(201, 168, 76, 0.25);
+    border: 1px solid rgba(200,150,42, 0.25);
     background: rgba(255, 255, 255, 0.02);
     border-radius: 10px;
     padding: 2.5rem 2rem;
@@ -41,7 +45,7 @@
     font-size: 0.7rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: var(--gold, #C9A84C);
+    color: var(--gold, #c8962a);
     text-align: center;
     margin-bottom: 0.5rem;
   }
@@ -90,15 +94,15 @@
 
   .login-field input:focus {
     outline: none;
-    border-color: var(--gold, #C9A84C);
+    border-color: var(--gold, #c8962a);
   }
 
   .login-submit {
     width: 100%;
     padding: 0.75rem;
     border-radius: 6px;
-    border: 1px solid var(--gold, #C9A84C);
-    background: var(--gold, #C9A84C);
+    border: 1px solid var(--gold, #c8962a);
+    background: var(--gold, #c8962a);
     color: #14110a;
     font-family: var(--fb, 'Outfit', sans-serif);
     font-weight: 600;
@@ -133,7 +137,8 @@
   }
 </style>
 </head>
-<body class="login-page">
+<body class="login-page" data-lol-register="state">
+  <script src="/brand/v1/network-bar.js" data-fixed></script>
 
 <main class="login-card">
   <p class="login-card__eyebrow">The Legend of Legiona</p>
