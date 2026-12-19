@@ -325,7 +325,7 @@ Built and maintained by <strong>Faiz4224</strong> under Paiz® Corp's digital in
 <strong>Hosting:</strong> GitHub Pages — free, fast, and reliable.<br><br>
 <strong>Design system:</strong><br>
 • Pure dark backgrounds<br>
-• Gold (<code>#C9A84C</code>) as the sole accent colour<br>
+• Gold (<code>#c8962a</code>) as the sole accent colour<br>
 • Single-pixel borders throughout<br>
 • Fonts: Playfair Display (headings), DM Mono (technical), Outfit (body)<br><br>
 <strong>pAIz</strong> is a local knowledge base with intent matching — no external API, no data sent anywhere, instant responses.`,

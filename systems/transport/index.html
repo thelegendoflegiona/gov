@@ -1,3 +1,6 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +23,7 @@
   <meta name="twitter:description" content="Ministry of Transport of The Legend of Legiona — rail, roads, and national transit infrastructure, including the TLSRL railway." />
   <meta name="twitter:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
   <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
-  <meta name="theme-color" content="#C9A84C" />
+  <meta name="theme-color" content="#c8962a" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style"
@@ -30,6 +33,7 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
   </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
   <link rel="stylesheet" href="/gov/assets/css/style.css">
   <style>
     /* ── MOT-SPECIFIC STYLES ── */
@@ -83,7 +87,7 @@
       overflow: hidden;
       margin-top: 2.5rem;
     }
-    .operator-card:hover { border-color: rgba(201,168,76,0.2); }
+    .operator-card:hover { border-color: rgba(200,150,42,0.2); }
     .operator-card::before {
       content: 'TLR';
       position: absolute;
@@ -329,7 +333,7 @@
       align-self: flex-start;
     }
     .policy-status.active  { border-color: rgba(52,160,106,.35);  color: #34a06a; }
-    .policy-status.pending { border-color: rgba(201,168,76,.35);  color: var(--gold); }
+    .policy-status.pending { border-color: rgba(200,150,42,.35);  color: var(--gold); }
     .policy-link {
       font-family: 'DM Mono', monospace;
       font-size: 0.46rem;
@@ -337,11 +341,11 @@
       color: var(--gold);
       text-decoration: none;
       align-self: flex-start;
-      border-bottom: 1px solid rgba(201,168,76,0.25);
+      border-bottom: 1px solid rgba(200,150,42,0.25);
       padding-bottom: 1px;
       transition: border-color 0.2s;
     }
-    .policy-link:hover { border-color: rgba(201,168,76,0.6); }
+    .policy-link:hover { border-color: rgba(200,150,42,0.6); }
 
     /* Layout helpers */
     .mot-wrap    { max-width: 1200px; margin: 0 auto; padding: 5rem 5%; }
@@ -396,11 +400,11 @@
       letter-spacing: 2px;
       color: var(--gold);
       text-decoration: none;
-      border-bottom: 1px solid rgba(201,168,76,0.3);
+      border-bottom: 1px solid rgba(200,150,42,0.3);
       padding-bottom: 2px;
       transition: border-color 0.2s;
     }
-    .archive-cta a:hover { border-color: rgba(201,168,76,0.7); }
+    .archive-cta a:hover { border-color: rgba(200,150,42,0.7); }
 
     /* Responsive */
     @media (max-width: 1000px) {
@@ -417,10 +421,11 @@
     }
   </style>
 </head>
-<body>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
 
   <!-- TOPBAR (loaded from assets/partials/topbar.html) -->
-  <div id="topbar-placeholder"></div>
+  {% include topbar.html %}
 
   <!-- NOTICE BANNER -->
   <div class="notice-banner"></div>
@@ -672,7 +677,7 @@
   </div>
 
   <!-- FOOTER (loaded from assets/partials/footer.html) -->
-  <div id="footer-placeholder"></div>
+  {% include footer.html %}
 
   <script src="/gov/assets/js/script.js" defer></script>
   <script type="module" src="/gov/assets/js/stats.js"></script>

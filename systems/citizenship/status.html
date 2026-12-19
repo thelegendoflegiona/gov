@@ -1,3 +1,6 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,13 +18,15 @@
     <link rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
   </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
   <link rel="stylesheet" href="/gov/assets/css/style.css">
 </head>
-<body>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
 
   <!-- TOPBAR -- loaded from /gov/assets/partials/topbar.html by partials.js.
        Edit the topbar in that shared file, never here. -->
-  <div id="topbar-placeholder"></div>
+  {% include topbar.html %}
 
   <!-- NOTICE BANNER — sitewide admin announcements -->
   <div class="notice-banner"></div>
@@ -385,5 +390,6 @@
     window._fbReady    = true;
   </script>
   <script type="module" src="/gov/assets/js/stats.js"></script>
+  <div data-lol-footer></div>
 </body>
 </html>
