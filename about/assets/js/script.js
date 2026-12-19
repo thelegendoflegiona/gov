@@ -50,20 +50,20 @@ All three are signatories of the <a href="https://drive.google.com/file/d/1yzijC
 
   history: {
     text: `The Legend of Legiona's history spans several distinct eras:<br><br>
-<strong>The Sus Era (24 Dec 2021)</strong> — Founded as a WhatsApp group by Faiz4224, ItzDynozz, and Imii Kun under the name "The Sus". EhekSquad (led by PhoenixAiman, PandaPutih, Kagee) joined but held no formal status, later departing independently.<br><br>
-<strong>Renaming &amp; Expansion (Late 2021)</strong> — Renamed to "The Legend of Legiona" later that same year and rapidly became the most advanced nation in Skyxion.<br><br>
-<strong>First Election (6 May 2023)</strong> — UltraX2020 and the PHRTL party won The LoL's first democratic election, becoming the 2nd President.<br><br>
-<strong>Crisis Era (2023)</strong> — Internal strife: The LoL City sign was bombed, the TLCC was attacked with TNT. UltraX2020 eventually resigned, returning power to Faiz4224.<br><br>
-<strong>Rebuilding (Nov 2023)</strong> — Faiz4224 resumed leadership. TLIO (now ISC) was established. Infrastructure expanded.<br><br>
+<strong>Founding (24 Dec 2021)</strong> — Faiz4224 opened the group "The Legend Of Legiona" with ItzDynozz and Imii Kun, succeeding their Neverland-era squad "The Sus". EhekSquad (led by PhoenixAiman, PandaPutih, Kagee) joined but held no formal status, later departing independently.<br><br>
+<strong>Reborn (22 Feb 2023)</strong> — Relaunched as "The Legend of Legiona Reborn" on Skyxion; Faiz4224 led the first government from March 2023.<br><br>
+<strong>First Election (6–7 May 2023)</strong> — UltraX2020 and the PHRTL party won The LoL's first democratic election, becoming the 2nd President.<br><br>
+<strong>Crisis Era (10–15 May 2023)</strong> — Internal strife: The LoL City sign was bombed, the TLCC was attacked with TNT. On 15 May 2023 UltraX2020 dissolved the government and returned power to the people.<br><br>
+<strong>Rebuilding (Nov 2023 – Jun 2024)</strong> — Faiz4224 resumed leadership. TLIO (now ISC) was established on 8 Nov 2023, the TLSRL was finished on 20 Feb 2024 and The LoL became a Republic on 9 Jun 2024.<br><br>
 <strong>Kawaiisho: Season 3 (Current)</strong> — TLIO reborn as the ISC, full citizenship system live, National ID Portal launched.<br><br>
 <a href="/gov/#history">→ Full timeline on Government Home</a>`,
     chips: ['The first election', 'UltraX2020 crisis', 'What is the ISC?', 'Current era']
   },
 
   election: {
-    text: `The LoL's <strong>first democratic election</strong> was held on <strong>6 May 2023</strong>.<br><br>
-<strong>UltraX2020</strong>, running under the <strong>Parti Harapan Rakyat The LoL (PHRTL)</strong>, won and became the <strong>2nd President</strong> of The Legend of Legiona — a significant milestone in The LoL's democratic governance.<br><br>
-His presidency later descended into crisis: internal strife, the bombing of The LoL City sign, and a TNT attack on the TLCC Twin Towers. UltraX2020 resigned, returning power to <strong>Faiz4224</strong>.`,
+    text: `The LoL's <strong>first democratic election</strong> was held by online vote on <strong>6–7 May 2023</strong>, with the result announced on 7 May.<br><br>
+<strong>UltraX2020</strong>, running under the <strong>Parti Pakatan Harapan Rakyat The LoL (PHRTL)</strong>, won and became the <strong>2nd President</strong> of The Legend of Legiona — a significant milestone in The LoL's democratic governance.<br><br>
+His presidency later descended into crisis: internal strife, the bombing of The LoL City sign, and a TNT attack on the TLCC Twin Towers. On 15 May 2023 UltraX2020 dissolved the government and returned power to the people, and <strong>Faiz4224</strong> led the rebuilding.`,
     chips: ['UltraX2020 crisis', 'Who is Faiz4224?', 'The LoL history', 'Government departments']
   },
 
@@ -73,7 +73,7 @@ During his presidency, significant internal strife emerged. Key events included:
 • The <strong>bombing of The LoL City sign</strong><br>
 • A <strong>TNT attack on the TLCC Twin Towers</strong> — The LoL's most iconic landmark<br>
 • Political conflict that fractured governance<br><br>
-UltraX2020 ultimately resigned. Power returned to <strong>Faiz4224</strong>, who led the post-chaos rebuilding phase — restoring the TLCC and establishing TLIO (now the ISC) to prevent future threats.`,
+On 15 May 2023 UltraX2020 dissolved the government and returned power to the people. <strong>Faiz4224</strong>, as founder, led the post-chaos rebuilding phase — restoring the TLCC and establishing TLIO (now the ISC) to prevent future threats.`,
     chips: ['What is the ISC?', 'TLCC Twin Towers', 'The LoL history', 'Rebuilding era']
   },
 
