@@ -190,7 +190,7 @@ The Office of the President holds the <strong>unconditional right</strong> to re
 • Conduct deemed unbecoming of a citizen<br>
 • Any act threatening The LoL's stability, reputation, or integrity<br><br>
 Citizens may appeal in writing to The Black House — the President's decision is final.<br><br>
-<a href="https://drive.google.com/file/d/1lQoYuyexc5gcOgYhUsX7N6rU3wEJxX7_/view" target="_blank">→ Read the Ordinance (PDF)</a>`,
+<a href="https://drive.google.com/file/d/1lQoYuyexc5gcOgYhUsQ7N6rU3wEJxX7_/view" target="_blank">→ Read the Ordinance (PDF)</a>`,
     chips: ['Citizen rights', 'Citizenship Act', 'Apply for citizenship', 'Legal Archive']
   },
 
