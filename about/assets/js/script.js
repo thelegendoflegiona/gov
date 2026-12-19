@@ -250,7 +250,7 @@ The full document is pending upload to the <a href="/gov/systems/archives/">Lega
 
   megaprojects: {
     text: `The LoL's national megaprojects stand as proof of what a united people can build:<br><br>
-<strong>TLSRL</strong> — The LoL–Spawn Railway Link. 4,800+ block railway. ~10 min travel time. Operated by TL Railways under Paiz® Corp.<br><br>
+<strong>TLSRL</strong> — The LoL–Spawn Railway Link. 4,800+-block route, 3,066 blocks built. ~10 min travel time. Operated by TL Railways under Paiz® Corp.<br><br>
 <strong>TLCC Twin Towers</strong> — The most iconic landmark in The LoL City. Attacked with TNT during the UltraX2020 crisis, fully restored.<br><br>
 <strong>National Farm Complex</strong> — Iron Farm, Totem Farm, and Gold Farm — all operational.<br><br>
 <strong>Paiz® Corp</strong> — The national conglomerate behind construction and transport infrastructure.<br><br>
@@ -260,7 +260,7 @@ The full document is pending upload to the <a href="/gov/systems/archives/">Lega
 
   tlsrl: {
     text: `The <strong>TLSRL (The LoL–Spawn Railway Link)</strong> is The LoL's crown jewel infrastructure project.<br><br>
-• <strong>4,800+ blocks</strong> in length<br>
+• <strong>4,800+ blocks</strong> on the full route, <strong>3,066</strong> built so far (Phases 1 and 2)<br>
 • <strong>~10 minutes</strong> travel time from The LoL to Spawn<br>
 • Operated by <strong>TL Railways</strong>, a subsidiary of Paiz® Corp<br>
 • Multiple service types: regular, express, and cargo<br><br>
