@@ -339,7 +339,7 @@ Built and maintained by <strong>Faiz4224</strong> under Paiz® Corp's digital in
 <a href="/gov/systems/archives/">→ Legal Archive</a> — All official sovereign documents<br>
 <a href="/isc/">→ ISC Portal</a> — Intelligence &amp; national security agency<br>
 <a href="/gov/systems/id/">→ National ID Portal</a> — NIS, ID card, citizen registry<br>
-<a href="/main/">→ The LoL Main Site</a> — National homepage<br>
+<a href="/">→ The LoL Main Site</a> — National homepage<br>
 <a href="/gov/about/">→ About This Portal</a> — Purpose, credits, and pAIz`,
     chips: ['Citizenship Portal', 'Legal Archive', 'ISC Portal', 'Government home']
   },
