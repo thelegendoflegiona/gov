@@ -176,14 +176,14 @@ Key behaviors to preserve when editing:
 
 ### Update pAIz Chatbot
 
-The pAIz chatbot logic lives in `paiz-engine.js` on the Paiz Corp site:
+The pAIz chatbot logic lives in `assets/js/pAIz-engine.js` in the faizzzlol/paizcorp repo:
 
 ```text
-https://faizzzlol.github.io/PaizCorp/paiz-engine.js
+https://faizzzlol.github.io/paizcorp/assets/js/pAIz-engine.js
 ```
 
 Other sites import it via this CDN URL. Do not duplicate the knowledge base
-locally. When updating chatbot knowledge, edit `paiz-engine.js` in the Paiz
+locally. When updating chatbot knowledge, edit `assets/js/pAIz-engine.js` in the Paiz
 Corp repository only — the change propagates to all sites on next load.
 
 ---

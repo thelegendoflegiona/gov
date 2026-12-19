@@ -1262,7 +1262,7 @@
         <div class="preview-modal-ref" id="previewModalTitle">—</div>
       </div>
       <div class="preview-modal-actions">
-        <a class="preview-open-link" id="previewOpenLink" href="#" target="_blank">Open Full Page ↗</a>
+        <a class="preview-open-link" id="previewOpenLink" href="#" target="_blank" rel="noopener noreferrer">Open Full Page ↗</a>
         <button class="modal-close" onclick="closeIDPreview()">CLOSE ×</button>
       </div>
     </div>
@@ -1325,6 +1325,11 @@
 
 <!-- ═══ MAIN SCRIPT ═══ -->
 <script>
+/* HTML-escape any value before it goes into innerHTML. Applicant and
+   citizen fields come from public form submissions, so never trust them. */
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+/* Safe string argument for an inline onclick="fn(...)" handler. */
+function jsArg(v){return esc(JSON.stringify(String(v??'')));}
 
 /* ════════════════════════════════
    AUTH
@@ -1547,7 +1552,7 @@ function renderLog() {
   if (!el) return;
   if (!actLog.length) { el.innerHTML = '<div class="dash-empty">// No activity this session</div>'; return; }
   el.innerHTML = actLog.slice(0,14).map(l =>
-    `<div class="log-row"><span class="log-ts">${l.ts}</span><span class="log-msg ${l.type}">${l.msg}</span></div>`
+    `<div class="log-row"><span class="log-ts">${esc(l.ts)}</span><span class="log-msg ${esc(l.type)}">${esc(l.msg)}</span></div>`
   ).join('');
 }
 
@@ -1599,10 +1604,10 @@ async function loadDashboard() {
     else {
       pendingList.sort((a,b) => (a.submitted||'').localeCompare(b.submitted||''));
       pEl.innerHTML = pendingList.slice(0,8).map(a =>
-        `<div class="dash-row" onclick="openFromDash('${a.ref||a.id}')">
-          <span class="dash-row-ref">${a.ref||a.id}</span>
-          <span class="dash-row-name">${a.ign||'—'}</span>
-          <span class="dash-row-date">${a.submitted||'—'}</span>
+        `<div class="dash-row" onclick="openFromDash(${jsArg(a.ref||a.id)})">
+          <span class="dash-row-ref">${esc(a.ref||a.id)}</span>
+          <span class="dash-row-name">${esc(a.ign||'—')}</span>
+          <span class="dash-row-date">${esc(a.submitted||'—')}</span>
         </div>`
       ).join('');
     }
@@ -1630,10 +1635,10 @@ async function loadDashboard() {
     else {
       rEl.innerHTML = recentCits.slice(0,6).map(c =>
         `<div class="dash-row" style="cursor:default">
-          <div class="mc-avatar mc-avatar-xs" data-mc-row data-mc-username="${(c.username||'').replace(/"/g,'&quot;')}" data-mc-platform="${c.platform||'java'}" style="margin-right:8px;"><img class="mc-avatar-img" alt=""><span class="mc-avatar-ph">${(c.username||'?')[0]}</span></div>
-          <span class="dash-row-id">${c.id}</span>
-          <span class="dash-row-name">${c.username||'—'}</span>
-          <span class="dash-row-date">${c.issuedDate||'—'}</span>
+          <div class="mc-avatar mc-avatar-xs" data-mc-row data-mc-username="${esc(c.username||'')}" data-mc-platform="${esc(c.platform||'java')}" style="margin-right:8px;"><img class="mc-avatar-img" alt=""><span class="mc-avatar-ph">${esc((c.username||'?')[0])}</span></div>
+          <span class="dash-row-id">${esc(c.id)}</span>
+          <span class="dash-row-name">${esc(c.username||'—')}</span>
+          <span class="dash-row-date">${esc(c.issuedDate||'—')}</span>
         </div>`
       ).join('');
       rEl.querySelectorAll('[data-mc-row]').forEach(el => mcSetAvatar(el, el.dataset.mcUsername, el.dataset.mcPlatform));
@@ -1709,26 +1714,26 @@ function filterApps() {
     const ref=a.ref||a._id, status=(a.status||'pending').toLowerCase(), type=a.type==='renew'?'Renewal':'New';
     const nisId=a.thelol_id||'';
     const checked = selectedApps.has(ref) ? 'checked' : '';
-    let actions=`<button class="act-pill view" onclick="openReviewModal('${ref}')">Review</button>`;
+    let actions=`<button class="act-pill view" onclick="openReviewModal(${jsArg(ref)})">Review</button>`;
     if (status==='pending') {
-      actions+=`<button class="act-pill review" onclick="quickAppStatus('${ref}','under_review')">→ Review</button>`;
-      actions+=`<button class="act-pill approve" onclick="openReviewModal('${ref}')">Approve</button>`;
-      actions+=`<button class="act-pill reject" onclick="quickAppStatus('${ref}','rejected')">Reject</button>`;
+      actions+=`<button class="act-pill review" onclick="quickAppStatus(${jsArg(ref)},'under_review')">→ Review</button>`;
+      actions+=`<button class="act-pill approve" onclick="openReviewModal(${jsArg(ref)})">Approve</button>`;
+      actions+=`<button class="act-pill reject" onclick="quickAppStatus(${jsArg(ref)},'rejected')">Reject</button>`;
     } else if (status==='under_review') {
-      actions+=`<button class="act-pill approve" onclick="openReviewModal('${ref}')">Approve</button>`;
-      actions+=`<button class="act-pill reject" onclick="quickAppStatus('${ref}','rejected')">Reject</button>`;
+      actions+=`<button class="act-pill approve" onclick="openReviewModal(${jsArg(ref)})">Approve</button>`;
+      actions+=`<button class="act-pill reject" onclick="quickAppStatus(${jsArg(ref)},'rejected')">Reject</button>`;
     } else if (status==='rejected') {
-      actions+=`<button class="act-pill reinstate" onclick="quickAppStatus('${ref}','pending')">Reopen</button>`;
+      actions+=`<button class="act-pill reinstate" onclick="quickAppStatus(${jsArg(ref)},'pending')">Reopen</button>`;
     }
     return `<tr>
-      <td><input type="checkbox" class="app-row-check bulk-check" data-ref="${ref}" ${checked} onchange="toggleAppSelect('${ref}')" /></td>
-      <td class="td-ref">${ref}</td>
-      <td class="td-ign">${a.ign||'—'}</td>
-      <td class="td-call">${a.callName||'—'}</td>
+      <td><input type="checkbox" class="app-row-check bulk-check" data-ref="${esc(ref)}" ${checked} onchange="toggleAppSelect(${jsArg(ref)})" /></td>
+      <td class="td-ref">${esc(ref)}</td>
+      <td class="td-ign">${esc(a.ign||'—')}</td>
+      <td class="td-call">${esc(a.callName||'—')}</td>
       <td class="td-type">${type}</td>
-      <td class="td-date">${a.submitted||'—'}</td>
-      <td><span class="status-pill ${status}">${status.replace('_',' ')}</span></td>
-      <td style="font-family:var(--fM);font-size:10px;color:${nisId?'var(--emerald-l)':'var(--dim)'};">${nisId||'—'}</td>
+      <td class="td-date">${esc(a.submitted||'—')}</td>
+      <td><span class="status-pill ${esc(status)}">${esc(status.replace('_',' '))}</span></td>
+      <td style="font-family:var(--fM);font-size:10px;color:${nisId?'var(--emerald-l)':'var(--dim)'};">${esc(nisId||'—')}</td>
       <td><div class="td-actions">${actions}</div></td>
     </tr>`;
   }).join('');
@@ -1897,7 +1902,7 @@ function populateReviewModal(app) {
     {lbl:'NIS ID',val:app.thelol_id||'Not issued',cls:app.thelol_id?'gold':'muted'},
   ];
   document.getElementById('modalDetailsGrid').innerHTML = cells.map(c=>
-    `<div class="app-detail-cell${c.full?' full':''}"><div class="detail-lbl">${c.lbl}</div><div class="detail-val ${c.cls}">${c.val}</div></div>`
+    `<div class="app-detail-cell${c.full?' full':''}"><div class="detail-lbl">${esc(c.lbl)}</div><div class="detail-val ${esc(c.cls)}">${esc(c.val)}</div></div>`
   ).join('');
   document.getElementById('modalPublicNote').value = app.public_note||'';
   document.getElementById('modalAdminNote').value  = app.admin_note||'';
@@ -1976,7 +1981,7 @@ async function approveAndIssueID() {
     await sendWebhook('approveIssue', { 'Reference': ref, 'IGN': ign, 'National ID': newID, 'Tier': tier, 'Processed': today });
     const app=allApps.find(a=>(a.ref||a._id)===ref);
     if (app){app.status='approved';app.thelol_id=newID;app.processed=today;app.public_note=pubNote;app.admin_note=admNote;}
-    showModalFb('ok',`// SUCCESS — <strong style="color:var(--emerald-l)">${newID}</strong> issued to ${ign}.<br>// Claim code (DM this to ${ign} privately — do NOT post in Discord): <strong style="color:var(--gold);cursor:pointer;" onclick="navigator.clipboard.writeText('${claimCode}');this.textContent='${claimCode} (copied)';" title="Click to copy">${claimCode}</strong><br><a href="/gov/systems/id/id-card?id=${encodeURIComponent(newID)}" target="_blank" style="color:var(--gold);">View ID Card →</a>`);
+    showModalFb('ok',`// SUCCESS — <strong style="color:var(--emerald-l)">${newID}</strong> issued to ${esc(ign)}.<br>// Claim code (DM this to ${esc(ign)} privately — do NOT post in Discord): <strong style="color:var(--gold);cursor:pointer;" onclick="navigator.clipboard.writeText('${claimCode}');this.textContent='${claimCode} (copied)';" title="Click to copy">${claimCode}</strong><br><a href="/gov/systems/id/id-card?id=${encodeURIComponent(newID)}" target="_blank" style="color:var(--gold);" rel="noopener noreferrer">View ID Card →</a>`);
     logAct('ok',`APPROVED + ISSUED ${newID} → ${ign} (${ref})`);
     showToast(`✓ ${newID} issued to ${ign} — claim code shown above, DM it privately`, 'ok');
     loadDashboard(); filterApps(); loadNextID();
@@ -2140,20 +2145,20 @@ function filterCitizens() {
   body.innerHTML=filtered.map(c=>{
     const status=(c.status||'active').toLowerCase(), tier=(c.tier||'citizen').toLowerCase();
     const tierLabel={citizen:'Citizen',senior:'Senior',elder:'Elder',founding:'Founding'}[tier]||tier;
-    let actions=`<button class="act-pill edit" onclick="openEditModal('${c.id}')">Edit</button>`;
-    actions+=`<button class="act-pill preview" onclick="openIDPreview('${c.id}')">Preview</button>`;
-    if (status==='active') { actions+=`<button class="act-pill suspend" onclick="quickCitStatus('${c.id}','suspended')">Suspend</button><button class="act-pill revoke" onclick="quickCitStatus('${c.id}','revoked')">Revoke</button>`; }
-    else if (status==='suspended') { actions+=`<button class="act-pill reinstate" onclick="quickCitStatus('${c.id}','active')">Reinstate</button><button class="act-pill revoke" onclick="quickCitStatus('${c.id}','revoked')">Revoke</button>`; }
-    else if (status==='revoked') { actions+=`<button class="act-pill reinstate" onclick="quickCitStatus('${c.id}','active')">Reinstate</button>`; }
-    actions+=`<button class="act-pill delete" onclick="deleteCitizenFull('${c.id}')">Delete</button>`;
+    let actions=`<button class="act-pill edit" onclick="openEditModal(${jsArg(c.id)})">Edit</button>`;
+    actions+=`<button class="act-pill preview" onclick="openIDPreview(${jsArg(c.id)})">Preview</button>`;
+    if (status==='active') { actions+=`<button class="act-pill suspend" onclick="quickCitStatus(${jsArg(c.id)},'suspended')">Suspend</button><button class="act-pill revoke" onclick="quickCitStatus(${jsArg(c.id)},'revoked')">Revoke</button>`; }
+    else if (status==='suspended') { actions+=`<button class="act-pill reinstate" onclick="quickCitStatus(${jsArg(c.id)},'active')">Reinstate</button><button class="act-pill revoke" onclick="quickCitStatus(${jsArg(c.id)},'revoked')">Revoke</button>`; }
+    else if (status==='revoked') { actions+=`<button class="act-pill reinstate" onclick="quickCitStatus(${jsArg(c.id)},'active')">Reinstate</button>`; }
+    actions+=`<button class="act-pill delete" onclick="deleteCitizenFull(${jsArg(c.id)})">Delete</button>`;
     return `<tr>
-      <td class="td-avatar"><div class="mc-avatar mc-avatar-xs" data-mc-row data-mc-username="${(c.username||'').replace(/"/g,'&quot;')}" data-mc-platform="${c.platform||'java'}"><img class="mc-avatar-img" alt=""><span class="mc-avatar-ph">${(c.username||'?')[0]}</span></div></td>
-      <td class="td-id-nis">${c.id}</td>
-      <td class="td-ign">${c.username||'—'}</td>
-      <td><span class="status-pill ${status}">${status}</span></td>
-      <td><span class="tier-chip ${tier}">${tierLabel}</span></td>
-      <td class="td-date">${c.issuedDate||'—'}</td>
-      <td class="td-territory">${c.territory||'Mainland Legiona'}</td>
+      <td class="td-avatar"><div class="mc-avatar mc-avatar-xs" data-mc-row data-mc-username="${esc(c.username||'')}" data-mc-platform="${esc(c.platform||'java')}"><img class="mc-avatar-img" alt=""><span class="mc-avatar-ph">${(c.username||'?')[0]}</span></div></td>
+      <td class="td-id-nis">${esc(c.id)}</td>
+      <td class="td-ign">${esc(c.username||'—')}</td>
+      <td><span class="status-pill ${esc(status)}">${esc(status)}</span></td>
+      <td><span class="tier-chip ${esc(tier)}">${esc(tierLabel)}</span></td>
+      <td class="td-date">${esc(c.issuedDate||'—')}</td>
+      <td class="td-territory">${esc(c.territory||'Mainland Legiona')}</td>
       <td><div class="td-actions">${actions}</div></td>
     </tr>`;
   }).join('');
@@ -2399,15 +2404,15 @@ function filterActivityLog() {
   body.innerHTML = filtered.map(l => {
     const ts    = l.timestamp ? new Date(l.timestamp).toLocaleString('en-GB') : '—';
     const arrow = (l.prevStatus && l.newStatus)
-      ? `<span class="log-arrow"><span>${l.prevStatus}</span><span class="sep">→</span><span>${l.newStatus}</span></span>`
+      ? `<span class="log-arrow"><span>${esc(l.prevStatus)}</span><span class="sep">→</span><span>${esc(l.newStatus)}</span></span>`
       : '—';
     return `<tr>
       <td class="log-ts-cell">${ts}</td>
-      <td class="log-cit-id">${l.citizenId||'—'}</td>
-      <td class="log-ign">${l.username||'—'}</td>
-      <td><span class="log-act ${l.action||''}">${(l.action||'—').replace('_',' ')}</span></td>
+      <td class="log-cit-id">${esc(l.citizenId||'—')}</td>
+      <td class="log-ign">${esc(l.username||'—')}</td>
+      <td><span class="log-act ${esc(l.action||'')}">${esc((l.action||'—').replace('_',' '))}</span></td>
       <td>${arrow}</td>
-      <td class="log-note-cell">${l.note||'—'}</td>
+      <td class="log-note-cell">${esc(l.note||'—')}</td>
     </tr>`;
   }).join('');
 }
@@ -2434,12 +2439,12 @@ async function loadCitizenHistory(citizenId) {
     docs.forEach(d => {
       const l = d.data();
       const ts = l.timestamp ? new Date(l.timestamp).toLocaleString('en-GB', { dateStyle:'short', timeStyle:'short' }) : '—';
-      const arrow = (l.prevStatus && l.newStatus) ? `${l.prevStatus} → ${l.newStatus}` : '';
+      const arrow = (l.prevStatus && l.newStatus) ? `${esc(l.prevStatus)} → ${esc(l.newStatus)}` : '';
       html += `<div class="cit-history-entry">
         <span class="che-ts">${ts}</span>
         <div class="che-body">
-          <span class="che-action"><span class="log-act ${l.action||''}">${(l.action||'?').replace('_',' ')}</span>${arrow ? `&nbsp;<span style="color:var(--dim);font-family:var(--fM);font-size:9px;">${arrow}</span>` : ''}</span>
-          ${l.note ? `<span class="che-note">${l.note}</span>` : ''}
+          <span class="che-action"><span class="log-act ${esc(l.action||'')}">${esc((l.action||'?').replace('_',' '))}</span>${arrow ? `&nbsp;<span style="color:var(--dim);font-family:var(--fM);font-size:9px;">${arrow}</span>` : ''}</span>
+          ${l.note ? `<span class="che-note">${esc(l.note)}</span>` : ''}
         </div>
       </div>`;
     });
@@ -2477,19 +2482,19 @@ function renderAnnList() {
   list.innerHTML = allAnn.map(a => `
     <div class="ann-item ${a.active ? '' : 'inactive'}">
       <div class="ann-item-left">
-        <div class="ann-item-title">${(a.body||'').slice(0, 80)}${(a.body||'').length > 80 ? '…' : ''}</div>
+        <div class="ann-item-title">${esc((a.body||'').slice(0, 80))}${(a.body||'').length > 80 ? '…' : ''}</div>
         <div class="ann-item-meta">
-          <span class="ann-type-pill ${a.type||'notice'}">${(a.type||'notice').toUpperCase()}</span>
-          ${a.link ? `<span class="ann-link-ref">→ ${a.linkText||a.link}</span>` : ''}
-          <span class="ann-active-label">Order: ${a.order??'—'} &nbsp;·&nbsp; ${a.active ? 'Active' : 'Hidden'}</span>
+          <span class="ann-type-pill ${esc(a.type||'notice')}">${esc((a.type||'notice').toUpperCase())}</span>
+          ${a.link ? `<span class="ann-link-ref">→ ${esc(a.linkText||a.link)}</span>` : ''}
+          <span class="ann-active-label">Order: ${esc(a.order??'—')} &nbsp;·&nbsp; ${a.active ? 'Active' : 'Hidden'}</span>
         </div>
       </div>
-      <div class="ann-toggle" onclick="toggleAnnActive('${a._id}', ${!!a.active})">
+      <div class="ann-toggle" onclick="toggleAnnActive(${jsArg(a._id)}, ${!!a.active})">
         <div class="ann-toggle-track ${a.active?'on':''}"><div class="ann-toggle-thumb"></div></div>
       </div>
       <div class="ann-item-actions">
-        <button class="ann-btn edit" onclick="editAnn('${a._id}')">Edit</button>
-        <button class="ann-btn del"  onclick="deleteAnn('${a._id}')">Del</button>
+        <button class="ann-btn edit" onclick="editAnn(${jsArg(a._id)})">Edit</button>
+        <button class="ann-btn del"  onclick="deleteAnn(${jsArg(a._id)})">Del</button>
       </div>
     </div>
   `).join('');
