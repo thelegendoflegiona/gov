@@ -673,6 +673,7 @@
         </select>
         <button class="ctrl-refresh" onclick="loadAllApps()">↻ Refresh</button>
         <button class="ctrl-export" onclick="exportAppsCSV()">↓ CSV</button>
+        <button class="ctrl-export" onclick="purgeOldRejected()" title="Privacy Notice: rejected applications are deleted within 90 days of the decision">🗑 Purge rejected &gt; 90 days</button>
         <span class="ctrl-count" id="appCount">— applications</span>
       </div>
 
@@ -1179,7 +1180,7 @@
       </div>
       <span class="modal-sec-lbl" id="notesSectionLbl">02 // Admin Notes</span>
       <div class="notes-section">
-        <div class="f-field"><label class="f-label">Public Note <span style="color:var(--emerald-l)">(Citizen-visible)</span></label><textarea class="f-textarea" id="modalPublicNote"></textarea></div>
+        <div class="f-field"><label class="f-label">Public Note <span style="color:var(--emerald-l)">(Citizen-visible)</span></label><textarea class="f-textarea" id="modalPublicNote" placeholder="Anyone with the reference can read this. No contact details or personal data."></textarea></div>
         <div class="f-field"><label class="f-label">Admin Note <span style="color:var(--dim)">(Internal only)</span></label><textarea class="f-textarea" id="modalAdminNote"></textarea></div>
       </div>
     </div>
@@ -1291,7 +1292,7 @@
   import {
     getFirestore, collection, doc,
     getDoc, getDocs, updateDoc, setDoc, deleteDoc,
-    runTransaction, query, where, orderBy, increment
+    runTransaction, query, where, orderBy, increment, deleteField
   } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
   import {
     getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
@@ -1313,7 +1314,7 @@
 
   window._db      = db;
   window._auth    = auth;
-  window._fire    = { collection, doc, getDoc, getDocs, updateDoc, setDoc, deleteDoc, runTransaction, query, where, orderBy, increment };
+  window._fire    = { collection, doc, getDoc, getDocs, updateDoc, setDoc, deleteDoc, runTransaction, query, where, orderBy, increment, deleteField };
   window._fbReady = true;
   window._signIn  = (email, password) => signInWithEmailAndPassword(auth, email, password);
   window._signOut = () => signOut(auth);
@@ -1723,6 +1724,92 @@ window.loadNextID = loadNextID;
 let allApps = [];
 let selectedApps = new Set();
 
+/* ── PDPA: private application data ──────────────────────────────
+   applications/{ref} is readable by anyone who knows the reference
+   (the public status page needs it), so applicants' contact details
+   and admin notes live in applications_private/{ref}, which only
+   admins can read (see firestore.rules). Older applications still
+   have them in the public doc; migrateAppPrivacy() moves them across
+   the first time an admin loads the list after the rules are live. */
+const PRIVATE_KEYS = ['contact', 'contactMethod', 'admin_note'];
+let privateStoreReady = null; // null = not tried yet, then true / false
+
+function mergePrivate(app, p) {
+  if (!p) return;
+  if (p.contact) app.contact = p.contact;
+  if (p.contactMethod) app.contactMethod = p.contactMethod;
+  if (typeof p.admin_note === 'string' && (p.admin_note || !app.admin_note)) app.admin_note = p.admin_note;
+}
+
+async function loadAppPrivate(apps) {
+  const { collection, getDocs } = window._fire;
+  const map = {};
+  try {
+    const snap = await getDocs(collection(window._db, 'applications_private'));
+    snap.forEach(d => { map[d.id] = d.data(); });
+    privateStoreReady = true;
+  } catch (e) {
+    privateStoreReady = false;
+    console.warn('[PDPA] applications_private unreadable (rules not published yet?):', e.message);
+    logAct('warn', 'applications_private not readable: publish the new Firestore rules');
+    return;
+  }
+  apps.forEach(a => mergePrivate(a, map[a.ref || a._id]));
+  await migrateAppPrivacy(apps);
+}
+
+async function migrateAppPrivacy(apps) {
+  const { doc, setDoc, updateDoc, deleteField } = window._fire;
+  let moved = 0;
+  for (const a of apps) {
+    if (!a._legacy || !a._legacy.length) continue;
+    const ref = a.ref || a._id;
+    try {
+      await setDoc(doc(window._db, 'applications_private', ref), {
+        ref, contact: a.contact || '', contactMethod: a.contactMethod || '', admin_note: a.admin_note || '',
+      }, { merge: true });
+      const strip = {};
+      a._legacy.forEach(k => { strip[k] = deleteField(); });
+      await updateDoc(doc(window._db, 'applications', ref), strip);
+      a._legacy = [];
+      moved++;
+    } catch (e) { console.warn(`[PDPA] migrate ${ref}:`, e.message); }
+  }
+  if (moved) { logAct('ok', `PDPA: moved contact details of ${moved} application(s) to private storage`); showToast(`Privacy: secured ${moved} older application(s)`, 'ok'); }
+}
+
+async function savePrivateNote(ref, admNote) {
+  const { doc, setDoc, updateDoc } = window._fire;
+  if (privateStoreReady === false) {
+    await updateDoc(doc(window._db, 'applications', ref), { admin_note: admNote });
+    return;
+  }
+  await setDoc(doc(window._db, 'applications_private', ref), { ref, admin_note: admNote }, { merge: true });
+}
+
+/* Privacy Notice promise: rejected applications are deleted within
+   90 days of the decision (public doc and private contact details). */
+async function purgeOldRejected() {
+  const cutoff = new Date(Date.now() - 90 * 864e5).toISOString().split('T')[0];
+  const old = allApps.filter(a => (a.status || '') === 'rejected' && a.processed && a.processed < cutoff);
+  if (!old.length) { showToast('No rejected applications older than 90 days', 'ok'); return; }
+  if (!confirm(`Permanently delete ${old.length} rejected application(s) decided before ${cutoff}? This cannot be undone.`)) return;
+  const { doc, deleteDoc } = window._fire;
+  let done = 0;
+  for (const a of old) {
+    const ref = a.ref || a._id;
+    try {
+      try { await deleteDoc(doc(window._db, 'applications_private', ref)); } catch (e) { /* none, or rules not live */ }
+      await deleteDoc(doc(window._db, 'applications', ref));
+      done++;
+    } catch (e) { console.warn(`[PDPA] purge ${ref}:`, e.message); }
+  }
+  logAct('warn', `PDPA PURGE: deleted ${done} rejected application(s) older than 90 days`);
+  showToast(`Deleted ${done}/${old.length} old rejected application(s)`, 'ok');
+  loadAllApps(); loadDashboard();
+}
+window.purgeOldRejected = purgeOldRejected;
+
 async function loadAllApps() {
   const body = document.getElementById('appTableBody');
   body.innerHTML = '<tr><td colspan="9" class="tbl-loading">// Querying registry...</td></tr>';
@@ -1730,7 +1817,8 @@ async function loadAllApps() {
     const { collection, getDocs } = window._fire;
     const snap = await getDocs(collection(window._db,'applications'));
     allApps = [];
-    snap.forEach(d => allApps.push({_id:d.id,...d.data()}));
+    snap.forEach(d => { const data = d.data(); allApps.push({ _id: d.id, ...data, _legacy: PRIVATE_KEYS.filter(k => k in data) }); });
+    await loadAppPrivate(allApps);
     const ord = {pending:0,under_review:1,approved:2,rejected:3};
     allApps.sort((a,b) => {
       const sA = ord[a.status||'pending']??9, sB = ord[b.status||'pending']??9;
@@ -1923,6 +2011,7 @@ function openReviewModal(ref) {
       const snap = await getDoc(doc(window._db,'applications',ref));
       if (snap.exists()) {
         const a = {_id:snap.id,...snap.data()};
+        try { const p = await getDoc(doc(window._db,'applications_private',ref)); if (p.exists()) mergePrivate(a, p.data()); } catch (e) { /* rules not live yet */ }
         if (!allApps.find(x=>(x.ref||x._id)===ref)) allApps.push(a);
         populateReviewModal(a);
       }
@@ -2019,8 +2108,9 @@ async function approveAndIssueID() {
       tx.set(doc(db,'citizens_private',newID),{username:ign,tier,issuedDate:today,territory,status:'active',platform,walletLinked:false,publicNote:pubNote,issuedYear:year,claimCode});
       tx.set(doc(db,'citizens_public',newID),{status:'active'});
       tx.set(doc(db,'citizen_usernames',ign.toLowerCase()),{id:newID,status:'active'});
-      tx.update(doc(db,'applications',ref),{status:'approved',thelol_id:newID,processed:today,public_note:pubNote,admin_note:admNote});
+      tx.update(doc(db,'applications',ref),{status:'approved',thelol_id:newID,processed:today,public_note:pubNote});
     });
+    try { await savePrivateNote(ref, admNote); } catch (e) { showToast('Admin note not saved: '+e.message,'err'); }
     await logCitizenAction(newID, ign, 'issued', '', 'active', `Approved & issued via application ${ref}`);
     // NOTE: the claim code is deliberately NOT included in this webhook call.
     // sendWebhook() posts to a shared Discord channel — anyone in that
@@ -2051,7 +2141,8 @@ async function approveOnly() {
   try {
     const { doc, updateDoc } = window._fire;
     const today=new Date().toISOString().split('T')[0];
-    await updateDoc(doc(window._db,'applications',ref),{status:'approved',thelol_id:nisId,processed:today,public_note:pubNote,admin_note:admNote});
+    await updateDoc(doc(window._db,'applications',ref),{status:'approved',thelol_id:nisId,processed:today,public_note:pubNote});
+    await savePrivateNote(ref, admNote);
     await logCitizenAction(nisId, currentApp?.ign||'', 'approved', '', 'active', `Linked to existing ID via application ${ref}`);
     const app=allApps.find(a=>(a.ref||a._id)===ref);
     if (app){app.status='approved';app.thelol_id=nisId;app.processed=today;app.public_note=pubNote;app.admin_note=admNote;}
@@ -2074,9 +2165,10 @@ async function setAppStatus(newStatus) {
   try {
     const { doc, updateDoc } = window._fire;
     const today=new Date().toISOString().split('T')[0];
-    const upd={status:newStatus,public_note:pubNote,admin_note:admNote};
+    const upd={status:newStatus,public_note:pubNote};
     if (newStatus==='rejected') upd.processed=today;
     await updateDoc(doc(window._db,'applications',ref), upd);
+    await savePrivateNote(ref, admNote);
     await logCitizenAction(ref, currentApp?.ign||'', newStatus==='rejected'?'rejected':'under_review', currentApp?.status||'', newStatus, pubNote);
     if (newStatus === 'rejected') {
       sendWebhook('reject', { 'Reference': ref, 'IGN': currentApp?.ign||'—', 'Reason': pubNote||'Not specified', 'Processed': today });
