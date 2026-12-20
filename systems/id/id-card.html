@@ -53,6 +53,8 @@
     .id-card-status-bar.suspended { background:linear-gradient(90deg, #7a6020, #c8962a); }
     .id-card-status-stamp { position:absolute; z-index:4; inset:auto 44px 74px auto; display:none; align-items:center; justify-content:center; min-width:190px; padding:10px 18px; border:2px solid currentColor; font-family:var(--font-mono); font-size:18px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; transform:rotate(-12deg); pointer-events:none; background:rgba(10,10,10,0.5); mix-blend-mode:screen; }
     .id-card-status-stamp.show { display:flex; }
+    /* Malaysian-law review (Dec 2026): the card must never pass as real ID. */
+    .id-card-roleplay-mark { position:relative; z-index:2; padding:3px 10px; text-align:center; font-family:var(--font-mono); font-size:7px; letter-spacing:0.18em; color:rgba(255,255,255,0.42); background:rgba(0,0,0,0.35); border-top:1px solid rgba(255,255,255,0.05); pointer-events:none; }
     .id-card-status-stamp.revoked { color:rgba(192,57,43,0.8); }
     .id-card-status-stamp.suspended { color:rgba(200,150,42,0.82); }
     .id-card-body { position:relative; z-index:2; flex:1; display:flex; padding:0; }
@@ -187,7 +189,7 @@
   <!-- NAV -->
   <div class="nav-wrapper">
     <nav>
-      <div class="nav-logo">THELOL.GOV // ID PORTAL</div>
+      <div class="nav-logo">THELOL GOV // ID PORTAL</div>
       <ul class="nav-links">
         <li><a href="/gov/systems/id/">ID HOME</a></li>
         <li><a href="/gov/systems/id/registry">QUICK VERIFY</a></li>
@@ -333,7 +335,7 @@
             <div class="id-card-right">
               <div class="id-card-doctype-row">
                 <div>
-                  <div class="id-card-doctype">NATIONAL IDENTIFICATION CARD</div>
+                  <div class="id-card-doctype">NATIONAL ID CARD · IN-GAME</div>
                   <div class="id-card-doctype-sub">THELOLGOV · NIS Division · The Black House</div>
                 </div>
                 <div class="id-card-status-chip active" id="cardStatusChip">
@@ -371,6 +373,7 @@
               </div>
             </div>
           </div>
+          <div class="id-card-roleplay-mark">MINECRAFT ROLEPLAY · NOT AN IDENTITY DOCUMENT · BUKAN DOKUMEN PENGENALAN</div>
           <div class="id-card-mrz">
             <div class="id-card-mrz-text" id="cardMrz">THELOL&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
             <div class="id-card-mrz-logo">THE LEGEND OF LEGIONA · NIS</div>
@@ -432,7 +435,7 @@
         <div class="era">KAWAIISHO: SEASON 3 // THE BLACK HOUSE</div>
       </div>
       <div class="disclaimer">
-        <strong>LEGAL DISCLAIMER:</strong> The Legend of Legiona (The LoL) is an independent community project within Minecraft. "Kawaiisho: Season 3" refers to the current season of the Minecraft server this community plays on and is used for reference only — The Legend of Legiona is not officially affiliated with, endorsed by, or associated with Kawaiisho. NOT AN OFFICIAL MINECRAFT PRODUCT. Not approved by or associated with Mojang AB or Microsoft Corporation.
+        <strong>LEGAL DISCLAIMER:</strong> The Legend of Legiona (The LoL) is an independent roleplay community project within Minecraft. It is not a real government and is not affiliated with the Government of Malaysia or any Malaysian authority; its citizenship, ID cards, documents and currency have no legal effect or real-world value. "Kawaiisho: Season 3" refers to the current season of the Minecraft server this community plays on and is used for reference only — The Legend of Legiona is not officially affiliated with, endorsed by, or associated with Kawaiisho. NOT AN OFFICIAL MINECRAFT PRODUCT. Not approved by or associated with Mojang AB or Microsoft Corporation.
       </div>
     </div>
   </footer>

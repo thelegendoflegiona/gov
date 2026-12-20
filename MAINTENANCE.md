@@ -96,7 +96,23 @@ All internal links must omit `.html`. All external links opened with
 ### Disclaimer
 
 Every page must include a disclaimer footer stating the site is not affiliated
-with Kawaiisho, Mojang, Microsoft, or Minecraft.
+with Kawaiisho, Mojang, Microsoft, or Minecraft, and that The LoL is a roleplay
+community that is not a real government and not affiliated with the Government
+of Malaysia (Malaysian-law review, Dec 2026). Link the root site's
+`/legal/privacy/` and `/legal/terms/` pages.
+
+### Personal data (PDPA 2010)
+
+- Never put contact details (Discord, WhatsApp/phone, e-mail) or admin notes in
+  a collection the public can `get`. Applications keep them in
+  `applications_private/{ref}` (admin-only); `applications/{ref}` is public by
+  reference for the status page.
+- Every form that collects personal data needs a short notice + a link to
+  `/legal/privacy/`, and a consent tick that also covers under-18 guardians.
+- Rejected applications are deleted within 90 days (dashboard: "Purge rejected
+  > 90 days"). The Privacy Notice promises this, so run it at least monthly.
+- Do not label anything "official government" without "roleplay"/"in-game",
+  and never style a page or card so it could pass for a real Malaysian document.
 
 ### Naming rule BH-2026-0002
 
