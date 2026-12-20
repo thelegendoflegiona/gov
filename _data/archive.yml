@@ -33,6 +33,9 @@ groups:
   - id: treaty
     title: "Treaties & Agreements"
     jump: "Treaties"
+  - id: isc
+    title: "Security Records — ISC and its forerunners (PPTL, TLIO)"
+    jump: "ISC Records"
   - id: historic
     title: "Historic Laws — From the National Log (2023–2024)"
     jump: "Historic Laws"
@@ -65,21 +68,6 @@ documents:
     tags: "presidential proclamation citizenship programme president black house faiz4224 2026"
     doc: 1C3eAlbyTtxETGJP2psf5BquD3fHS8crWD2pV-l6oTgY
     original: 1rjQXBMweG3WvYTgKFzQv7T7bS7-JnO_l
-
-  - ref: ISC-2023-0001
-    former: DOC-010 / DOC-011
-    type: proclamation
-    badge: Declaration
-    title: "Declaration of Establishment: The LoL Intelligence Organization (T.L.I.O)"
-    subtitle: "Pernyataan Penubuhan TLIO"
-    date: "8 Nov 2023"
-    issuer: ISC / TLIO
-    status: Historical
-    lang: "EN · BM"
-    summary: "The founding declaration of TLIO, the intelligence body that grew out of the PPTL (formed 10 May 2023) and became the Internal Security Control (ISC) on 2 March 2026."
-    tags: "tlio declaration establishment pernyataan penubuhan intelligence perisikan isc pptl predecessor historic 2023 bahasa melayu malay"
-    doc: 1hD8OB7sJ-wx6Cu3gggXaCrwhjJ1SBOhu3K68bS3wQ6k
-    original: 13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP
 
   - ref: THELOLGOV-2026-0001
     former: THELOLGOV-29-03-2026-0001 (DOC-007)
@@ -208,6 +196,56 @@ documents:
 # Laws recorded in the founding group's own log (exported 20 Dec 2026).
 # Same list as /about/ "From the national log" on the root site
 # (thelegendoflegiona.github.io/_data/records.yml → laws).
+
+  # ── ISC records: the Internal Security Control and its forerunners ──
+  - ref: ISC-2023-0001
+    former: DOC-010 / DOC-011
+    type: isc
+    badge: Declaration
+    title: "Declaration of Establishment: The LoL Intelligence Organization (T.L.I.O)"
+    subtitle: "Pernyataan Penubuhan TLIO"
+    date: "8 Nov 2023"
+    issuer: ISC / TLIO
+    status: Historical
+    lang: "EN · BM"
+    summary: "The founding declaration of TLIO, the intelligence body that grew out of the PPTL (formed 10 May 2023) and became the Internal Security Control (ISC) on 2 March 2026. The 2026 edition was revised on 20 Dec 2026 to give that exact date."
+    tags: "tlio declaration establishment pernyataan penubuhan intelligence perisikan isc pptl predecessor historic 2023 bahasa melayu malay motto your safety our duty"
+    doc: 1yKycmSFj2Wfx_JJxAMoyXzgKDs9o3twvqL3O6ZGVT6w
+    original: 13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP
+
+  - ref: ISC-2023-0002
+    type: isc
+    badge: Case File
+    title: "Case File: Thefts inside The LoL, December 2023"
+    date: "24 Dec 2023"
+    issuer: TLIO
+    status: Closed
+    summary: "TLIO's first case. Reports of missing items were opened on 23 and 24 December 2023. After a members' vote the case was handed to the server admins on 27 December, and the last report was withdrawn on 3 January 2024. Written up in 2026 from the TLIO group log."
+    tags: "tlio case file first case theft stolen items december 2023 admins investigation closed"
+    doc: 1O8CCnIvqe7PG1Dqxga4o4OtF-GWf58j7engm8gCXNtI
+
+  - ref: ISC-2023-0003
+    type: isc
+    badge: Declassified Report
+    title: "Declassified Report: PPTL Operations, 10–15 May 2023"
+    date: "15 May 2023"
+    issuer: PPTL (forerunner of TLIO and ISC)
+    status: Declassified
+    summary: "The full account of the PPTL, formed in secret on 10 May 2023 after the general election. Missions #001 to #003 on 11 and 12 May, the attacks on the palace site and the sign bombing, were the PPTL's own operations. The group stood down on 15 May 2023."
+    tags: "pptl declassified report operations missions 001 002 003 palace sign bombing may 2023 government dissolved"
+    doc: 1pjzazNpbiNwAmRNjwkkZCPiRg3mdpgvz3spn99V3f88
+
+  - ref: ISC-2026-0001
+    type: isc
+    badge: Notice
+    title: "Notice of Reconstitution: TLIO becomes the Internal Security Control"
+    date: "2 Mar 2026"
+    issuer: Internal Security Control
+    status: In force
+    summary: "Records that the T.L.I.O was reconstituted as the Internal Security Control (ISC) on 2 March 2026, with jurisdiction over Kawaiisho, and that its group was renamed \"ISC - The LoL\" on 7 March 2026."
+    tags: "isc reconstitution notice tlio renamed internal security control kawaiisho 2026"
+    doc: 1jnfMHUQhTyX-gATUtbZ4IpmYOy-KdOtPF8-fD8zwrls
+
 historic:
   - { ref: "LOG-2023-03-09", date: "9 Mar 2023", title: "Heritage Act 2023", text: "Taking, stealing, damaging or moving anything from a heritage site costs 2 netherite ingots.", tags: "heritage act site netherite fine 2023" }
   - { ref: "LOG-2023-04-21", date: "21 Apr 2023", title: "No mob farms in the city", text: "No iron, trident, creeper or other mob farms within 500 blocks of The LoL City.", tags: "mob farm ban iron trident creeper city 500 blocks 2023" }

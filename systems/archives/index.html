@@ -103,6 +103,7 @@
         <button class="filter-btn" onclick="setFilter('policy', this)">Acts &amp; Policy</button>
         <button class="filter-btn" onclick="setFilter('decree', this)">Ordinance</button>
         <button class="filter-btn" onclick="setFilter('treaty', this)">Treaty</button>
+        <button class="filter-btn" onclick="setFilter('isc', this)">ISC</button>
         <button class="filter-btn" onclick="setFilter('historic', this)">Historic</button>
       </div>
       <div class="result-count" id="resultCount"></div>
@@ -201,7 +202,9 @@
           <span class="doc-btn doc-btn-disabled">File Pending</span>
           {%- else %}
             {%- if d.original_kind == "gdoc" %}{% capture orig %}https://docs.google.com/document/d/{{ d.original }}/view{% endcapture %}{% else %}{% capture orig %}https://drive.google.com/file/d/{{ d.original }}/view{% endcapture %}{% endif %}
-            {%- if A.consolidated_public and d.doc %}
+            {%- if d.original == nil and d.doc %}
+          <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read document</a>
+            {%- elsif A.consolidated_public and d.doc %}
           <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read 2026 edition</a>
           <a href="{{ orig }}" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ Original</a>
             {%- else %}

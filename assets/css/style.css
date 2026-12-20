@@ -919,6 +919,7 @@ footer.footer-compact { padding: 52px 28px 36px; }
 .type-policy       { background: rgba(52,152,219,0.1); color: #5dade2; border: 1px solid rgba(52,152,219,0.25); }
 .type-decree       { background: rgba(155,89,182,0.1); color: #bb8fce; border: 1px solid rgba(155,89,182,0.25); }
 .type-treaty       { background: rgba(39,174,96,0.1);  color: #58d68d; border: 1px solid rgba(39,174,96,0.25); }
+.type-isc          { background: rgba(192,57,43,0.12); color: #f1948a; border: 1px solid rgba(192,57,43,0.3); }
 .type-report       { background: rgba(231,76,60,0.1);  color: #ec7063; border: 1px solid rgba(231,76,60,0.25); }
 .type-historic     { background: rgba(160,160,160,0.08); color: #c9c2b0; border: 1px solid rgba(201,194,176,0.25); }
 .doc-card-head .doc-sub { font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--text-mid); margin: -2px 0 10px; }
