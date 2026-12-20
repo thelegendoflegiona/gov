@@ -54,9 +54,11 @@ function markActiveTopbarLink() {
   let matched = null;
   for (const a of sorted) {
     const href = a.getAttribute('href');
-    const isHomeLink = href === '/gov/';
+    // The home link (English /gov/ or Bahasa Malaysia /gov/ms/) only
+    // matches its own page; every other link matches its whole section.
+    const isHomeLink = href === '/gov/' || href === '/gov/ms/';
     const isMatch = isHomeLink
-      ? (path === '/gov/' || path === '/gov/index.html' || path === '/gov/ms-my.html')
+      ? (path === href || path === href + 'index.html')
       : path.startsWith(href);
     if (isMatch) {
       matched = a;

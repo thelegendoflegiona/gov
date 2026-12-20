@@ -1,7 +1,52 @@
 <!-- CANONICAL FOOTER — edit ONLY here (gov/_includes/footer.html). Three columns, fixed order.
      See MAINTENANCE.md → Canonical Design System → Footer.
      Government-column links use absolute /gov/#section anchors so this
-     partial works identically on every page, including gov/index.html. -->
+     partial works identically on every page, including gov/index.html.
+     Pages with `lang: ms` get the Bahasa Malaysia footer below; keep the two in step. -->
+{%- if page.lang == "ms" %}
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="name" lang="en">The Legend of <em>Legiona</em></div>
+        <p>Kerajaan dalam permainan The LoL: negara main peranan Minecraft yang dibina atas perpaduan, kesaksamaan dan ketabahan rakyatnya di dunia Skyxion sejak 2021.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Kerajaan</h5>
+        <a href="/gov/ms/#proclamation">Proklamasi</a>
+        <a href="/gov/ms/#history">Sejarah</a>
+        <a href="/gov/ms/#departments">Jabatan</a>
+        <a href="/gov/ms/#founders">Pengasas</a>
+      </div>
+      <div class="footer-col">
+        <h5>Agensi</h5>
+        <a href="/isc/ms/">Portal ISC</a>
+        <a href="/isc/ms/national/">Ketelusan ISC</a>
+        <a href="/isc/search/" hreflang="en">Arkib Awam ISC</a>
+        <a href="/isc/cases/" hreflang="en">Penjejak Kes ISC</a>
+      </div>
+      <div class="footer-col">
+        <h5>Dokumen</h5>
+        <a href="/gov/systems/id/" hreflang="en">Kad Pengenalan (ID)</a>
+        <a href="/gov/systems/archives/" hreflang="en">Arkib Perundangan</a>
+        <a href="/gov/economy/" hreflang="en">Ekonomi TL$</a>
+        <a href="/gov/finance/" hreflang="en">Penukar Mata Wang</a>
+        <a href="/gov/ms/about/">Tentang Portal Ini</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copy">© 2026 THE LEGEND OF LEGIONA // KERAJAAN MAIN PERANAN KOMUNITI</div>
+      <div class="era">KAWAIISHO: SEASON 3 // DIBINA UNTUK KEAMANAN // KEDAULATAN MELALUI PERPADUAN</div>
+    </div>
+    <div style="margin-top: 25px; font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text-mid); border-top: 1px solid rgba(255,255,255,0.05); padding-top: 15px; line-height: 1.6;">
+      <strong>PENAFIAN:</strong> The Legend of Legiona (The LoL) ialah projek komuniti main peranan bebas di dalam Minecraft. Ia bukan kerajaan sebenar dan tiada kaitan dengan Kerajaan Malaysia atau mana-mana pihak berkuasa Malaysia; kewarganegaraan, kad ID, dokumen dan mata wangnya tiada kesan undang-undang atau nilai di dunia sebenar.
+      "Kawaiisho: Season 3" merujuk kepada musim semasa pelayan Minecraft tempat komuniti ini bermain dan digunakan sebagai rujukan sahaja; The Legend of Legiona tidak bergabung secara rasmi dengan, disokong oleh atau berkaitan dengan Kawaiisho.
+      Projek ini BUKAN PRODUK RASMI MINECRAFT. Tidak diluluskan oleh atau berkaitan dengan Mojang AB atau Microsoft Corporation.
+      <br><a href="/legal/#penafian" style="color:inherit;text-decoration:underline;">Undang-undang &amp; Keselamatan</a> · <a href="/legal/privacy/#ms" style="color:inherit;text-decoration:underline;">Notis Privasi</a> · <a href="/legal/terms/#ms" style="color:inherit;text-decoration:underline;">Terma Penggunaan</a>
+    </div>
+  </div>
+</footer>
+{%- else %}
 <footer>
   <div class="footer-inner">
     <div class="footer-top">
@@ -44,5 +89,6 @@
     </div>
   </div>
 </footer>
+{%- endif %}
 <!-- Shared last line on every site of The Legend of Legiona (drawn by /brand/v1/network-bar.js) -->
 <div data-lol-footer></div>

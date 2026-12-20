@@ -139,6 +139,26 @@ surface automatically — this was fixed in the June 2026 performance audit.)
 4. Test search and filter behavior.
 5. Update any related pAIz knowledge if needed.
 
+### Bahasa Malaysia pages
+
+BM copies live under `/gov/ms/` with the same slugs: `ms/index.html`,
+`ms/about/index.html`, `ms/systems/citizenship/index.html`.
+
+- Front matter on a BM page: `lang: ms` and `alt_url:` pointing to the English
+  page. The English page gets `alt_url:` pointing back. The topbar and footer
+  includes then switch to BM labels and show the EN | BM switch.
+- Both pages carry `<link rel="alternate" hreflang="en|ms|x-default">` (ISO 639)
+  and `og:locale` / `og:locale:alternate` in the head. Keep them paired.
+- When you change an English page that has a BM copy, change the BM copy in the
+  same PR. Links from a BM page to a page that only exists in English get
+  `hreflang="en"`.
+- Forms (apply, status), the archive and ID pages are English only for now.
+- Keep proper names in English: The LoL City, TLSRL, The Black House,
+  Proclamation of Sovereignty. BM text keeps the same roleplay wording
+  ("dalam permainan sahaja", no real value, not a real government).
+- Root site BM pages are under `/ms/` (see the root repo `_data/i18n.yml`);
+  ISC BM pages are under `/isc/ms/`. Add new BM pages to the root `sitemap.xml`.
+
 ### Add An Announcement
 
 Use the dashboard announcement tools when possible. If editing static content,

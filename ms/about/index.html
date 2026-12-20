@@ -1,0 +1,479 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition of /gov/about/ (keep in step with gov/about/index.html).
+lang: ms
+alt_url: /gov/about/
+---
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Kami — Kerajaan The Legend of Legiona</title>
+  <meta name="description" content="Gambaran keseluruhan ekosistem web kerajaan The Legend of Legiona (negara main peranan Minecraft): portal, sistem dan jabatan yang membentuk portal kerajaan dalam permainan ini." />
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/ms/about/" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/about/" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/about/" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tentang Kami — Kerajaan The Legend of Legiona" />
+  <meta property="og:description" content="Gambaran keseluruhan ekosistem web kerajaan The Legend of Legiona (negara main peranan Minecraft): portal, sistem dan jabatan yang membentuk portal kerajaan dalam permainan ini." />
+  <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/ms/about/" />
+  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale:alternate" content="en_MY" />
+  <meta property="og:site_name" content="The Legend of Legiona" />
+  <meta property="og:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <meta property="og:image:width" content="500" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Tentang Kami — Kerajaan The Legend of Legiona" />
+  <meta name="twitter:description" content="Gambaran keseluruhan ekosistem web kerajaan The Legend of Legiona (negara main peranan Minecraft): portal, sistem dan jabatan yang membentuk portal kerajaan dalam permainan ini." />
+  <meta name="twitter:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
+  <meta name="theme-color" content="#c8962a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
+  <link rel="stylesheet" href="/gov/assets/css/style.css">
+</head>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
+
+  <!-- TOPBAR (gov/_includes/topbar.html; BM labels because lang: ms) -->
+  {% include topbar.html %}
+
+  <!-- NOTICE BANNER -->
+  <div class="notice-banner"></div>
+
+  <script src="/gov/assets/js/partials.js"></script>
+
+  <!-- NAV WRAPPER -->
+  <div class="nav-wrapper">
+    <nav>
+      <div class="nav-logo">THELOL GOV</div>
+      <ul class="nav-links">
+        <li><a href="#home">Gambaran</a></li>
+        <li><a href="#why" class="active">Mengapa Portal Ini</a></li>
+        <li><a href="#navigate">Navigasi</a></li>
+        <li><a href="#built">Dibina Oleh</a></li>
+        <li><a href="/gov/ms/">← Kembali ke Kerajaan</a></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" onclick="toggleMenu()">Gambaran</a>
+      <a href="#why" onclick="toggleMenu()">Mengapa Portal Ini</a>
+      <a href="#navigate" onclick="toggleMenu()">Navigasi</a>
+      <a href="#built" onclick="toggleMenu()">Dibina Oleh</a>
+      <a href="/gov/ms/" onclick="toggleMenu()">← Kembali ke Kerajaan</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="home" style="position:relative;">
+    <div class="hero-bg"></div>
+    <img src="/gov/assets/images/logo.png" alt="Kerajaan The LoL" class="hero-seal" />
+    <div class="hero-overline">Tentang Portal Ini</div>
+    <h1 class="hero-title">Mengapa Portal <em>Kerajaan</em>?</h1>
+    <p class="hero-sub">Portal pentadbiran, ketelusan dan rekod awam The Legend of Legiona, sebuah negara main peranan Minecraft &nbsp;·&nbsp; Sejak 2021</p>
+    <div class="live-badge" style="opacity:0;animation:fadeUp 0.8s ease 0.75s forwards;">
+      <span class="live-dot"></span> pAIz v5.3 Dalam Talian &nbsp;·&nbsp; Tanya Apa Sahaja di Bawah
+    </div>
+    <div class="hero-btns">
+      <a href="#why" class="btn-primary">Baca Misi Kami</a>
+      <button class="btn-outline" onclick="openPaiz()">Sembang dengan pAIz ↗</button>
+    </div>
+  </div>
+
+  <!-- WHY THIS PORTAL -->
+  <div class="full-bg-dark2" id="why">
+    <div style="max-width:1200px;margin:0 auto;padding:100px 24px;">
+      <div class="section-tag">Tujuan Portal</div>
+      <h2 class="section-title">Mengapa Laman Web <em>Kerajaan</em> The LoL?</h2>
+      <p class="section-desc">
+        The Legend of Legiona lebih daripada sebuah negara Minecraft: ia komuniti yang mempunyai sejarah, struktur pentadbiran dan wawasan untuk masa depan.
+        Portal ini wujud untuk menjadikan struktur itu kelihatan, mudah dicapai dan kekal. Inilah sebabnya kami membinanya.
+      </p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num">01 // TUJUAN</div>
+          <h4>Ketelusan dalam Pentadbiran</h4>
+          <p>Setiap negara, sebenar atau maya, berhutang kejelasan kepada rakyatnya. Portal ini menerbitkan proklamasi rasmi, sejarah negara, dokumen perundangan dan struktur kerajaan dalam permainan supaya setiap ahli The LoL faham cara negara mereka beroperasi dan siapa bertanggungjawab atas apa.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02 // TUJUAN</div>
+          <h4>Rekod Awam yang Kekal</h4>
+          <p>Dunia Minecraft ditetapkan semula. Mesej Discord tenggelam. Tetapi portal ini memelihara sejarah rasmi The LoL, iaitu dokumen pengasasan, rekod pilihan raya, garis masa krisis dan keputusan dasar, dalam bentuk yang kekal melangkaui mana-mana era pelayan, termasuk Kawaiisho: Season 3 sekarang.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03 // TUJUAN</div>
+          <h4>Pentadbiran yang Tersusun</h4>
+          <p>Portal kerajaan menunjukkan bahawa The LoL beroperasi dengan struktur dan kesungguhan. Apabila ISC menerbitkan mandat perisikan, apabila Arkib Perundangan menyusun undang-undang kewarganegaraan, dan apabila Proklamasi boleh dimuat turun dalam PDF, ia menunjukkan bahawa The LoL ialah institusi komuniti yang tersusun, bukan sekadar sekumpulan pemain. (Semuanya kekal main peranan dalam permainan.)</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">04 // TUJUAN</div>
+          <h4>Mudah Dicapai oleh Semua Rakyat</h4>
+          <p>Bukan semua orang berada dalam setiap panggilan Discord atau dalam permainan ketika keputusan dibuat. Portal ini memastikan rakyat boleh mencapai dokumen rasmi, memahami hak mereka di bawah Piagam Hak, dan tahu ke mana hendak pergi untuk maklumat, pada bila-bila masa dan dari mana-mana peranti.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">05 // TUJUAN</div>
+          <h4>Hab Pusat untuk Semua Cabang</h4>
+          <p>Kerajaan The LoL mempunyai beberapa cabang: ISC, The Black House, perkhidmatan rakyat dan Arkib Perundangan yang semakin berkembang. Portal ini menghubungkan semuanya di bawah satu domain, supaya rakyat dan pelawat sentiasa mempunyai satu pintu masuk yang boleh dipercayai, tidak kira cabang mana yang mereka perlukan.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">06 // TUJUAN</div>
+          <h4>Mempamerkan Apa yang Kami Bina</h4>
+          <p>The LoL telah mencapai perkara luar biasa: laluan kereta api lebih 4,800 blok, menara berkembar, pilihan raya demokratik dan pemulihan selepas krisis. Portal ini tempat kisah itu diceritakan dengan maruah dan persembahan yang sewajarnya, direka untuk mencerminkan kebanggaan dan cita-cita negara.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MISSION STATEMENT -->
+  <section>
+    <div class="section-tag">Kenyataan Misi Portal</div>
+    <div class="mission-block">
+      <span class="quote-mark">"</span>
+      <blockquote>
+        Kami membina portal ini kerana setiap tindakan pentadbiran layak direkodkan,
+        setiap rakyat layak mendapat ketelusan, dan setiap negara, walau sekecil mana pun,
+        layak diambil serius. Laman Web Kerajaan The LoL ialah komitmen itu
+        yang dizahirkan.
+      </blockquote>
+      <div class="attr">— The Black House // Pejabat Presiden</div>
+    </div>
+  </section>
+
+  <!-- NAVIGATE THE PORTAL -->
+  <div class="full-bg-dark2">
+    <div id="navigate" style="max-width:1200px;margin:0 auto;padding:100px 24px;">
+      <div class="section-tag">Peta Laman</div>
+      <h2 class="section-title">Navigasi <em>Portal</em></h2>
+      <p class="section-desc">Setiap halaman di portal ini mempunyai tujuan tertentu. Inilah panduan tentang apa yang anda akan temui dan ke mana hendak pergi. Halaman bertanda (EN) hanya tersedia dalam bahasa Inggeris.</p>
+      <div class="portal-grid">
+        <a href="/gov/ms/" class="portal-card">
+          <div class="portal-id">PORTAL-01 // Utama</div>
+          <h4>Laman Utama Kerajaan</h4>
+          <p>Halaman utama portal. Mengandungi Proklamasi Kedaulatan, garis masa sejarah negara, semua jabatan kerajaan, projek mega dan para penandatangan pengasas.</p>
+          <div class="portal-arrow">→ /gov/ms/</div>
+        </a>
+        <a href="/gov/ms/systems/citizenship/" class="portal-card">
+          <div class="portal-id">PORTAL-02 // Kewarganegaraan</div>
+          <h4>Portal Kewarganegaraan</h4>
+          <p>Mohon kewarganegaraan (dalam permainan), fahami hak anda di bawah Piagam Hak Rakyat, dan ketahui tentang Akta Kewarganegaraan. Termasuk proses keahlian penuh untuk rakyat baharu dan yang kembali.</p>
+          <div class="portal-arrow">→ /gov/ms/systems/citizenship/</div>
+        </a>
+        <a href="/gov/systems/archives/" class="portal-card" hreflang="en">
+          <div class="portal-id">PORTAL-03 // Arkib Perundangan</div>
+          <h4>Arkib Perundangan &amp; Dokumen (EN)</h4>
+          <p>Arkib boleh dicari bagi semua dokumen perundangan rasmi The LoL dalam permainan: akta kewarganegaraan, proklamasi presiden, piagam hak dan ordinan dasar. Boleh ditapis mengikut kategori.</p>
+          <div class="portal-arrow">→ /gov/systems/archives/</div>
+        </a>
+        <a href="/isc/ms/" class="portal-card">
+          <div class="portal-id">PORTAL-04 // ISC</div>
+          <h4>Internal Security Control</h4>
+          <p>Agensi perisikan dan keselamatan negara The LoL dalam permainan. Portal ISC merangkumi mandatnya, laporan ketelusan awam dan arkib awam ISC yang boleh dicari. Pengganti TLIO.</p>
+          <div class="portal-arrow">→ /isc/ms/</div>
+        </a>
+        <a href="/ms/" class="portal-card">
+          <div class="portal-id">PORTAL-05 // Negara</div>
+          <h4>Laman Utama The LoL</h4>
+          <p>Laman web utama negara, bukan sublaman kerajaan. Merangkumi gambaran keseluruhan negara, status pelayan Minecraft, kereta api TLSRL dan ekosistem Paiz Corp yang lebih luas.</p>
+          <div class="portal-arrow">→ /ms/</div>
+        </a>
+        <a href="#home" class="portal-card">
+          <div class="portal-id">PORTAL-06 // Info</div>
+          <h4>Tentang Portal Ini</h4>
+          <p>Anda berada di sini. Halaman ini menerangkan tujuan portal kerajaan, cara menavigasinya, siapa yang membinanya, dan cara berinteraksi dengan pAIz, pembantu AI kami.</p>
+          <div class="portal-arrow">→ Anda di sini</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUILT BY / CREDITS -->
+  <section id="built">
+    <div class="section-tag">Pembangunan &amp; Penghargaan</div>
+    <h2 class="section-title">Dibina oleh <em>Paiz Corp</em></h2>
+    <p class="section-desc">
+      Portal ini direka dan dibangunkan di bawah Paiz™ Corp, konglomerat negara The LoL (dalam permainan), sebagai sebahagian daripada mandat infrastruktur digitalnya.
+      Setiap halaman, komponen dan ciri dibuat dengan teliti untuk mencapai piawaian yang The LoL harapkan daripada institusi awamnya.
+    </p>
+    <div class="credits-grid">
+      <div class="credit-card">
+        <div class="credit-id">REKA BENTUK // Identiti</div>
+        <h4>Sistem Reka Bentuk</h4>
+        <p>Dibina di sekitar estetika gelap yang seragam: latar belakang gelap, sempadan satu piksel, dan emas (#c8962a) sebagai satu-satunya warna aksen. Tipografi: Playfair Display untuk kewibawaan, DM Mono untuk ketepatan teknikal, Outfit untuk kebolehbacaan.</p>
+      </div>
+      <div class="credit-card">
+        <div class="credit-id">TEKNOLOGI // Susunan</div>
+        <h4>Teknologi</h4>
+        <p>HTML, CSS dan JavaScript tulen, tanpa rangka kerja dan tanpa kebergantungan. Dihoskan di GitHub Pages untuk kebolehpercayaan, kelajuan dan kos sifar. Setiap halaman dimuatkan dengan pantas dan berfungsi pada mana-mana peranti.</p>
+      </div>
+      <div class="credit-card">
+        <div class="credit-id">CIRI // AI</div>
+        <h4>pAIz v5.3 — Omniscient</h4>
+        <p>Pembantu navigasi pintar yang dibangunkan oleh Bahagian Perisikan Paiz Corp. Dikuasakan oleh enjin pengetahuan berstruktur yang merangkumi sejarah penuh The LoL, jabatan, dokumen perundangan, NIS, Paiz Corp, FN SMP dan struktur portal, dengan sokongan dwibahasa (EN/BM) dan pratonton foto galeri.</p>
+      </div>
+      <div class="credit-card">
+        <div class="credit-id">PIAWAIAN // Pentadbiran</div>
+        <h4>Piawaian Dokumen</h4>
+        <p>Semua dokumen rasmi mengikut konvensyen nombor rujukan The LoL: THELOLGOV-YYYY-### untuk Kerajaan, BH-YYYY-### untuk The Black House, ISC-YYYY-### untuk ISC, dan PC-[SUB]-YYYY-### untuk anak syarikat Paiz Corp.</p>
+      </div>
+    </div>
+
+    <!-- Tech pills -->
+    <div style="margin-top:48px;">
+      <div class="section-tag">Teknologi yang Digunakan</div>
+      <div class="tech-row">
+        <span class="tech-pill">HTML5</span>
+        <span class="tech-pill">CSS3 + Custom Properties</span>
+        <span class="tech-pill">Vanilla JavaScript</span>
+        <span class="tech-pill">GitHub Pages</span>
+        <span class="tech-pill">Firebase Firestore</span>
+        <span class="tech-pill">Formspree</span>
+        <span class="tech-pill">Google Fonts</span>
+        <span class="tech-pill">Playfair Display</span>
+        <span class="tech-pill">DM Mono</span>
+        <span class="tech-pill">Outfit</span>
+        <span class="tech-pill">Grid Responsif</span>
+        <span class="tech-pill">Animasi CSS</span>
+        <span class="tech-pill">pAIz v5.3 Engine</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (gov/_includes/footer.html; BM because lang: ms) -->
+  {% include footer.html %}
+
+  <!-- pAIz CHATBOT WIDGET -->
+  <button id="paiz-toggle" onclick="togglePaiz()" aria-label="Buka chatbot pAIz">
+    <span class="toggle-icon" id="paiz-icon">✦</span>
+    <span class="toggle-label">pAIz</span>
+  </button>
+
+  <div id="paiz-panel" role="dialog" aria-label="Pembantu sembang pAIz">
+    <div class="paiz-header">
+      <div class="paiz-header-left">
+        <div class="paiz-avatar">p</div>
+        <div>
+          <div class="paiz-name">pAIz</div>
+          <div class="paiz-by">v5.3 · Paiz Corp Intelligence</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;">
+        <div class="paiz-status">
+          <span class="paiz-status-dot"></span> Dalam talian
+        </div>
+        <button class="paiz-close" onclick="togglePaiz()" aria-label="Tutup">✕</button>
+      </div>
+    </div>
+
+    <div class="paiz-messages" id="paiz-messages"></div>
+    <div class="paiz-suggestions" id="paiz-suggestions"></div>
+
+    <div class="paiz-input-row">
+      <input type="text" id="paiz-input" placeholder="Tanya atau taip /help untuk arahan…" aria-label="Mesej kepada pAIz" autocomplete="off" />
+      <button id="paiz-send" onclick="paizSend()">HANTAR</button>
+    </div>
+    <div class="paiz-powered">pAIz v5.3 // PAIZ CORP INTELLIGENCE DIVISION // KAWAIISHO: SEASON 3</div>
+  </div>
+
+  <script src="https://faizzzlol.github.io/paizcorp/assets/js/pAIz-engine.js" defer></script>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+
+    let paizOpen        = false;
+    let paizBusy        = false;
+    let paizInitialized = false;
+
+    function togglePaiz() {
+      paizOpen = !paizOpen;
+      document.getElementById('paiz-panel').classList.toggle('open', paizOpen);
+      document.getElementById('paiz-icon').textContent = paizOpen ? '✕' : '✦';
+      if (paizOpen && !paizInitialized) _initGreeting();
+    }
+    function openPaiz() {
+      if (!paizOpen) togglePaiz();
+    }
+
+    function _initGreeting() {
+      paizInitialized = true;
+      _waitForEngine(() => {
+        const match = PaizEngine.bestMatch('hello');
+        if (match && match.type === 'text') {
+          appendMsg('bot', match.entry.r(true));
+          showSuggestions(match.entry.fup || PaizEngine.ALL_CHIPS.all);
+        } else {
+          appendMsg('bot',
+            `Hai! Saya <strong>pAIz v${PaizEngine.VERSION} — Omniscient</strong>, AI rasmi The LoL. 🟩<br><br>` +
+            `Cuba arahan: <kbd>/gov</kbd> · <kbd>/isc</kbd> · <kbd>/fnsmp</kbd> · <kbd>/search [topik]</kbd> · <kbd>/show [foto]</kbd> · <kbd>/help</kbd>`
+          );
+          showSuggestions(PaizEngine.ALL_CHIPS.all);
+        }
+      });
+    }
+
+    function _waitForEngine(cb) {
+      if (window.PaizEngine) { cb(); return; }
+      const t = setInterval(() => {
+        if (window.PaizEngine) { clearInterval(t); cb(); }
+      }, 80);
+    }
+
+    function processQuery(text) {
+      if (paizBusy || !text.trim()) return;
+      paizBusy = true;
+      document.getElementById('paiz-input').value = '';
+      document.getElementById('paiz-suggestions').innerHTML = '';
+      appendMsg('user', escapeHtml(text));
+      const typing = showTyping();
+      const delay  = 360 + Math.random() * 260;
+      setTimeout(() => {
+        typing.remove();
+        _waitForEngine(() => {
+          _respond(text);
+          paizBusy = false;
+          document.getElementById('paiz-input').focus();
+        });
+      }, delay);
+    }
+
+    function _respond(text) {
+      // Bahasa Malaysia page: answer in BM unless the question is clearly English.
+      const bm = PaizEngine.detectBM(text) || !/\b(the|what|who|how|where|is|are|show|tell)\b/i.test(text);
+      const q  = text.trim().toLowerCase();
+      if (q.startsWith('/')) { _handleSlash(q, bm); return; }
+      if (PaizEngine.isShowIntent(text)) {
+        const m = PaizEngine.bestMatch(text);
+        if (m && m.type === 'image') {
+          appendMsg('bot', PaizEngine.imgGrid(m.entry.images, m.entry.era) + '<br>' + m.entry.r(bm));
+          showSuggestions(m.entry.fup || PaizEngine.ALL_CHIPS.images);
+          return;
+        }
+      }
+      if (PaizEngine.isSearchIntent(text)) {
+        const sq      = text.replace(/^(search|cari|find|look for|lookup|look up|apa ada pasal|ada tak|seach)\s*/i, '').trim();
+        const portals = PaizEngine.searchPortals(sq);
+        if (portals.length) {
+          const links = portals.map(p => `<a href="${p.url}">→ ${p.name}</a> — ${p.desc}`).join('<br>');
+          appendMsg('bot', `<strong>${bm ? 'Carian' : 'Search'}: "${escapeHtml(sq)}"</strong><br><br>${links}`);
+          showSuggestions(PaizEngine.ALL_CHIPS.all);
+          return;
+        }
+      }
+      const m = PaizEngine.bestMatch(text);
+      if (m) {
+        if (m.type === 'image') {
+          appendMsg('bot', PaizEngine.imgGrid(m.entry.images, m.entry.era) + '<br>' + m.entry.r(bm));
+          showSuggestions(m.entry.fup || PaizEngine.ALL_CHIPS.images);
+        } else {
+          appendMsg('bot', m.entry.r(bm));
+          showSuggestions(m.entry.fup || PaizEngine.ALL_CHIPS.all);
+        }
+      } else {
+        appendMsg('bot', PaizEngine.fallback(bm));
+        showSuggestions(PaizEngine.ALL_CHIPS.all);
+      }
+    }
+
+    function _handleSlash(cmd, bm) {
+      const parts = cmd.slice(1).split(/\s+/);
+      const base  = parts[0];
+      const rest  = parts.slice(1).join(' ').trim();
+      const _quick = (query, chips) => {
+        const m = PaizEngine.bestMatch(query);
+        if (m && m.type === 'text') {
+          appendMsg('bot', m.entry.r(bm));
+          showSuggestions(m.entry.fup || chips || PaizEngine.ALL_CHIPS.all);
+        }
+      };
+      switch (base) {
+        case 'help': _quick('help commands', PaizEngine.ALL_CHIPS.all); break;
+        case 'clear':
+          document.getElementById('paiz-messages').innerHTML = '';
+          document.getElementById('paiz-suggestions').innerHTML = '';
+          appendMsg('bot', bm ? 'Chat dibersihkan. 🧹' : 'Chat cleared. 🧹');
+          showSuggestions(PaizEngine.ALL_CHIPS.all); break;
+        case 'gov': _quick('government structure', PaizEngine.ALL_CHIPS.gov); break;
+        case 'isc': _quick('isc agency', PaizEngine.ALL_CHIPS.gov); break;
+        case 'fn': _quick('fn squad', PaizEngine.ALL_CHIPS.fn); break;
+        case 'fnsmp': _quick('fn smp overview', PaizEngine.ALL_CHIPS.fnsmp); break;
+        case 'search': {
+          if (!rest) { appendMsg('bot', bm ? 'Taip <kbd>/search [topik]</kbd>' : 'Type <kbd>/search [topic]</kbd>'); showSuggestions(PaizEngine.ALL_CHIPS.all); break; }
+          const portals = PaizEngine.searchPortals(rest);
+          const kbHits  = PaizEngine.searchAllKB(rest);
+          if (!portals.length && !kbHits.length) { appendMsg('bot', PaizEngine.fallback(bm)); showSuggestions(PaizEngine.ALL_CHIPS.all); break; }
+          let html = `<strong>${bm ? 'Carian' : 'Search'}: "${escapeHtml(rest)}"</strong><br><br>`;
+          if (portals.length) html += `<strong>${bm ? 'Portal:' : 'Portals:'}</strong><br>` + portals.map(p => `<a href="${p.url}">→ ${p.name}</a>`).join('<br>') + '<br><br>';
+          if (kbHits.length) { const topHit = kbHits[0]; if (topHit.type === 'text' && topHit.entry.r) html += `<strong>${bm ? 'Info teratas:' : 'Top result:'}</strong><br>` + topHit.entry.r(bm); }
+          appendMsg('bot', html);
+          showSuggestions(kbHits[0]?.entry?.fup || PaizEngine.ALL_CHIPS.all); break;
+        }
+        case 'show': {
+          if (!rest) { appendMsg('bot', bm ? 'Taip <kbd>/show [topik]</kbd> — contoh: <kbd>/show tlcc</kbd>' : 'Type <kbd>/show [topic]</kbd> — e.g. <kbd>/show tlcc</kbd>'); showSuggestions(PaizEngine.ALL_CHIPS.images); break; }
+          const m = PaizEngine.bestMatch('show ' + rest);
+          if (m && m.type === 'image') { appendMsg('bot', PaizEngine.imgGrid(m.entry.images, m.entry.era) + '<br>' + m.entry.r(bm)); showSuggestions(m.entry.fup || PaizEngine.ALL_CHIPS.images); }
+          else if (m && m.type === 'text') { appendMsg('bot', m.entry.r(bm)); showSuggestions(m.entry.fup || PaizEngine.ALL_CHIPS.images); }
+          else { appendMsg('bot', bm ? `Gambar untuk <em>"${escapeHtml(rest)}"</em> tidak ditemui. Cuba: <kbd>/show tlcc</kbd> · <kbd>/show tlsrl</kbd> · <kbd>/show neverland</kbd>` : `No photos found for <em>"${escapeHtml(rest)}"</em>. Try: <kbd>/show tlcc</kbd> · <kbd>/show tlsrl</kbd> · <kbd>/show neverland</kbd>`); showSuggestions(PaizEngine.ALL_CHIPS.images); }
+          break;
+        }
+        case 'theme': appendMsg('bot', bm ? 'Tema toggle akan datang untuk portal kerajaan ini! 🎨' : 'Theme toggle coming soon for this gov portal! 🎨'); showSuggestions(PaizEngine.ALL_CHIPS.all); break;
+        default: appendMsg('bot', bm ? `Arahan <code>/${escapeHtml(base)}</code> tidak dikenali. Cuba <kbd>/help</kbd>.` : `Unknown command <code>/${escapeHtml(base)}</code>. Try <kbd>/help</kbd>.`); showSuggestions(PaizEngine.ALL_CHIPS.all);
+      }
+    }
+
+    function appendMsg(role, html) {
+      const container = document.getElementById('paiz-messages');
+      const msg       = document.createElement('div');
+      msg.className   = `msg ${role}`;
+      const bubble    = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.innerHTML = html;
+      msg.appendChild(bubble);
+      container.appendChild(msg);
+      container.scrollTop = container.scrollHeight;
+      return msg;
+    }
+    function showTyping() {
+      return appendMsg('bot', '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>');
+    }
+    function showSuggestions(chips) {
+      const s = document.getElementById('paiz-suggestions');
+      s.innerHTML = '';
+      (chips || []).forEach(text => {
+        const chip        = document.createElement('button');
+        chip.className    = 'suggestion-chip';
+        chip.textContent  = text;
+        chip.onclick      = () => processQuery(text);
+        s.appendChild(chip);
+      });
+    }
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+    function paizSend() {
+      const text = document.getElementById('paiz-input').value.trim();
+      if (text) processQuery(text);
+    }
+    document.getElementById('paiz-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') paizSend();
+    });
+    if (window.location.hash === '#paiz') openPaiz();
+  </script>
+  <script type="module" src="/gov/assets/js/stats.js"></script>
+</body>
+</html>
