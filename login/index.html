@@ -7,6 +7,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staff Login — The Legend of Legiona</title>
+<script>
+  // Remove credentials that an old broken version of this page put in the
+  // URL (?email=…&password=…), so they don't stay in the address bar.
+  (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.has('password') || q.has('email')) {
+      q.delete('password'); q.delete('email');
+      var s = q.toString();
+      history.replaceState(null, '', location.pathname + (s ? '?' + s : '') + location.hash);
+    }
+  })();
+</script>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
 
@@ -147,7 +159,9 @@
 
   <p class="login-error" id="loginError"></p>
 
-  <form id="loginForm">
+  <!-- method=post + onsubmit guard: even if the script below fails to load,
+       the browser must never put the password in the URL. -->
+  <form id="loginForm" method="post" action="/gov/login/" onsubmit="if(!window.__loginReady){event.preventDefault();var e=document.getElementById('loginError');e.textContent='Sign-in is still loading or could not load. Check your connection and reload the page.';e.style.display='block';}">
     <div class="login-field">
       <label for="email">Email</label>
       <input type="email" id="email" name="email" autocomplete="username" required>
@@ -156,7 +170,7 @@
       <label for="password">Password</label>
       <input type="password" id="password" name="password" autocomplete="current-password" required>
     </div>
-    <button type="submit" class="login-submit" id="submitBtn">Sign In</button>
+    <button type="submit" class="login-submit" id="submitBtn" disabled>Loading…</button>
   </form>
 
   <p class="login-footnote">Not affiliated with Kawaiisho, Mojang, or Microsoft/Minecraft.</p>
@@ -176,11 +190,19 @@
 
   // Same Firebase config used across gov + isc — keep this in sync with the
   // rest of the site rather than hardcoding a second copy long-term.
+  // Full web config, identical to the dashboard and ISC portal. These
+  // values are public by design (Firebase web API keys are not secrets;
+  // access is enforced by the Firestore rules). The old copy here had no
+  // apiKey, so getAuth() threw on load, the submit handler never attached,
+  // and the browser fell back to a plain GET submit that put the email and
+  // password in the address bar.
   const firebaseConfig = {
-    projectId: "the-legend-of-legiona-the-lol",
-    appId: "1:29247096448:web:370f536ad630c088b94865",
-    // apiKey, authDomain, etc. — pull from your existing firebase-config.js
-    // rather than duplicating secrets across files.
+    apiKey:            "AIzaSyAgrLJDO8F6yyVLFubiZdRGiEl5ICRSAdQ",
+    authDomain:        "the-legend-of-legiona-the-lol.firebaseapp.com",
+    projectId:         "the-legend-of-legiona-the-lol",
+    storageBucket:     "the-legend-of-legiona-the-lol.firebasestorage.app",
+    messagingSenderId: "29247096448",
+    appId:             "1:29247096448:web:370f536ad630c088b94865",
   };
 
   const app = initializeApp(firebaseConfig);
@@ -256,11 +278,22 @@
       window.location.href = redirectPath;
     } catch (err) {
       console.error("Login failed:", err);
-      showError("Incorrect email or password.");
+      const code = (err && err.code) || "";
+      showError(
+        /auth\/(invalid-credential|wrong-password|user-not-found|invalid-email)/.test(code) ? "Incorrect email or password." :
+        code === "auth/too-many-requests" ? "Too many attempts. Wait a few minutes, or reset the password in Firebase." :
+        code === "auth/network-request-failed" ? "Network error. Check your connection and try again." :
+        "Sign-in failed (" + (code || "unknown error") + ")."
+      );
       submitBtn.disabled = false;
       submitBtn.textContent = "Sign In";
     }
   });
+
+  // Ready: the handler above is attached, so allow submitting.
+  window.__loginReady = true;
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Sign In";
 </script>
 
 </body>
