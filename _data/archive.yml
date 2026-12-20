@@ -218,7 +218,8 @@ historic:
   - { ref: "LOG-2024-06-23", date: "23 Jun 2024", title: "The LoL Service Tax", text: "1% on every transaction made through a computer. Citizens buying are not charged.", tags: "service tax 1% transaction computer citizens 2024" }
   - { ref: "LOG-2024-07-02", date: "2 Jul 2024", title: "Transaction Log", text: "Every sale in The LoL must be reported with buyer, delivery method, items, price and tax.", tags: "transaction log sales report buyer delivery tax 2024" }
 
-# Set to true once the "National Records (Consolidated Edition 2026)"
-# Drive folder is shared as "Anyone with the link: Viewer". Until then
-# the page links only the original files, which are already public.
-consolidated_public: false
+# true: the "National Records (Consolidated Edition 2026)" Drive folder
+# and its documents are shared as "Anyone with the link: Viewer"
+# (since 20 Dec 2026), so cards show "Read 2026 edition" buttons.
+# Set to false to link only the original files.
+consolidated_public: true
