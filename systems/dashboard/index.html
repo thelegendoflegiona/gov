@@ -74,6 +74,10 @@
     .auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
     .auth-err { font-family: var(--fM); font-size: 9px; letter-spacing: 0.12em; color: var(--red-l); text-align: center; margin-top: 12px; display: none; }
     .auth-err.show { display: block; }
+    #authDenied { line-height: 1.7; text-transform: none; }
+    .auth-signout { margin-top: 12px; background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+    .auth-signout:hover { background: rgba(200,150,42,0.12); color: var(--gold); }
+    .auth-signout[hidden] { display: none; }
     .auth-foot { font-family: var(--fM); font-size: 8px; letter-spacing: 0.12em; color: var(--dim); text-align: center; margin-top: 20px; }
 
     /* ── MAIN ── */
@@ -540,6 +544,8 @@
       </div>
       <button class="auth-submit" id="authSubmitBtn" onclick="attemptAuth()">AUTHENTICATE →</button>
       <div class="auth-err" id="authErr">// INCORRECT CREDENTIALS — ACCESS DENIED</div>
+      <div class="auth-err" id="authDenied" role="alert"></div>
+      <button class="auth-submit auth-signout" id="authSignOut" type="button" hidden>SIGN OUT / SWITCH ACCOUNT</button>
     </div>
     <div class="auth-foot">THELOLGOV · The Black House · Faiz4224 Administration</div>
   </div>
@@ -1312,8 +1318,46 @@
   window._signIn  = (email, password) => signInWithEmailAndPassword(auth, email, password);
   window._signOut = () => signOut(auth);
 
-  onAuthStateChanged(auth, user => {
+  // Roles allowed in this console. Same admins/{uid}.role field the shared
+  // auth-guard.js checks for the ISC portal; a missing role is refused.
+  const DASHBOARD_ROLES = ['super-admin', 'dept-admin'];
+
+  async function dashboardAccess(user) {
+    try {
+      const snap = await getDoc(doc(db, 'admins', user.uid));
+      if (!snap.exists()) return 'This account is not registered as an admin.';
+      const role = (snap.data() || {}).role;
+      if (!role) return 'This admin account has no role. A super-admin must set role = "super-admin" (or "dept-admin") on admins/' + user.uid + ' in Firestore.';
+      if (!DASHBOARD_ROLES.includes(role)) return 'Role "' + role + '" cannot use the government admin console.';
+      return '';
+    } catch (e) {
+      return 'Could not verify your admin role (' + ((e && e.code) || 'network error') + '). Reload to try again.';
+    }
+  }
+
+  function showDenied(user, reason) {
+    document.getElementById('authGate').classList.remove('hidden');
+    document.getElementById('mainContent').classList.remove('visible');
+    const d = document.getElementById('authDenied');
+    d.textContent = '// ACCESS DENIED — ' + reason + ' (signed in as ' + (user.email || user.uid) + ')';
+    d.classList.add('show');
+    document.getElementById('authErr').classList.remove('show');
+    document.getElementById('authSignOut').hidden = false;
+    const btn = document.getElementById('authSubmitBtn');
+    btn.disabled = false; btn.textContent = 'AUTHENTICATE →';
+  }
+
+  document.getElementById('authSignOut').addEventListener('click', () => {
+    signOut(auth).then(() => {
+      document.getElementById('authDenied').classList.remove('show');
+      document.getElementById('authSignOut').hidden = true;
+    });
+  });
+
+  onAuthStateChanged(auth, async user => {
     if (user) {
+      const denied = await dashboardAccess(user);
+      if (denied) { showDenied(user, denied); return; }
       document.getElementById('authGate').classList.add('hidden');
       document.getElementById('mainContent').classList.add('visible');
       const emailEl = document.getElementById('sessionEmail');
