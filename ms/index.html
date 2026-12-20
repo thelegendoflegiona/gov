@@ -1,0 +1,396 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition of /gov/ (keep in step with gov/index.html).
+lang: ms
+alt_url: /gov/
+---
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Legend of Legiona — Kerajaan</title>
+  <meta name="description" content="Portal kerajaan The Legend of Legiona (The LoL), negara main peranan dalam komuniti Minecraft di pelayan Kawaiisho, Season 3. Tiada kaitan dengan Kerajaan Malaysia." />
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/ms/" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Legend of Legiona — Kerajaan" />
+  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale:alternate" content="en_MY" />
+  <meta property="og:description" content="Portal kerajaan The Legend of Legiona (The LoL), negara main peranan dalam komuniti Minecraft di pelayan Kawaiisho, Season 3. Tiada kaitan dengan Kerajaan Malaysia." />
+  <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/ms/" />
+  <meta property="og:site_name" content="The Legend of Legiona" />
+  <meta property="og:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <meta property="og:image:width" content="500" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="The Legend of Legiona — Kerajaan" />
+  <meta name="twitter:description" content="Portal kerajaan The Legend of Legiona (The LoL), negara main peranan dalam komuniti Minecraft di pelayan Kawaiisho, Season 3. Tiada kaitan dengan Kerajaan Malaysia." />
+  <meta name="twitter:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
+  <meta name="theme-color" content="#c8962a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- [PERF-1] Non-blocking font load.
+       Was: <link href="…" rel="stylesheet"> which blocked first paint.
+       Now:  preload as="style" fetches in parallel; onload promotes to stylesheet.
+       display=swap in the URL means text is visible immediately in fallback fonts.
+       <noscript> covers the no-JS edge case. -->
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
+  <link rel="stylesheet" href="/gov/assets/css/style.css">
+</head>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
+
+  <!-- TOPBAR (gov/_includes/topbar.html; BM labels because lang: ms) -->
+  {% include topbar.html %}
+
+  <!-- NOTICE BANNER -->
+  <div class="notice-banner"></div>
+
+  <script src="/gov/assets/js/partials.js"></script>
+
+  <!-- NAV WRAPPER -->
+  <div class="nav-wrapper">
+    <nav>
+      <div class="nav-logo">THELOL GOV</div>
+      <ul class="nav-links">
+        <li><a href="#home">Utama</a></li>
+        <li><a href="#proclamation">Proklamasi</a></li>
+        <li><a href="#history">Sejarah</a></li>
+        <li><a href="#departments">Jabatan</a></li>
+        <li><a href="#megaprojects">Projek Mega</a></li>
+        <li><a href="#founders">Pengasas</a></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" onclick="toggleMenu()">Utama</a>
+      <a href="#proclamation" onclick="toggleMenu()">Proklamasi</a>
+      <a href="#history" onclick="toggleMenu()">Sejarah</a>
+      <a href="#departments" onclick="toggleMenu()">Jabatan</a>
+      <a href="#megaprojects" onclick="toggleMenu()">Projek Mega</a>
+      <a href="#founders" onclick="toggleMenu()">Pengasas</a>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div id="home" style="position:relative;">
+    <div class="hero-bg"></div>
+    <img src="/gov/assets/images/logo.png" alt="Logo Kerajaan The LoL" class="hero-seal" />
+    <div class="hero-overline">Inilah The LoL</div>
+    <h1 class="hero-title" lang="en">The Legend of <em>Legiona</em></h1>
+    <p class="hero-sub">Portal Kerajaan Dalam Permainan &nbsp;·&nbsp; THELOL GOV &nbsp;·&nbsp; Sejak 2021</p>
+    <div class="live-badge" style="opacity:0;animation:fadeUp 0.8s ease 0.75s forwards;">
+      <span class="live-dot"></span> Portal Aktif &nbsp;·&nbsp; Pentadbiran Aktif 2026
+    </div>
+    <div class="hero-btns">
+      <a href="#proclamation" class="btn-primary">Baca Proklamasi</a>
+      <a href="#history" class="btn-outline">Sejarah Negara</a>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS -->
+  <div class="full-bg-dark2">
+    <div style="max-width:1200px;margin:0 auto;padding:60px 24px;">
+      <div class="section-tag">Pengumuman Terkini</div>
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.1em;color:var(--text-dim);">2026 // SEMASA</div>
+      <div class="ann-grid">
+        <div class="ann-card">
+          <div class="meta">2026 // SEMASA</div>
+          <div class="tag-pill tag-security">KESELAMATAN</div>
+          <h4>Internal Security Control (ISC) Secara Rasmi Mengambil Alih Mandat Perisikan daripada TLIO</h4>
+        </div>
+        <div class="ann-card">
+          <div class="meta">2026 // BERTERUSAN</div>
+          <div class="tag-pill tag-governance">PENTADBIRAN</div>
+          <h4>Model Pentadbiran Saksama — Pengawasan Diteruskan</h4>
+        </div>
+        <div class="ann-card">
+          <div class="meta">24 Dis 2021 // BERSEJARAH</div>
+          <div class="tag-pill tag-foundational">PENGASASAN</div>
+          <h4>Proklamasi Kedaulatan Ditandatangani oleh Tiga Pengasas</h4>
+        </div>
+        <div class="ann-card">
+          <div class="meta">2023 // DIARKIBKAN</div>
+          <div class="tag-pill tag-infrastructure">INFRASTRUKTUR</div>
+          <h4>Pemulihan Selepas Huru-hara — Fasa Pembinaan Semula Selesai</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCLAMATION -->
+  <section id="proclamation">
+    <div class="section-tag">Dokumen Pengasasan</div>
+    <div class="proc-card">
+      <img src="/gov/assets/images/TheLoL.png" alt="Mohor" class="proc-seal" />
+      <div class="proc-title">Proklamasi Kedaulatan The LoL</div>
+      <div class="proc-motto">"Atas Nama Perpaduan, Legasi dan Kemuliaan"</div>
+      <p class="proc-body">
+        Kami, para Pengasas dan Rakyat The Legend of Legiona, dengan ini mengisytiharkan kepada semua alam, dari Overworld hingga ke Nether dan End, penubuhan sebuah negara berdaulat dan bersatu yang dibina atas wawasan, keberanian dan persahabatan.<br /><br />
+        Pengisytiharan ini menandakan permulaan era di mana nilai keadilan, kemakmuran dan persaudaraan dijunjung tinggi. The Legend of Legiona (dahulunya dikenali sebagai The Sus) diasaskan melalui usaha dan impian bersama tiga Pengasasnya yang berwawasan.
+      </p>
+      <div class="proc-signers">
+        <div class="proc-signer">
+          <div class="name">Faiz</div>
+          <div class="role">Presiden Pertama &amp; Pemimpin Pengasas</div>
+        </div>
+        <div class="proc-signer">
+          <div class="name">Imii</div>
+          <div class="role">Pengasas Bersama &amp; Pembina Wawasan</div>
+        </div>
+        <div class="proc-signer">
+          <div class="name">Dyno</div>
+          <div class="role">Pengasas Bersama &amp; Ahli Strategi</div>
+        </div>
+      </div>
+      <div class="proc-downloads">
+        <a href="https://drive.google.com/file/d/1yzijC8JZ6EztSOtOHyiTrRJEo7obxBPH/view?usp=drive_link" class="btn-primary" hreflang="en">↓ Proklamasi (EN)</a>
+        <a href="/gov/systems/archives/" class="btn-outline" hreflang="en">📂 Arkib Perundangan</a>
+      </div>
+    </div>
+
+    <!-- PILLARS -->
+    <div style="margin-top:80px;">
+      <div class="section-tag">Prinsip Pengasasan Kami</div>
+      <p class="section-desc">Seperti yang ditetapkan dalam Proklamasi asal, The Legend of Legiona dibina atas empat tonggak kekal yang membimbing setiap tindakan pentadbiran dan kewarganegaraan.</p>
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01 // TONGGAK</div>
+          <h4>Perpaduan</h4>
+          <p>Semua pemain, sama ada pembina, pahlawan atau pengembara, berdiri sebagai satu, berusaha mencapai kehebatan bersama.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02 // TONGGAK</div>
+          <h4>Kebebasan</h4>
+          <p>Menjamin hak setiap rakyat untuk meneroka, mencipta dan berkembang dalam sempadan kita.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03 // TONGGAK</div>
+          <h4>Inovasi</h4>
+          <p>Memanfaatkan kemungkinan dunia Minecraft yang tiada batas untuk membina negara yang tiada tolok bandingnya.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">04 // TONGGAK</div>
+          <h4>Pertahanan &amp; Kehormatan</h4>
+          <p>Melindungi tanah kita daripada griefer, penyerbu dan ancaman sambil berpegang teguh pada prinsip keadilan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <div class="full-bg-dark2">
+    <div id="history" class="inner" style="max-width:1200px;margin:0 auto;padding:100px 24px;">
+      <div class="section-tag">Rekod Rasmi</div>
+      <h2 class="section-title">Sejarah <em>Negara</em></h2>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-date">24 Dis 2021</div>
+          <div class="tl-badge badge-founding">Era Pengasasan</div>
+          <h4>Penubuhan — The Legend Of Legiona</h4>
+          <p>Pada 24 Disember 2021 Faiz4224 membuka kumpulan "The Legend Of Legiona" bersama ItzDynozz dan Imii Kun, memberikan nama dan rumah kepada skuad era Neverland mereka, "The Sus". Kecil tetapi berwawasan, tiga pengasas ini meletakkan asas bagi apa yang kemudiannya menjadi negara paling berkuasa di Neverland. Pada era ini, EhekSquad, dipimpin oleh PhoenixAiman, PandaPutih dan Kagee, menyertai The Sus, walaupun status sebenar mereka sebagai rakyat, sekutu atau sekadar penduduk tidak pernah ditetapkan secara rasmi kerana The Sus tidak mempunyai dasar atau struktur pentadbiran. EhekSquad kemudiannya keluar dan bertapak semula secara bebas.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">22 Feb 2023</div>
+          <div class="tl-badge badge-expansion">Perluasan</div>
+          <h4>Lahir Semula &amp; Perluasan — Kerajaan Pertama</h4>
+          <p>Selepas 2022 yang sepi, negara ini dilancarkan semula sebagai "The Legend of Legiona Reborn" di Skyxion dan dengan pantas menjadi negara paling moden dan paling kaya di sana. Faiz4224 melantik Imii sebagai Naib Presiden pada 7 Mac 2023, meluluskan Akta Warisan 2023 pada 9 Mac dan berucap kepada negara sebagai Presiden pada 16 Mac.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">6–7 Mei 2023</div>
+          <div class="tl-badge badge-democratic">Pencapaian Demokrasi</div>
+          <h4>Pilihan Raya Presiden Pertama</h4>
+          <p>The LoL mengadakan Pilihan Raya Umum pertamanya melalui undian dalam talian pada 6–7 Mei 2023. UltraX2020 daripada Parti Pakatan Harapan Rakyat The LoL (PHRTL), sebuah parti dalam permainan, menang dan menjadi Presiden ke-2 The LoL: titik perubahan dalam pentadbirannya.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">10–15 Mei 2023</div>
+          <div class="tl-badge badge-conflict">Era Konflik</div>
+          <h4>Zaman Presiden UltraX2020 — Perpecahan &amp; Huru-hara</h4>
+          <p>Perbalahan dalaman timbul di bawah pemerintahan UltraX2020. Beliau mengarahkan TLCC dibatalkan, tapak Istana Presiden dimusnahkan, papan tanda The LoL City dibom dan TLCC diserang dengan TNT. Pada 15 Mei 2023 UltraX2020 membubarkan kerajaan dan mengembalikan kuasa kepada rakyat; Faiz4224, sebagai pengasas, memimpin usaha membina semula.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">Nov 2023</div>
+          <div class="tl-badge badge-rebuilding">Membina Semula</div>
+          <h4>Pemulihan Selepas Huru-hara &amp; Penubuhan TLIO</h4>
+          <p>Faiz4224 kembali memimpin. Puak rahsia PPTL menjadi badan perisikan TLIO (kini ISC) pada 8 November 2023, dan laluan Nether ke Spawn siap pada 17 Disember. Kereta api TLSRL menyusul pada 20 Februari 2024, dan The LoL menjadi Republik pada 9 Jun 2024.</p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-date">2025–2026</div>
+          <div class="tl-badge badge-current">Era Semasa</div>
+          <h4>Era Moden — ISC &amp; Kawaiisho: Season 3</h4>
+          <p>TLIO lahir semula sebagai Internal Security Control (ISC), agensi perisikan rasmi dalam permainan. The LoL kini berdiri sebagai lambang ketekunan dan inovasi di overworld, dalam era Kawaiisho: Season 3.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPARTMENTS -->
+  <section id="departments">
+    <div class="section-tag">Cabang The LoL</div>
+    <h2 class="section-title">Jabatan <em>Kerajaan</em></h2>
+    <div class="dept-grid">
+      <a href="/isc/ms/" class="dept-card">
+        <div class="dept-id">JAB-01 // Keselamatan</div>
+        <h4>Internal Security Control</h4>
+        <p>Pengganti TLIO. Agensi perisikan dan pertahanan utama yang melindungi kedaulatan The LoL (dalam permainan).</p>
+        <div class="dept-arrow">→ Lawati Portal</div>
+      </a>
+      <div class="dept-card" style="cursor:default;border-style:dashed;" aria-disabled="true">
+        <div class="dept-id">JAB-02 // Keadilan</div>
+        <h4>Pejabat Keadilan Negara</h4>
+        <p>Menjunjung Model Saksama. Penyelesaian pertikaian dalaman dan penguatkuasaan undang-undang negara.</p>
+        <div class="dept-arrow" style="color:var(--text-dim);">— Akan Datang</div>
+      </div>
+      <a href="/gov/systems/archives/" class="dept-card" hreflang="en">
+        <div class="dept-id">JAB-03 // Hikayat</div>
+        <h4>Kementerian Hikayat &amp; Arkib</h4>
+        <p>Memelihara sejarah negara, rekod proklamasi dan warisan budaya Legiona.</p>
+        <div class="dept-arrow">→ Lawati Portal</div>
+      </a>
+      <a href="/gov/systems/transport/" class="dept-card" hreflang="en">
+        <div class="dept-id">JAB-04 // Pengangkutan</div>
+        <h4>Kementerian Pengangkutan</h4>
+        <p>Badan kawal selia yang mengawasi semua infrastruktur pengangkutan negara, pengendali berlesen dan dasar rangkaian, termasuk TLSRL.</p>
+        <div class="dept-arrow">→ Lawati Portal</div>
+      </a>
+      <a href="/gov/systems/publicworks/" class="dept-card" hreflang="en">
+        <div class="dept-id">JAB-05 // Infrastruktur</div>
+        <h4>Bahagian Kerja Raya</h4>
+        <p>Mengawasi Menara Berkembar TLCC, ladang, jalan raya dan semua projek pembinaan negara.</p>
+        <div class="dept-arrow">→ Lawati Portal</div>
+      </a>
+      <div class="dept-card" style="cursor:default;border-style:dashed;" aria-disabled="true">
+        <div class="dept-id">JAB-06 // Luar Negeri</div>
+        <h4>Biro Hubungan Luar</h4>
+        <p>Menguruskan hubungan diplomatik dan hubungan antara negara di seluruh wilayah Kawaiisho.</p>
+        <div class="dept-arrow" style="color:var(--text-dim);">— Akan Datang</div>
+      </div>
+      <div class="dept-card" style="cursor:default;border-style:dashed;" aria-disabled="true">
+        <div class="dept-id">JAB-07 // Komunikasi</div>
+        <h4>Komunikasi The LoL</h4>
+        <p>Penyiaran negara, rangkaian The LoL News dan perkhidmatan maklumat awam.</p>
+        <div class="dept-arrow" style="color:var(--text-dim);">— Akan Datang</div>
+      </div>
+      <a href="/gov/economy/" class="dept-card" hreflang="en">
+        <div class="dept-id">JAB-08 // Perbendaharaan</div>
+        <h4>Perbendaharaan</h4>
+        <p>Penjaga Dolar The LoL (TL$): tambatan Skycoin, Senarai Harga Rasmi, cukai perdagangan dan Log Transaksi. Dalam permainan sahaja.</p>
+        <div class="dept-arrow">→ Lawati Portal</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- MEGAPROJECTS -->
+  <div class="full-bg-dark2">
+    <div id="megaprojects" style="max-width:1200px;margin:0 auto;padding:100px 24px;">
+      <div class="section-tag">Infrastruktur &amp; Pembangunan</div>
+      <h2 class="section-title">Projek Mega <em>Negara</em></h2>
+      <p class="section-desc">Dari menara berkembar hingga laluan kereta api lebih 4,800 blok, infrastruktur The LoL menjadi bukti apa yang boleh dibina oleh rakyat yang bersatu.</p>
+      <div class="mega-stats">
+        <div class="mega-stat"><div class="num">4,800+</div><div class="label">Blok Laluan // 3,066 Dibina</div></div>
+        <div class="mega-stat"><div class="num">~10</div><div class="label">Min // Masa Perjalanan</div></div>
+        <div class="mega-stat"><div class="num">4</div><div class="label">Laluan Kereta Api</div></div>
+      </div>
+      <div class="mega-grid">
+        <div class="mega-card">
+          <div class="mega-id">PROJEK MEGA-01 // Pengangkutan</div>
+          <h4>The LoL – Spawn Railway Link (TLSRL)</h4>
+          <p>Permata infrastruktur The LoL. TLSRL ialah laluan lebih 4,800 blok yang menghubungkan The LoL ke Spawn, dengan 3,066 blok dibina setakat ini (Fasa 1 dan 2) serta perkhidmatan biasa, ekspres dan kargo.</p>
+          <span class="status-pill status-operational">Beroperasi</span>
+          <div style="margin-top:14px;"><a href="https://faizzzlol.github.io/paizcorp/tlrailways/tlsrl" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);text-decoration:none;letter-spacing:0.1em;">LIHAT HALAMAN TLSRL →</a></div>
+        </div>
+        <div class="mega-card">
+          <div class="mega-id">PROJEK MEGA-02 // Seni Bina</div>
+          <h4>Menara Berkembar TLCC</h4>
+          <p>Menara Berkembar The LoL Convention Centre: mercu tanda paling ikonik di The LoL City dan lambang ketabahan negara, dipulihkan sepenuhnya selepas serangan TNT 2023.</p>
+          <span class="status-pill status-completed">Siap</span>
+        </div>
+        <div class="mega-card">
+          <div class="mega-id">PROJEK MEGA-03 // Ekonomi</div>
+          <h4>Kompleks Ladang Kebangsaan</h4>
+          <p>Tiga ladang sumber automatik, iaitu Ladang Besi, Ladang Totem dan Ladang Emas, yang menggerakkan enjin ekonomi dan kebajikan rakyat The LoL.</p>
+          <span class="status-pill status-operational">Beroperasi</span>
+        </div>
+        <div class="mega-card">
+          <div class="mega-id">PROJEK MEGA-04 // Korporat</div>
+          <h4>Paiz™ Corp</h4>
+          <p>Konglomerat negara di sebalik infrastruktur pembinaan dan pengangkutan The LoL (dalam permainan). Syarikat induk TL Railways dan Paiz™ Construction.</p>
+          <span class="status-pill status-active">Aktif</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOUNDERS -->
+  <section id="founders">
+    <div class="section-tag">Penandatangan Proklamasi</div>
+    <h2 class="section-title">Tiga <em>Pengasas</em></h2>
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="mc-avatar mc-avatar-lg" data-mc-avatar data-mc-username="Faiz4224">
+          <img class="mc-avatar-img" alt="">
+          <span class="mc-avatar-ph">F</span>
+        </div>
+        <h4>Faiz</h4>
+        <div class="role">Presiden Pertama // Pemimpin Pengasas</div>
+        <p>Ketabahan dan kebijaksanaannya meletakkan asas negara yang hebat ini. Pemimpin pada masa makmur dan juga krisis.</p>
+      </div>
+      <div class="founder-card">
+        <div class="mc-avatar mc-avatar-lg" data-mc-avatar data-mc-username="NOmoreIMII">
+          <img class="mc-avatar-img" alt="">
+          <span class="mc-avatar-ph">I</span>
+        </div>
+        <h4>Imii</h4>
+        <div class="role">Pengasas Bersama // Pembina Wawasan</div>
+        <p>Tonggak kekuatan yang dedikasinya membantu menjalin ikatan perpaduan yang mengekalkan rakyat Legiona.</p>
+      </div>
+      <div class="founder-card">
+        <div class="mc-avatar mc-avatar-lg" data-mc-avatar data-mc-username="Dynozauv">
+          <img class="mc-avatar-img" alt="">
+          <span class="mc-avatar-ph">D</span>
+        </div>
+        <h4>Dyno</h4>
+        <div class="role">Pengasas Bersama // Ahli Strategi</div>
+        <p>Kebijaksanaan dan kegigihannya menerangi jalan negara ke arah masa depan yang gemilang sejak hari-hari terawalnya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (gov/_includes/footer.html; BM because lang: ms) -->
+  {% include footer.html %}
+
+  <!-- [PERF-3] defer added — was parser-blocking; toggleMenu() is only called on
+       user interaction so it is never needed before the DOM is ready anyway. -->
+  <script src="/gov/assets/js/script.js" defer></script>
+  <script type="module" src="/gov/assets/js/stats.js"></script>
+  <script src="/gov/assets/js/avatar.js" defer></script>
+  <script defer>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('[data-mc-avatar]').forEach(function (el) {
+        mcSetAvatar(el, el.dataset.mcUsername, el.dataset.mcPlatform || 'java');
+      });
+    });
+  </script>
+</body>
+</html>

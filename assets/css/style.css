@@ -128,6 +128,28 @@ body.grain::before {
   overflow-x: auto; white-space: nowrap; scrollbar-width: none;
 }
 #topbar::-webkit-scrollbar { display: none; }
+#topbar { display: flex; align-items: center; }
+
+/* EN | BM switch at the right of the bar (pages with `alt_url:`) */
+.topbar-lang {
+  margin-left: auto; margin-right: 20px; flex-shrink: 0;
+  /* stays in view while the links scroll sideways on phones */
+  position: sticky; right: 12px; background: #08080d;
+  box-shadow: -14px 0 12px -2px #08080d;
+  display: inline-flex; align-items: stretch;
+  border: 1px solid rgba(200,150,42,0.35); border-radius: 2px;
+  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em;
+}
+.topbar-lang > * { display: flex; align-items: center; padding: 3px 9px; min-height: 22px; }
+.topbar-lang .tl-current { background: var(--gold); color: #08080d; }
+.topbar-lang a { color: var(--text-mid); text-decoration: none; transition: color 0.2s; }
+.topbar-lang a:hover, .topbar-lang a:focus-visible { color: var(--gold); }
+
+/* Text for screen readers only */
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 
 .topbar-inner {
   display: flex; align-items: center;

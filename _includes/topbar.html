@@ -5,14 +5,36 @@
      Do not add/remove/reorder without updating MAINTENANCE.md too.
      Built into every page by Jekyll (the Jekyll include "topbar.html"), so it is in the
      HTML from the first paint. The "active" class is applied by partials.js
-     based on the current URL — do not hardcode class="active" here. -->
-<a class="skip-link" href="#main-content">Skip to content</a>
+     based on the current URL — do not hardcode class="active" here.
+     Bahasa Malaysia: pages with `lang: ms` in front matter get the BM labels and
+     links. A page with `alt_url:` (the same page in the other language) also
+     gets the EN | BM switch. See MAINTENANCE.md → Bahasa Malaysia pages. -->
+{%- assign bm = false %}{% if page.lang == "ms" %}{% assign bm = true %}{% endif %}
+<a class="skip-link" href="#main-content">{% if bm %}Langkau ke kandungan{% else %}Skip to content{% endif %}</a>
 <div id="topbar">
   <div class="topbar-inner">
+    {%- if bm %}
+    <a href="/gov/ms/">KERAJAAN</a>
+    <a href="/gov/ms/systems/citizenship/">KEWARGANEGARAAN</a>
+    <a href="/gov/systems/id/" hreflang="en">KAD PENGENALAN</a>
+    <a href="/gov/systems/archives/" hreflang="en">ARKIB</a>
+    {%- else %}
     <a href="/gov/">GOVERNMENT</a>
     <a href="/gov/systems/citizenship/">CITIZENSHIP</a>
     <a href="/gov/systems/id/">IDENTITY CARD</a>
     <a href="/gov/systems/archives/">ARCHIVES</a>
+    {%- endif %}
   </div>
+  {%- if page.alt_url %}
+  <span class="topbar-lang" role="group" aria-label="{% if bm %}Bahasa{% else %}Language{% endif %}">
+    {%- if bm %}
+    <span class="tl-current" aria-current="true">BM</span>
+    <a href="{{ page.alt_url }}" hreflang="en" lang="en">EN<span class="visually-hidden"> — Read in English</span></a>
+    {%- else %}
+    <span class="tl-current" aria-current="true">EN</span>
+    <a href="{{ page.alt_url }}" hreflang="ms" lang="ms">BM<span class="visually-hidden"> — Baca dalam Bahasa Malaysia</span></a>
+    {%- endif %}
+  </span>
+  {%- endif %}
 </div>
 <div id="main-content" tabindex="-1"></div>
