@@ -34,7 +34,7 @@ const RESPONSES = {
 <strong>Documents</strong> — locate any official legal document<br>
 <strong>Departments</strong> — all six branches of government<br>
 <strong>ISC</strong> — The LoL's intelligence and security agency<br>
-<strong>Megaprojects</strong> — TLSRL railway, TLCC towers, farms, Paiz® Corp<br><br>
+<strong>Megaprojects</strong> — TLSRL railway, TLCC towers, farms, Paiz™ Corp<br><br>
 Just ask — I'll point you in the right direction.`,
     chips: ['The LoL history', 'Government departments', 'Legal documents', 'Navigate the portal']
   },
@@ -250,22 +250,22 @@ The full document is pending upload to the <a href="/gov/systems/archives/">Lega
 
   megaprojects: {
     text: `The LoL's national megaprojects stand as proof of what a united people can build:<br><br>
-<strong>TLSRL</strong> — The LoL–Spawn Railway Link. 4,800+-block route, 3,066 blocks built. ~10 min travel time. Operated by TL Railways under Paiz® Corp.<br><br>
+<strong>TLSRL</strong> — The LoL–Spawn Railway Link. 4,800+-block route, 3,066 blocks built. ~10 min travel time. Operated by TL Railways under Paiz™ Corp.<br><br>
 <strong>TLCC Twin Towers</strong> — The most iconic landmark in The LoL City. Attacked with TNT during the UltraX2020 crisis, fully restored.<br><br>
 <strong>National Farm Complex</strong> — Iron Farm, Totem Farm, and Gold Farm — all operational.<br><br>
-<strong>Paiz® Corp</strong> — The national conglomerate behind construction and transport infrastructure.<br><br>
+<strong>Paiz™ Corp</strong> — The national conglomerate behind construction and transport infrastructure.<br><br>
 <a href="/gov/#megaprojects">→ View all megaprojects on Government Home</a>`,
-    chips: ['TLSRL railway', 'TLCC Twin Towers', 'Paiz® Corp', 'National farms']
+    chips: ['TLSRL railway', 'TLCC Twin Towers', 'Paiz™ Corp', 'National farms']
   },
 
   tlsrl: {
     text: `The <strong>TLSRL (The LoL–Spawn Railway Link)</strong> is The LoL's crown jewel infrastructure project.<br><br>
 • <strong>4,800+ blocks</strong> on the full route, <strong>3,066</strong> built so far (Phases 1 and 2)<br>
 • <strong>~10 minutes</strong> travel time from The LoL to Spawn<br>
-• Operated by <strong>TL Railways</strong>, a subsidiary of Paiz® Corp<br>
+• Operated by <strong>TL Railways</strong>, a subsidiary of Paiz™ Corp<br>
 • Multiple service types: regular, express, and cargo<br><br>
 It is one of the most ambitious construction projects in Skyxion's history, connecting The LoL directly to the server spawn.`,
-    chips: ['Paiz® Corp', 'National megaprojects', 'TLCC Twin Towers', 'National farms']
+    chips: ['Paiz™ Corp', 'National megaprojects', 'TLCC Twin Towers', 'National farms']
   },
 
   tlcc: {
@@ -281,18 +281,18 @@ During the <strong>UltraX2020 crisis</strong>, the towers were attacked with TNT
 • <strong>Totem Farm</strong> — Totem of Undying production<br>
 • <strong>Gold Farm</strong> — Gold resource generation<br><br>
 <a href="/gov/#megaprojects">→ View on Government Home</a>`,
-    chips: ['National megaprojects', 'TLSRL railway', 'Paiz® Corp', 'Citizenship']
+    chips: ['National megaprojects', 'TLSRL railway', 'Paiz™ Corp', 'Citizenship']
   },
 
   paiz_corp: {
-    text: `<strong>Paiz® Corp</strong> is The Legend of Legiona's national conglomerate, responsible for the nation's construction and transport infrastructure.<br><br>
+    text: `<strong>Paiz™ Corp</strong> is The Legend of Legiona's national conglomerate, responsible for the nation's construction and transport infrastructure.<br><br>
 Its five subsidiaries are:<br>
 • <strong>TL Railways</strong> — National rail operator (TLSRL)<br>
 • <strong>Paiz™ Construction</strong> — National construction division<br>
 • <strong>PaizShop</strong> — Retail and commerce<br>
 • <strong>PaizChicken</strong> — Food service<br>
 • <strong>PaizProductions</strong> — Media and The LoL Movie<br><br>
-Paiz® Corp also built and maintains this government portal.`,
+Paiz™ Corp also built and maintains this government portal.`,
     chips: ['TLSRL railway', 'National megaprojects', 'About this portal', 'Government home']
   },
 
@@ -314,9 +314,9 @@ Key reasons it was built:<br>
 • <strong>Legitimacy</strong> — demonstrates that The LoL is a real institution with real governance<br>
 • <strong>Accessibility</strong> — citizens can access official information at any time, from any device<br>
 • <strong>Central hub</strong> — connects all branches of government under one domain<br><br>
-Built and maintained by <strong>Faiz4224</strong> under Paiz® Corp's digital infrastructure mandate.<br><br>
+Built and maintained by <strong>Faiz4224</strong> under Paiz™ Corp's digital infrastructure mandate.<br><br>
 <a href="/gov/about/">→ Full About Page</a>`,
-    chips: ['How was this built?', 'Navigate the portal', 'Paiz® Corp', 'Government home']
+    chips: ['How was this built?', 'Navigate the portal', 'Paiz™ Corp', 'Government home']
   },
 
   design_tech: {
@@ -329,7 +329,7 @@ Built and maintained by <strong>Faiz4224</strong> under Paiz® Corp's digital in
 • Single-pixel borders throughout<br>
 • Fonts: Playfair Display (headings), DM Mono (technical), Outfit (body)<br><br>
 <strong>pAIz</strong> is a local knowledge base with intent matching — no external API, no data sent anywhere, instant responses.`,
-    chips: ['About this portal', 'Paiz® Corp', 'Navigate the portal', 'Government home']
+    chips: ['About this portal', 'Paiz™ Corp', 'Navigate the portal', 'Government home']
   },
 
   navigate: {
@@ -472,7 +472,7 @@ const INTENTS = [
   },
   {
     id: 'paiz_corp',
-    patterns: ['paiz corp','paiz corporation','paiz®','subsidiary','subsidiaries','tl railways','paizshop','paizchicken','paizproductions','paiz construction','conglomerate','companies']
+    patterns: ['paiz corp','paiz corporation','paiz™','subsidiary','subsidiaries','tl railways','paizshop','paizchicken','paizproductions','paiz construction','conglomerate','companies']
   },
   {
     id: 'national_id',
