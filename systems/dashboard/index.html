@@ -822,9 +822,9 @@
         <table class="app-table">
           <thead><tr>
             <th></th><th>The LoL ID</th><th>Username</th><th>Status</th><th>Tier</th>
-            <th>Issued</th><th>Territory</th><th>Actions</th>
+            <th>Issued</th><th>Territory</th><th title="Standing from the ISC player files (in-game conduct only)">ISC</th><th>Actions</th>
           </tr></thead>
-          <tbody id="citizenTableBody"><tr><td colspan="8" class="tbl-loading">// Loading citizen registry...</td></tr></tbody>
+          <tbody id="citizenTableBody"><tr><td colspan="9" class="tbl-loading">// Loading citizen registry...</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -2165,20 +2165,51 @@ let allCitizens = [];
 
 async function loadAllCitizens() {
   const body=document.getElementById('citizenTableBody');
-  body.innerHTML='<tr><td colspan="8" class="tbl-loading">// Querying citizen registry...</td></tr>';
+  body.innerHTML='<tr><td colspan="9" class="tbl-loading">// Querying citizen registry...</td></tr>';
   try {
     const { collection, getDocs } = window._fire;
     const snap=await getDocs(collection(window._db,'citizens_private'));
     allCitizens=[];
     snap.forEach(d=>allCitizens.push({id:d.id,...d.data()}));
     allCitizens.sort((a,b)=>a.id.localeCompare(b.id));
+    await loadIscStanding();
     filterCitizens();
     logAct('ok',`LOADED citizens (${allCitizens.length} records)`);
   } catch(e) {
-    body.innerHTML=`<tr><td colspan="8" class="tbl-loading" style="color:var(--red-l)">// ERROR: ${e.message}</td></tr>`;
+    body.innerHTML=`<tr><td colspan="9" class="tbl-loading" style="color:var(--red-l)">// ERROR: ${esc(e.message)}</td></tr>`;
   }
 }
 window.loadAllCitizens = loadAllCitizens;
+
+// ISC standing per player (isc_standing, written by the ISC portal's
+// "Player files"). Only the standing and counts are shared with the
+// government console; the details stay in the ISC portal. Matched by
+// citizen ID, else by username. If the rules are not published yet the
+// column just shows a dash.
+let iscStanding = { byId: {}, byName: {}, ok: false };
+async function loadIscStanding() {
+  iscStanding = { byId: {}, byName: {}, ok: false };
+  try {
+    const { collection, getDocs } = window._fire;
+    const snap = await getDocs(collection(window._db, 'isc_standing'));
+    snap.forEach(d => {
+      const x = { key: d.id, ...d.data() };
+      if (x.citizenId) iscStanding.byId[x.citizenId] = x;
+      iscStanding.byName[String(x.ign || d.id).toLowerCase().replace(/[^a-z0-9_]/g, '_')] = x;
+    });
+    iscStanding.ok = true;
+  } catch (e) {
+    logAct('warn', 'ISC standing not available (' + (e.code || e.message) + ')');
+  }
+}
+const ISC_STANDING_CLS = { commended: 'active', clear: 'active', caution: 'suspended', watch: 'suspended', barred: 'revoked' };
+function iscCell(c) {
+  if (!iscStanding.ok) return '<span class="td-date" title="ISC standing unavailable">—</span>';
+  const x = iscStanding.byId[c.id] || iscStanding.byName[String(c.username || '').toLowerCase().replace(/[^a-z0-9_]/g, '_')];
+  if (!x) return '<span class="td-date" title="No ISC player file">—</span>';
+  const tip = `${x.offences||0} in-game rule breaches · ${x.open||0} open · ${x.merits||0} merits (ISC player file; in-game conduct only)`;
+  return `<span class="status-pill ${ISC_STANDING_CLS[x.standing] || 'pending'}" title="${esc(tip)}">${esc(x.standing || '?')}</span>`;
+}
 
 function filterCitizens() {
   const q=(document.getElementById('citizenSearch').value||'').toUpperCase();
@@ -2190,7 +2221,7 @@ function filterCitizens() {
   });
   document.getElementById('citizenCount').textContent=`${filtered.length} citizen${filtered.length!==1?'s':''}`;
   const body=document.getElementById('citizenTableBody');
-  if (!filtered.length) { body.innerHTML='<tr><td colspan="8" class="tbl-empty">// No citizens match this filter</td></tr>'; return; }
+  if (!filtered.length) { body.innerHTML='<tr><td colspan="9" class="tbl-empty">// No citizens match this filter</td></tr>'; return; }
   body.innerHTML=filtered.map(c=>{
     const status=(c.status||'active').toLowerCase(), tier=(c.tier||'citizen').toLowerCase();
     const tierLabel={citizen:'Citizen',senior:'Senior',elder:'Elder',founding:'Founding'}[tier]||tier;
@@ -2208,6 +2239,7 @@ function filterCitizens() {
       <td><span class="tier-chip ${esc(tier)}">${esc(tierLabel)}</span></td>
       <td class="td-date">${esc(c.issuedDate||'—')}</td>
       <td class="td-territory">${esc(c.territory||'Mainland Legiona')}</td>
+      <td>${iscCell(c)}</td>
       <td><div class="td-actions">${actions}</div></td>
     </tr>`;
   }).join('');
