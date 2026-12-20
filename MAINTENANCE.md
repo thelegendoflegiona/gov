@@ -231,3 +231,28 @@ Corp repository only — the change propagates to all sites on next load.
 - Disclaimer footer is present on every page.
 - No standalone "LoL" usage — always "The LoL" or "The Legend of Legiona".
 - README and this guide still match the project structure.
+
+### Accessibility and standards (Dec 2026)
+
+The sites aim for **WCAG 2.0 level AA** (the same text as ISO/IEC 40500).
+The public statement is on `/legal/#standards`; the internal security and
+privacy files are in the root repo under `docs/security/`. We are **not**
+certified to any ISO or Malaysian Standard (SIRIM QAS or anyone else): never
+write "ISO certified" or "SIRIM certified" on a page.
+
+- Small text must reach a 4.5:1 contrast ratio on its background (3:1 for
+  text 24px+, or 18.5px+ bold). In practice: on the dark backgrounds use
+  `--text-dim` (0.6 alpha) or brighter, and gold labels at 0.8 alpha or more.
+  Do not fade text with `opacity` below about 0.8.
+- No body text under 10px (`style.css` was raised to a 10px floor). The ID
+  card art in `systems/id/id-card.html` is an exception. The staff dashboard
+  (`systems/dashboard/`) still has 7-9px labels: raise them when someone can
+  check the layout while signed in.
+- Links inside paragraphs stay underlined (`p a:not([class])`), so they are not
+  marked by colour alone.
+- Every page keeps the skip link and `#main-content` target that come with the
+  topbar include, and the `:focus-visible` outline.
+- Big decorative numbers (step and project numbers) carry `aria-hidden="true"`.
+- Bahasa Malaysia text sits in an element with `lang="ms"` (or the page sets
+  `document.documentElement.lang`).
+- Check with axe-core (WCAG 2.0/2.1 A + AA rules) after any restyle.
