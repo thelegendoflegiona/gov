@@ -1,0 +1,225 @@
+# ─────────────────────────────────────────────────────────────
+#  Legal Archive (/gov/systems/archives/) — every card on the page
+#  is built from this file.
+#
+#  Keep in step with the national register:
+#    thelegendoflegiona.github.io/_data/documents.yml
+#    (served at https://thelegendoflegiona.github.io/data/documents.json)
+#
+#  ref:      register reference (Consolidated Edition, 19 Dec 2026)
+#  former:   the reference printed on the original signed file
+#  doc:      Consolidated Edition Google Doc id (2026 edition)
+#  original: original signed file on Drive (PDF / DOCX / Doc)
+#  original_kind: "file" (drive.google.com/file) or "gdoc" (Google Doc)
+#  pending:  true when no file has been uploaded yet
+# ─────────────────────────────────────────────────────────────
+
+drive:
+  consolidated: 1EfC3eSp4HS8qiLpZt0XvUPDEO172F27q
+  originals: 1JKZLCRRiVHdAVZNlszHAolJva-HxSVor
+
+featured: THELOL-FOUNDING-0001
+
+groups:
+  - id: proclamation
+    title: "Proclamations — Founding & Sovereignty"
+    jump: Proclamations
+  - id: policy
+    title: "Acts, Charters & Policies"
+    jump: "Acts & Policies"
+  - id: decree
+    title: "Ordinances, Directives & Decrees"
+    jump: "Ordinances & Directives"
+  - id: treaty
+    title: "Treaties & Agreements"
+    jump: "Treaties"
+  - id: historic
+    title: "Historic Laws — From the National Log (2023–2024)"
+    jump: "Historic Laws"
+
+documents:
+  - ref: THELOL-FOUNDING-0001
+    former: DOC-001 / DOC-002
+    type: proclamation
+    badge: Founding Proclamation
+    title: "Proclamation of Sovereignty"
+    subtitle: "Proklamasi Kedaulatan"
+    date: "24 Dec 2021"
+    issuer: The Founders
+    status: In force
+    lang: "EN · BM"
+    summary: "The founding declaration of The Legend of Legiona, signed by all three Founders. It declares the nation's sovereignty and core values. The founding group was created on 24 December 2021."
+    tags: "proclamation proklamasi kedaulatan founding declaration sovereignty founders bahasa melayu malay 2021"
+    doc: 13Ta2NuEzM7ud55BLOLu-iQ7_XO9F_IrTbPVxZm9HxLo
+    original: 1yzijC8JZ6EztSOtOHyiTrRJEo7obxBPH
+
+  - ref: BH-2026-0001
+    former: BH-30-03-2026-0001 (DOC-012)
+    type: proclamation
+    badge: Presidential Proclamation
+    title: "Presidential Proclamation: Opening of The LoL Citizenship Programme"
+    date: "30 Mar 2026"
+    issuer: The Black House
+    status: In force
+    summary: "Issued from The Black House by President Faiz4224. It enacts and gives effect to the Citizenship Act and its companion documents, and opens the citizenship programme."
+    tags: "presidential proclamation citizenship programme president black house faiz4224 2026"
+    doc: 1C3eAlbyTtxETGJP2psf5BquD3fHS8crWD2pV-l6oTgY
+    original: 1rjQXBMweG3WvYTgKFzQv7T7bS7-JnO_l
+
+  - ref: ISC-2023-0001
+    former: DOC-010 / DOC-011
+    type: proclamation
+    badge: Declaration
+    title: "Declaration of Establishment: The LoL Intelligence Organization (T.L.I.O)"
+    subtitle: "Pernyataan Penubuhan TLIO"
+    date: "8 Nov 2023"
+    issuer: ISC / TLIO
+    status: Historical
+    lang: "EN · BM"
+    summary: "The founding declaration of TLIO, the intelligence body that grew out of the PPTL (formed 10 May 2023) and became the Internal Security Control (ISC) on 2 March 2026."
+    tags: "tlio declaration establishment pernyataan penubuhan intelligence perisikan isc pptl predecessor historic 2023 bahasa melayu malay"
+    doc: 1hD8OB7sJ-wx6Cu3gggXaCrwhjJ1SBOhu3K68bS3wQ6k
+    original: 13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP
+
+  - ref: THELOLGOV-2026-0001
+    former: THELOLGOV-29-03-2026-0001 (DOC-007)
+    type: policy
+    badge: Act
+    title: "The LoL Citizenship Act 2026"
+    date: "29 Mar 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "The main law on citizenship. It sets out who can become a citizen, how to apply and be admitted, and the rights that come with national membership."
+    tags: "citizenship act citizens membership admission eligibility 2026"
+    doc: 1F1G9046OlixAhlnH7XBUbR8PFWi2xA7WfDYpxkk1ol8
+    original: 1Wm2S_fShn2nM1zVSt51FC5neLia5VxOK
+
+  - ref: THELOLGOV-2026-0003
+    former: THELOLGOV-29-03-2026-0003 (DOC-008)
+    type: policy
+    badge: Charter
+    title: "Citizen Rights & Responsibilities Charter 2026"
+    date: "29 Mar 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "Lists the rights, freedoms and duties of every citizen of The Legend of Legiona. The companion to the Citizenship Act."
+    tags: "citizen rights responsibilities charter freedoms duties obligations 2026"
+    doc: 13iGk_HxUWHOR8_fkWV7ux2XL8vxtYdSeCbT-6oJnkrA
+    original: 15_uhF4AtnEgzm6EBqear4qNtDO0_CgUZ
+
+  - ref: THELOLGOV-2026-0004
+    former: LOLGOV-2026-0004 (DOC-003)
+    type: policy
+    badge: Policy
+    title: "Government Policy Framework of The Legend of Legiona"
+    date: "31 Mar 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "The main governing document of The LoL. It covers territorial administration (the Landen Accord), civil rights, national security (ISC), the neutrality doctrine and a closing declaration."
+    tags: "policy framework government articles citizens rights isc landen neutrality 2026"
+    doc: 1KRw7yL_sw_qPcpTWLzy5nZ3tB8K4L4PGmKQjYf5wcPs
+    original: 1csjE7ptfQfGiueJVecn8rGOgd60_Djk5
+
+  - ref: THELOLGOV-2026-0006
+    former: THELOLGOV-02-09-2026-0001
+    type: policy
+    badge: Act
+    title: "The LoL Dollar Act 2026"
+    date: "2 Sep 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "Establishes The LoL Dollar (TL$) as the official currency, pegged at 1 TL$ = 1 Skycoin, with a Treasury price list and a market review every 30 days. TL$ was first recognised as legal tender on 27 December 2023."
+    tags: "dollar act tl$ tl currency money economy finance treasury peg skycoin kawaii credit kc kawaiisho 2026"
+    doc: 1mwIjF5Bowk7rtnqcfcAM3tvvheXjyquN7OZlteHgLFQ
+    original: 1xB7xc6ru7ff-XTxjmIqQfQHx0wJ4Wz5zSwZKTTOekMY
+    original_kind: gdoc
+
+  - ref: THELOLGOV-2026-0002
+    former: THELOLGOV-29-03-2026-0002 (DOC-009)
+    type: decree
+    badge: Ordinance
+    title: "Citizenship Revocation & Suspension Ordinance 2026"
+    date: "29 Mar 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "Sets out the grounds, procedures and conditions under which citizenship can be suspended or permanently revoked."
+    tags: "revocation suspension ordinance decree citizenship termination 2026"
+    doc: 1YKcvh3KaE5SNUTzzstY351S5Kxi6Tru_tYr59ZkQOm0
+    original: 1lQoYuyexc5gcOgYhUsQ7N6rU3wEJxX7_
+
+  - ref: THELOLGOV-2026-0005
+    former: THELOLGOV-NIS-2026
+    type: decree
+    badge: Ordinance
+    title: "National Identification System Ordinance"
+    date: "2026"
+    issuer: The Black House
+    status: In force
+    summary: "Creates the National Identification System: a permanent The LoL ID for every citizen (THELOL-YYYY-#####), four citizenship tiers, citizen status, and the Digital ID portal and public registry."
+    tags: "national identification system nis ordinance id card citizen identity number tier registry 2026"
+    doc: 1vfFb4PLfEoI4Fv4IIDuhkwu4TxayWJsZMDvAtm168Lc
+    original: 1FWhszOQK_HYUcogRL8qlrnHm0DRcGDkm
+
+  - ref: BH-2026-0002
+    type: decree
+    badge: Directive
+    title: "Official Naming & Style Directive"
+    date: "2 Apr 2026"
+    issuer: The Black House
+    status: In force
+    summary: "Sets the official names of the nation: \"The Legend of Legiona\" in full and \"The LoL\" for short. The bare abbreviation \"LoL\" is not allowed."
+    tags: "naming style directive black house executive president the legend of legiona the lol 2026"
+    doc: 1jlPkNpQbzFdTmwlpZWWUuyZSqT4gbb2W9yczW32Rb8U
+    original: 1mw-Mzgnq3h0ZgdO2jyUSAf-VgXtl96OL
+
+  - ref: DOC-006
+    type: decree
+    badge: Doctrine
+    title: "Doctrine of Neutrality & Diplomacy"
+    date: "TBD"
+    status: Pending upload
+    summary: "The LoL's official stance on relations with other nations in the Skyxion world: peaceful neutrality, and when that neutrality may be set aside. Summarised in the Policy Framework."
+    tags: "neutrality doctrine diplomacy foreign policy peace skyxion"
+    pending: true
+
+  - ref: NT/DEV/2026/001
+    type: treaty
+    badge: Agreement
+    title: "Neverland Town Development Agreement"
+    subtitle: "Perjanjian Pembangunan Neverland Town"
+    date: "26 Aug 2026"
+    issuer: "Star Kiss, Skyxion & The LoL"
+    status: In force
+    lang: BM
+    summary: "Appoints The LoL as developer of Neverland Town for Star Kiss and Skyxion. It sets the development area, a layout of at least 15 resident lots, a 31 Aug 2026 deadline and a 20,000 KC development fund."
+    tags: "neverland town development agreement perjanjian pembangunan star kiss skyxion kawaiisho treaty 2026"
+    original: 1_m_KDoQHdXtijlSMoJB2w5htVRgN7NBT
+
+  - ref: DOC-005
+    type: treaty
+    badge: Accord
+    title: "The Landen Accord"
+    date: "2026"
+    status: Pending upload
+    summary: "Makes Landen a Special Administrative Territory (SAT) of The LoL, with local self-government for ikanuwu and ImanHafizz."
+    tags: "landen accord territory sat special administrative ikanuwu imanhafizz treaty"
+    pending: true
+
+# Laws recorded in the founding group's own log (exported 20 Dec 2026).
+# Same list as /about/ "From the national log" on the root site
+# (thelegendoflegiona.github.io/_data/records.yml → laws).
+historic:
+  - { ref: "LOG-2023-03-09", date: "9 Mar 2023", title: "Heritage Act 2023", text: "Taking, stealing, damaging or moving anything from a heritage site costs 2 netherite ingots.", tags: "heritage act site netherite fine 2023" }
+  - { ref: "LOG-2023-04-21", date: "21 Apr 2023", title: "No mob farms in the city", text: "No iron, trident, creeper or other mob farms within 500 blocks of The LoL City.", tags: "mob farm ban iron trident creeper city 500 blocks 2023" }
+  - { ref: "LOG-2023-04-23", date: "23 Apr 2023", title: "Respect for office", text: "Insulting the President or a minister carries a 1,500 Skycoin fine.", tags: "insult president minister fine skycoin respect 2023" }
+  - { ref: "LOG-2023-05-12", date: "12 May 2023", title: "Road standard", text: "Lanes 3 blocks wide, street lamps at least 3 blocks tall, roads at least 1 block from any building.", tags: "road standard lanes street lamps building infrastructure 2023" }
+  - { ref: "LOG-2023-12-09", date: "9 Dec 2023", title: "National farms", text: "Every farm inside The LoL's territory belongs to the nation, except potato, wheat, carrot, pumpkin, melon and beetroot farms.", tags: "national farms territory crops nationalisation 2023" }
+  - { ref: "LOG-2023-12-27", date: "27 Dec 2023", title: "Recognised currencies", text: "Emerald, diamond, netherite ingot, gold ingot and The LoL Dollar (TL$) are legal tender in The LoL.", tags: "currency currencies legal tender emerald diamond netherite gold tl$ dollar 2023" }
+  - { ref: "LOG-2024-06-23", date: "23 Jun 2024", title: "The LoL Service Tax", text: "1% on every transaction made through a computer. Citizens buying are not charged.", tags: "service tax 1% transaction computer citizens 2024" }
+  - { ref: "LOG-2024-07-02", date: "2 Jul 2024", title: "Transaction Log", text: "Every sale in The LoL must be reported with buyer, delivery method, items, price and tax.", tags: "transaction log sales report buyer delivery tax 2024" }
+
+# true: the "National Records (Consolidated Edition 2026)" Drive folder
+# and its documents are shared as "Anyone with the link: Viewer"
+# (since 20 Dec 2026), so cards show "Read 2026 edition" buttons.
+# Set to false to link only the original files.
+consolidated_public: true

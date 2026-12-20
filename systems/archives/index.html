@@ -81,10 +81,10 @@
         <span> / Legal Archive</span>
       </div>
       <h1>Legal <em>Archive</em></h1>
-      <p>The official repository of all legal documents, policies, proclamations, and decrees of The Legend of Legiona. Browse, search, and download sovereign records.</p>
+      <p>The official repository of the legal documents of The Legend of Legiona: proclamations, acts, ordinances, treaties, and the historic laws kept in the national log. Browse, search, and open sovereign records.</p>
       <div class="hero-meta">
-        <div class="stat"><div class="num" id="totalCount">—</div><div class="label">Documents</div></div>
-        <div class="stat"><div class="num">2023</div><div class="label">Est.</div></div>
+        <div class="stat"><div class="num" id="totalCount">—</div><div class="label">Records</div></div>
+        <div class="stat"><div class="num">2021</div><div class="label">Est.</div></div>
         <div class="stat"><div class="num">Public</div><div class="label">Access Level</div></div>
       </div>
     </div>
@@ -100,10 +100,10 @@
       <div class="filter-btns">
         <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
         <button class="filter-btn" onclick="setFilter('proclamation', this)">Proclamation</button>
-        <button class="filter-btn" onclick="setFilter('policy', this)">Policy</button>
-        <button class="filter-btn" onclick="setFilter('decree', this)">Decree</button>
+        <button class="filter-btn" onclick="setFilter('policy', this)">Acts &amp; Policy</button>
+        <button class="filter-btn" onclick="setFilter('decree', this)">Ordinance</button>
         <button class="filter-btn" onclick="setFilter('treaty', this)">Treaty</button>
-        <button class="filter-btn" onclick="setFilter('report', this)">Report</button>
+        <button class="filter-btn" onclick="setFilter('historic', this)">Historic</button>
       </div>
       <div class="result-count" id="resultCount"></div>
     </div>
@@ -112,300 +112,105 @@
   <!-- MAIN -->
   <div class="main-wrap">
 
+    {%- assign A = site.data.archive -%}
+    {%- assign feat = A.documents | where: "ref", A.featured | first %}
     <!-- FEATURED -->
     <div class="featured-strip">
       <div>
-        <div class="label">📌 Featured Document</div>
-        <h3>Government Policy Framework of The Legend of Legiona</h3>
+        <div class="label">📌 Featured Document · {{ feat.ref }}</div>
+        <h3>{{ feat.title | escape }}{% if feat.subtitle %} · {{ feat.subtitle | escape }}{% endif %}</h3>
       </div>
       <div class="btns">
-        <a href="https://drive.google.com/file/d/1csjE7ptfQfGiueJVecn8rGOgd60_Djk5/view?usp=drive_link" class="doc-btn doc-btn-primary">↗ Open PDF</a>
-        <a href="https://drive.google.com/file/d/1csjE7ptfQfGiueJVecn8rGOgd60_Djk5/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download PDF</a>
+        {%- if A.consolidated_public and feat.doc %}
+        <a href="https://docs.google.com/document/d/{{ feat.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read 2026 edition</a>
+        <a href="https://drive.google.com/file/d/{{ feat.original }}/view" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ Original PDF</a>
+        {%- else %}
+        <a href="https://drive.google.com/file/d/{{ feat.original }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
+        {%- endif %}
       </div>
     </div>
 
     <!-- INFO BOX -->
     <div class="info-box">
       <span class="icon">ℹ</span>
-      <p>All documents in this archive are official sovereign records of The Legend of Legiona. Files are hosted at <code style="font-family:'DM Mono',monospace;font-size:12px;color:var(--gold);">https://drive.google.com/drive/folders/1JKZLCRRiVHdAVZNlszHAolJva-HxSVor?usp=drive_link</code>.</p>
+      <p>Every document here is an official sovereign record of The Legend of Legiona, listed under its national register reference (<code class="ref-code">THELOL-</code>, <code class="ref-code">THELOLGOV-</code>, <code class="ref-code">BH-</code>, <code class="ref-code">ISC-</code>). Old references are shown on each card, so earlier citations still match.
+        The original signed files are in the <a href="https://drive.google.com/drive/folders/{{ A.drive.originals }}" target="_blank" rel="noopener noreferrer">Government Drive folder</a>.
+        {%- if A.consolidated_public %} The <a href="https://drive.google.com/drive/folders/{{ A.drive.consolidated }}" target="_blank" rel="noopener noreferrer">National Records, Consolidated Edition 2026</a> brings every document up to date as of 19 December 2026, with one numbering system and an amendment history in each file.{% else %} A Consolidated Edition 2026 of every document, with one numbering system and an amendment history, was prepared on 19 December 2026 and will be linked here once published.{% endif %}
+        The full register is also available as <a href="https://thelegendoflegiona.github.io/data/documents.json" target="_blank" rel="noopener noreferrer">open data</a>.</p>
     </div>
 
     <!-- QUICK JUMP -->
-    <div class="archive-jump" style="display:flex;gap:10px;flex-wrap:wrap;padding:0 24px;max-width:1200px;margin:0 auto 8px;">
-      <a href="#grp-proclamation" class="filter-btn" style="text-decoration:none;">Proclamations</a>
-      <a href="#grp-policy" class="filter-btn" style="text-decoration:none;">Policies &amp; Charters</a>
-      <a href="#grp-treaty" class="filter-btn" style="text-decoration:none;">Treaties &amp; Agreements</a>
-      <a href="#grp-decree" class="filter-btn" style="text-decoration:none;">Decrees &amp; Ordinances</a>
+    <div class="archive-jump">
+      {%- for g in A.groups %}
+      <a href="#grp-{{ g.id }}" class="filter-btn">{{ g.jump | escape }}</a>
+      {%- endfor %}
     </div>
 
-    <!-- DOCUMENT GRID -->
+    <!-- DOCUMENT GRID (cards are built from _data/archive.yml) -->
     <div class="doc-grid" id="docGrid">
-
-      <div class="doc-group-hd" id="grp-proclamation" data-group="proclamation" style="grid-column:1/-1;scroll-margin-top:100px;margin-bottom:4px;">
-        <span class="form-section-title">Proclamations — Founding &amp; Sovereignty</span>
+{% for g in A.groups %}
+      <div class="doc-group-hd" id="grp-{{ g.id }}" data-group="{{ g.id }}">
+        <span class="form-section-title">{{ g.title | escape }}</span>
+        {%- if g.id == "historic" %}
+        <p class="doc-group-note">Laws announced in the founding group and kept in its log. They were never issued as separate signed documents, so there is no file to open.</p>
+        {%- endif %}
       </div>
-
-      <div class="doc-card" data-type="proclamation" data-title="Proclamation of Sovereignty" data-tags="proclamation founding declaration sovereignty founders">
+{% if g.id == "historic" %}{% for r in A.historic %}
+      <div class="doc-card doc-card-log" data-type="historic" data-title="{{ r.title | escape }}" data-tags="{{ r.tags | escape }} {{ r.ref }} historic law national log">
         <div class="doc-card-head">
-          <div class="doc-type-badge type-proclamation">Proclamation</div>
-          <div class="doc-id">DOC-001 // 2023 // FOUNDATIONAL</div>
-          <h3>Proclamation of Sovereignty (English)</h3>
+          <div class="doc-type-badge type-historic">Historic Law</div>
+          <div class="doc-id">{{ r.ref }} // {{ r.date | upcase }} // NATIONAL LOG</div>
+          <h3>{{ r.title | escape }}</h3>
         </div>
         <div class="doc-card-body">
-          <p>The founding declaration of The Legend of Legiona — signed by all three Founders. Establishes the nation's sovereignty and core values.</p>
+          <p>{{ r.text | escape }}</p>
           <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>2023</span></div>
-            <div class="doc-meta-item">Signatories: <span>3</span></div>
-            <div class="doc-meta-item">Language: <span>EN</span></div>
+            <div class="doc-meta-item">Date: <span>{{ r.date }}</span></div>
+            <div class="doc-meta-item">Source: <span>National log</span></div>
+          </div>
+        </div>
+      </div>
+{% endfor %}{% else %}{% assign docs = A.documents | where: "type", g.id %}{% for d in docs %}
+      <div class="doc-card" data-type="{{ d.type }}" data-title="{{ d.title | escape }}" data-tags="{{ d.tags | escape }} {{ d.ref }} {{ d.former | escape }} {{ d.subtitle | escape }}">
+        <div class="doc-card-head">
+          <div class="doc-type-badge type-{{ d.type }}">{{ d.badge | escape }}</div>
+          <div class="doc-id">{{ d.ref }} // {{ d.date | upcase }} // {{ d.status | upcase }}</div>
+          <h3>{{ d.title | escape }}</h3>
+          {%- if d.subtitle %}
+          <div class="doc-sub">{{ d.subtitle | escape }}</div>
+          {%- endif %}
+        </div>
+        <div class="doc-card-body">
+          <p>{{ d.summary | escape }}</p>
+          <div class="doc-meta">
+            <div class="doc-meta-item">Date: <span>{{ d.date }}</span></div>
+            {%- if d.issuer %}
+            <div class="doc-meta-item">Issued by: <span>{{ d.issuer | escape }}</span></div>
+            {%- endif %}
+            {%- if d.lang %}
+            <div class="doc-meta-item">Language: <span>{{ d.lang }}</span></div>
+            {%- endif %}
+            <div class="doc-meta-item">Status: <span>{{ d.status }}</span></div>
+            {%- if d.former %}
+            <div class="doc-meta-item">Former ref: <span>{{ d.former | escape }}</span></div>
+            {%- endif %}
           </div>
         </div>
         <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1yzijC8JZ6EztSOtOHyiTrRJEo7obxBPH/view?usp=drive_link" class="doc-btn doc-btn-primary">↗ Open PDF</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="proclamation" data-title="Proklamasi Kedaulatan" data-tags="proklamasi proclamation bahasa melayu malay founding">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-proclamation">Proclamation</div>
-          <div class="doc-id">DOC-002 // 2023 // FOUNDATIONAL</div>
-          <h3>Proklamasi Kedaulatan (Bahasa Melayu)</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>Versi Bahasa Melayu bagi Proklamasi Kedaulatan The Legend of Legiona — ditandatangani oleh ketiga-tiga Pengasas.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>2023</span></div>
-            <div class="doc-meta-item">Signatories: <span>3</span></div>
-            <div class="doc-meta-item">Language: <span>BM</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1yzijC8JZ6EztSOtOHyiTrRJEo7obxBPH/view?usp=drive_link" class="doc-btn doc-btn-primary">↗ Buka PDF</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="proclamation" data-title="Declaration of Establishment TLIO" data-tags="TLIO declaration establishment proclamation intelligence founding isc predecessor">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-proclamation">Proclamation</div>
-          <div class="doc-id">DOC-010 // HISTORIC // ARCHIVED</div>
-          <h3>Declaration of Establishment — TLIO (English)</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The original founding declaration of TLIO (The LoL Intelligence Organisation), the predecessor to the Internal Security Control (ISC). An archived historical record.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Language: <span>EN</span></div>
-            <div class="doc-meta-item">Status: <span>Archived</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="proclamation" data-title="Pernyataan Penubuhan TLIO" data-tags="TLIO pernyataan penubuhan proklamasi perisikan bahasa melayu malay isc predecessor">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-proclamation">Proclamation</div>
-          <div class="doc-id">DOC-011 // HISTORIC // ARCHIVED</div>
-          <h3>Pernyataan Penubuhan TLIO (Bahasa Melayu)</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>Versi Bahasa Melayu bagi Perisytiharan Penubuhan TLIO — badan risikan asal The LoL sebelum penubuhan ISC. Rekod sejarah yang diarkibkan.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Language: <span>BM</span></div>
-            <div class="doc-meta-item">Status: <span>Archived</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Buka PDF</a>
-          <a href="https://drive.google.com/file/d/13Vh0GT8TQECPdc80TUfAY7e5NtC7BYVP/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Muat Turun</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="proclamation" data-title="Presidential Proclamation on Citizenship" data-tags="presidential proclamation citizenship president black house 2026">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-proclamation">Proclamation</div>
-          <div class="doc-id">DOC-012 // 30.03.2026 // CURRENT</div>
-          <h3>Presidential Proclamation on Citizenship</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>Issued from The Black House by President Faiz4224 on 30 March 2026. A presidential proclamation formally enacting and giving effect to the Citizenship Act and its companion documents.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>30 Mar 2026</span></div>
-            <div class="doc-meta-item">Issued by: <span>The Black House</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1rjQXBMweG3WvYTgKFzQv7T7bS7-JnO_l/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/1rjQXBMweG3WvYTgKFzQv7T7bS7-JnO_l/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download</a>
-        </div>
-      </div>
-
-      <div class="doc-group-hd" id="grp-policy" data-group="policy" style="grid-column:1/-1;scroll-margin-top:100px;margin-top:20px;margin-bottom:4px;">
-        <span class="form-section-title">Policies &amp; Charters</span>
-      </div>
-
-      <div class="doc-card" data-type="policy" data-title="Government Policy Framework" data-tags="policy framework government articles citizens rights isc landen">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-policy">Policy</div>
-          <div class="doc-id">DOC-003 // 2026 // CURRENT</div>
-          <h3>Government Policy Framework</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The primary governing document of The LoL. Covers territorial administration (Landen Accord), civil rights, national security (ISC), neutrality doctrine, and closing declaration.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>2026</span></div>
-            <div class="doc-meta-item">Era: <span>SKYXION: ALTAËR</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1csjE7ptfQfGiueJVecn8rGOgd60_Djk5/view?usp=drive_link" class="doc-btn doc-btn-primary">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/1csjE7ptfQfGiueJVecn8rGOgd60_Djk5/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download PDF</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="policy" data-title="Official Naming and Style Directive" data-tags="naming style policy black house executive president the legend of legiona the lol">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-policy">Policy</div>
-          <div class="doc-id">BH-2026-0002</div>
-          <h3>Official Naming &amp; Style Directive</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>Presidential directive establishing the official naming conventions for The Legend of Legiona. Defines approved forms of reference and prohibits use of the standalone abbreviation "LoL".</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>02 April 2026</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1mw-Mzgnq3h0ZgdO2jyUSAf-VgXtl96OL/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ View Document</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="policy" data-title="The LoL Citizenship Act" data-tags="citizenship act citizens membership admission policy 2026">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-policy">Policy</div>
-          <div class="doc-id">DOC-007 // 29.03.2026 // CURRENT</div>
-          <h3>The LoL Citizenship Act</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The primary legislative act governing citizenship in The Legend of Legiona. Defines eligibility, admission procedures, rights, and the legal framework for national membership.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>29 Mar 2026</span></div>
-            <div class="doc-meta-item">Era: <span>SKYXION: ALTAËR</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1Wm2S_fShn2nM1zVSt51FC5neLia5VxOK/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/1Wm2S_fShn2nM1zVSt51FC5neLia5VxOK/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download</a>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="policy" data-title="Citizen Rights and Responsibilities Charter" data-tags="citizen rights responsibilities charter policy freedoms duties obligations 2026">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-policy">Policy</div>
-          <div class="doc-id">DOC-008 // 29.03.2026 // CURRENT</div>
-          <h3>Citizen Rights &amp; Responsibilities Charter</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The formal charter enumerating the rights, freedoms, and responsibilities of all citizens of The Legend of Legiona. A foundational companion to the Citizenship Act.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>29 Mar 2026</span></div>
-            <div class="doc-meta-item">Era: <span>SKYXION: ALTAËR</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/15_uhF4AtnEgzm6EBqear4qNtDO0_CgUZ/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/15_uhF4AtnEgzm6EBqear4qNtDO0_CgUZ/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download</a>
-        </div>
-      </div>
-
-      <div class="doc-group-hd" id="grp-treaty" data-group="treaty" style="grid-column:1/-1;scroll-margin-top:100px;margin-top:20px;margin-bottom:4px;">
-        <span class="form-section-title">Treaties &amp; Agreements</span>
-      </div>
-
-      <div class="doc-card" data-type="treaty" data-title="Landen Accord" data-tags="landen accord territory sat special administrative ikanuwu imanhafizz">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-treaty">Treaty</div>
-          <div class="doc-id">DOC-005 // 2026 // PENDING</div>
-          <h3>The Landen Accord</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The formal accord establishing Landen as a Special Administrative Territory (SAT) of The LoL, granting localized autonomy to ikanuwu and ImanHafizz.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>2026</span></div>
-            <div class="doc-meta-item">Status: <span>Pending Upload</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
+          {%- if d.pending %}
           <span class="doc-btn doc-btn-disabled">File Pending</span>
+          {%- else %}
+            {%- if d.original_kind == "gdoc" %}{% capture orig %}https://docs.google.com/document/d/{{ d.original }}/view{% endcapture %}{% else %}{% capture orig %}https://drive.google.com/file/d/{{ d.original }}/view{% endcapture %}{% endif %}
+            {%- if A.consolidated_public and d.doc %}
+          <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read 2026 edition</a>
+          <a href="{{ orig }}" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ Original</a>
+            {%- else %}
+          <a href="{{ orig }}" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open document</a>
+            {%- endif %}
+          {%- endif %}
         </div>
       </div>
-
-      <div class="doc-card" data-type="treaty" data-title="Neverland Town Development Agreement" data-tags="neverland town development agreement star kiss skyxion perjanjian pembangunan yukiinyan syazieyvki nomoreimiii 2026">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-treaty">Treaty</div>
-          <div class="doc-id">NT/DEV/2026/001 // 26.08.2026 // CURRENT</div>
-          <h3>Neverland Town Development Agreement</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>Perjanjian Pembangunan Neverland Town — appoints The LoL as developer for Neverland Town on behalf of Star Kiss and Skyxion, setting the development region, a minimum 15-lot resident layout, a 31 Aug 2026 deadline, and a 20,000 KC development fund.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>26 Aug 2026</span></div>
-            <div class="doc-meta-item">Parties: <span>Star Kiss, Skyxion, The LoL</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1_m_KDoQHdXtijlSMoJB2w5htVRgN7NBT/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/1_m_KDoQHdXtijlSMoJB2w5htVRgN7NBT/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download</a>
-        </div>
-      </div>
-
-      <div class="doc-group-hd" id="grp-decree" data-group="decree" style="grid-column:1/-1;scroll-margin-top:100px;margin-top:20px;margin-bottom:4px;">
-        <span class="form-section-title">Decrees &amp; Ordinances</span>
-      </div>
-
-      <div class="doc-card" data-type="decree" data-title="Neutrality Doctrine" data-tags="neutrality doctrine diplomacy foreign policy peace skyxion">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-decree">Decree</div>
-          <div class="doc-id">DOC-006 // TBD // PENDING</div>
-          <h3>Doctrine of Neutrality &amp; Diplomacy</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The LoL's official stance on inter-nation relations in the Skyxion world, affirming peaceful neutrality and conditions under which that neutrality may be suspended.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Status: <span>Pending Upload</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <span class="doc-btn doc-btn-disabled">File Pending</span>
-        </div>
-      </div>
-
-      <div class="doc-card" data-type="decree" data-title="Citizenship Revocation and Suspension Ordinance" data-tags="revocation suspension ordinance decree citizenship termination 2026">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-decree">Decree</div>
-          <div class="doc-id">DOC-009 // 29.03.2026 // CURRENT</div>
-          <h3>Citizenship Revocation &amp; Suspension Ordinance</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>The ordinance establishing the legal grounds, procedures, and conditions under which citizenship may be suspended or permanently revoked by The LoL government.</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>29 Mar 2026</span></div>
-            <div class="doc-meta-item">Era: <span>SKYXION: ALTAËR</span></div>
-            <div class="doc-meta-item">Status: <span>Active</span></div>
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          <a href="https://drive.google.com/file/d/1lQoYuyexc5gcOgYhUsQ7N6rU3wEJxX7_/view?usp=drive_link" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-          <a href="https://drive.google.com/file/d/1lQoYuyexc5gcOgYhUsQ7N6rU3wEJxX7_/view?usp=drive_link" class="doc-btn doc-btn-outline" download>↓ Download</a>
-        </div>
-      </div>
-
+{% endfor %}{% endif %}{% endfor %}
       <!-- NO RESULTS -->
       <div id="noResults">
         <div class="icon">📂</div>
