@@ -1,0 +1,509 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TL$ Economy — The Legend of Legiona</title>
+  <meta name="description" content="The LoL Dollar (TL$): its history from 2023, The LoL Dollar Act 2026 (THELOLGOV-2026-0006), the Skycoin peg, taxes and the Transaction Log. TL$ is an in-game currency with no real-world value." />
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/economy/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TL$ Economy — The Legend of Legiona" />
+  <meta property="og:description" content="The LoL Dollar (TL$): its history, The LoL Dollar Act 2026, the Skycoin peg, taxes and the Transaction Log. In-game currency only, no real-world value." />
+  <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/economy/" />
+  <meta property="og:site_name" content="The Legend of Legiona" />
+  <meta property="og:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <meta property="og:image:width" content="500" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="TL$ Economy — The Legend of Legiona" />
+  <meta name="twitter:description" content="The LoL Dollar (TL$): its history, The LoL Dollar Act 2026, the Skycoin peg, taxes and the Transaction Log. In-game currency only, no real-world value." />
+  <meta name="twitter:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
+  <meta name="theme-color" content="#c8962a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
+  <link rel="stylesheet" href="/gov/assets/css/style.css">
+  <style>
+    /* ── Layout ─────────────────────────────────────────────── */
+    .eco-wrap { max-width: 1200px; margin: 0 auto; padding: 5rem 5%; }
+    section.eco-sec { max-width: none; margin: 0; padding: 0; }
+    .eco-alt  { background: var(--bg-2); border-top: 1px solid var(--border-solid); border-bottom: 1px solid var(--border-solid); }
+
+    .sec-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 3px; color: var(--gold-light); margin-bottom: 0.4rem; }
+    .sec-title-p { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--text-bright); margin-bottom: 0.5rem; }
+    .sec-title-p em { font-style: italic; color: var(--gold-light); }
+    .sec-desc-p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.8; font-weight: 300; max-width: 640px; }
+    .sec-hd-p { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-solid); flex-wrap: wrap; gap: 12px; margin-bottom: 2rem; }
+    .sec-hd-right { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; color: var(--text-dim); text-align: right; line-height: 2; }
+
+    /* ── No-value notice ─────────────────────────────────────── */
+    .novalue { max-width: 1200px; margin: 2.5rem auto 0; padding: 0 5%; }
+    .novalue-box { border: 1px solid var(--gold-border); background: var(--gold-dim); padding: 1.2rem 1.4rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
+    .novalue-icon { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: #000; background: var(--gold); padding: 4px 8px; white-space: nowrap; }
+    .novalue-box p { font-size: 0.88rem; color: var(--text); line-height: 1.75; margin: 0; }
+    .novalue-box p + p { margin-top: 0.5rem; color: var(--text-mid); }
+
+    /* ── Timeline ─────────────────────────────────────────────── */
+    .tl { list-style: none; margin: 0; padding: 0; position: relative; }
+    .tl::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--border-solid); }
+    .tl li { position: relative; padding: 0 0 2rem 2.2rem; }
+    .tl li::before { content: ''; position: absolute; left: 0; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+    .tl li.key::before { background: var(--gold); }
+    .tl-date { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 2px; color: var(--gold-light); }
+    .tl h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text-bright); margin: 0.25rem 0 0.4rem; }
+    .tl p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; max-width: 760px; margin: 0; }
+    .tl .src { display: block; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1px; color: var(--text-dim); margin-top: 0.4rem; }
+
+    /* ── Cards ───────────────────────────────────────────────── */
+    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-solid); border: 1px solid var(--border-solid); }
+    .card { background: var(--bg); padding: 1.6rem 1.4rem; }
+    .eco-alt .card { background: var(--bg-2); }
+    .card-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; color: var(--gold-light); margin-bottom: 0.6rem; }
+    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--text-bright); margin: 0 0 0.5rem; }
+    .card p { font-size: 0.86rem; color: var(--text-mid); line-height: 1.7; margin: 0; }
+
+    .act-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-solid); border: 1px solid var(--border-solid); margin-bottom: 2rem; }
+    .act-meta div { background: var(--bg-2); padding: 1rem 1.2rem; }
+    .act-meta dt { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .act-meta dd { margin: 0; font-size: 0.92rem; color: var(--text); }
+    .act-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2rem; }
+
+    /* ── Tables ──────────────────────────────────────────────── */
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border-solid); }
+    .tbl-wrap:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+    .eco-table { width: 100%; border-collapse: collapse; background: var(--bg-2); }
+    .eco-alt .eco-table { background: var(--bg); }
+    .eco-table caption { text-align: left; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: var(--text-dim); padding: 12px 14px; border-bottom: 1px solid var(--border-solid); caption-side: top; }
+    .eco-table th { text-align: left; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; color: var(--text-dim); padding: 11px 14px; border-bottom: 1px solid var(--border-solid); font-weight: 500; }
+    .eco-table td { padding: 11px 14px; font-size: 0.86rem; color: var(--text-mid); border-bottom: 1px solid var(--border); vertical-align: top; }
+    .eco-table tr:last-child td { border-bottom: none; }
+    .eco-table .num { font-family: 'DM Mono', monospace; color: var(--gold-light); white-space: nowrap; text-align: right; }
+    .eco-table th.num { color: var(--text-dim); }
+    .eco-table .strong td { color: var(--text); font-weight: 500; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+    .two-col > * { min-width: 0; }
+    .stack > * + * { margin-top: 24px; }
+
+    .rate-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border-solid); border: 1px solid var(--border-solid); margin-bottom: 24px; }
+    .rate-big div { background: var(--bg); padding: 1.4rem; }
+    .rate-big .v { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--gold-light); line-height: 1.2; }
+    .rate-big .l { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; color: var(--text-dim); margin-top: 0.4rem; }
+
+    .note { background: var(--gold-dim); border: 1px solid var(--gold-border); padding: 1rem 1.2rem; font-size: 0.86rem; color: var(--text-mid); line-height: 1.8; }
+    .note strong { color: var(--gold-light); font-weight: 500; }
+
+    /* ── Transaction template ────────────────────────────────── */
+    .template { background: var(--bg); border: 1px solid var(--border-solid); }
+    .template-hd { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border-solid); font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: var(--text-dim); }
+    .template ol { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
+    .template li { font-size: 0.88rem; color: var(--text); line-height: 1.7; margin-bottom: 0.5rem; }
+    .template li span { display: block; font-size: 0.8rem; color: var(--text-mid); font-style: italic; }
+
+    .receipt { background: var(--bg); border: 1px dashed var(--gold-border); font-family: 'DM Mono', monospace; }
+    .receipt-hd { padding: 0.9rem 1.2rem; border-bottom: 1px dashed var(--gold-border); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; letter-spacing: 2px; color: var(--gold-light); }
+    .receipt dl { margin: 0; padding: 1rem 1.2rem; display: grid; grid-template-columns: 1fr auto; gap: 0.45rem 1rem; font-size: 0.8rem; }
+    .receipt dt { color: var(--text-mid); }
+    .receipt dd { margin: 0; color: var(--text); text-align: right; }
+    .receipt .total { border-top: 1px dashed var(--gold-border); padding-top: 0.6rem; margin-top: 0.2rem; color: var(--gold-light); font-weight: 500; }
+    .receipt dl { column-gap: 0; }
+    .receipt dt.total { padding-right: 1rem; }
+    .receipt-ft { padding: 0.8rem 1.2rem; border-top: 1px dashed var(--gold-border); font-size: 0.7rem; color: var(--text-dim); line-height: 1.7; font-family: 'Outfit', sans-serif; }
+
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media (max-width: 1000px) {
+      .card-grid { grid-template-columns: 1fr 1fr; }
+      .act-meta  { grid-template-columns: 1fr 1fr; }
+      .two-col   { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .card-grid, .act-meta, .rate-big { grid-template-columns: 1fr; }
+      .eco-wrap  { padding: 3rem 5%; }
+      .novalue-box { grid-template-columns: 1fr; }
+      .sec-hd-right { text-align: left; }
+    }
+  </style>
+</head>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
+
+  <!-- TOPBAR -->
+  {% include topbar.html %}
+
+  <!-- NOTICE BANNER -->
+  <div class="notice-banner"></div>
+
+  <script src="/gov/assets/js/partials.js"></script>
+
+  <!-- NAV WRAPPER -->
+  <div class="nav-wrapper">
+    <nav aria-label="Page sections">
+      <div class="nav-logo">THELOL GOV</div>
+      <ul class="nav-links">
+        <li><a href="#history">History</a></li>
+        <li><a href="#act">Dollar Act</a></li>
+        <li><a href="#peg">Peg &amp; Prices</a></li>
+        <li><a href="#taxes">Taxes</a></li>
+        <li><a href="#transactions">Transaction Log</a></li>
+        <li><a href="/gov/">← Gov Home</a></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#history"      onclick="toggleMenu()">History</a>
+      <a href="#act"          onclick="toggleMenu()">Dollar Act</a>
+      <a href="#peg"          onclick="toggleMenu()">Peg &amp; Prices</a>
+      <a href="#taxes"        onclick="toggleMenu()">Taxes</a>
+      <a href="#transactions" onclick="toggleMenu()">Transaction Log</a>
+      <a href="/gov/"         onclick="toggleMenu()">← Gov Home</a>
+    </div>
+  </div>
+
+  <main id="main">
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="inner">
+      <div class="breadcrumb">
+        <a href="/gov/">Government</a>
+        <span> / Treasury / TL$ Economy</span>
+      </div>
+      <h1>The TL$ <em>Economy</em></h1>
+      <p>How The Legend of Legiona went from paying in diamonds and Skycoin to its own currency: the history of The LoL Dollar, the Act that governs it, the Skycoin peg, the taxes on trade and the Transaction Log every sale is reported to.</p>
+      <div class="hero-meta">
+        <div class="stat"><div class="num">TL$</div><div class="label">Official Currency</div></div>
+        <div class="stat"><div class="num">1 : 1</div><div class="label">Pegged to Skycoin</div></div>
+        <div class="stat"><div class="num">2023</div><div class="label">First Recognised</div></div>
+        <div class="stat"><div class="num">2026</div><div class="label">Dollar Act</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NO REAL-WORLD VALUE NOTICE (EN + BM) -->
+  <div class="novalue">
+    <div class="novalue-box" role="note" aria-label="In-game currency notice">
+      <div class="novalue-icon">IN-GAME ONLY</div>
+      <div>
+        <p><strong>TL$ has no real-world value.</strong> The LoL Dollar, Skycoin and Kawaii Credits are in-game currencies inside a Minecraft roleplay. They are not legal tender, not money, not e-money and not an investment, and they can never be bought, sold or exchanged for ringgit or any real currency. Nothing on this page is financial advice.</p>
+        <p lang="ms"><strong>TL$ tiada nilai sebenar.</strong> The LoL Dollar, Skycoin dan Kawaii Credits ialah mata wang dalam permainan Minecraft sahaja. Ia bukan wang sah, bukan e-wang dan bukan pelaburan, dan tidak boleh dibeli, dijual atau ditukar kepada ringgit atau mana-mana mata wang sebenar.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ 01 HISTORY ══ -->
+  <section class="eco-sec" id="history" aria-labelledby="history-title">
+    <div class="eco-wrap">
+      <div class="sec-hd-p">
+        <div>
+          <div class="sec-eyebrow">01 // HISTORY</div>
+          <h2 class="sec-title-p" id="history-title">From Diamonds to <em>TL$.</em></h2>
+          <p class="sec-desc-p">The story of money in The LoL, told from the nation's own records: the community chat, TL News and the Transaction Log.</p>
+        </div>
+        <div class="sec-hd-right">2023 – 2026<br>SKYXION → KAWAIISHO</div>
+      </div>
+
+      <ol class="tl">
+        <li>
+          <div class="tl-date"><time datetime="2023-04-21">21 APR 2023</time></div>
+          <h3>Paid in Skycoin</h3>
+          <p>In the Skyxion era The LoL had no money of its own. Rewards were paid in the server's Skycoin: for Hari Raya, every citizen online that night received 64 Skycoin as <em>duit raya</em>.</p>
+          <span class="src">Source: The LoL community chat</span>
+        </li>
+        <li>
+          <div class="tl-date"><time datetime="2023-04-23">23 APR 2023</time></div>
+          <h3>Our own currency, or Skycoin?</h3>
+          <p>The President put it to a poll: create a currency of The LoL, or keep using Skycoin. The vote tied 2–2. Skycoin stayed, because it could be transferred online and The LoL had no bank to back a currency of its own. The same day, insulting the President or a minister was made punishable by a 1,500 Skycoin fine.</p>
+          <span class="src">Source: The LoL community chat · Legal Archive LOG-2023-04-23</span>
+        </li>
+        <li class="key">
+          <div class="tl-date"><time datetime="2023-12-27">27 DEC 2023</time></div>
+          <h3>TL$ is recognised</h3>
+          <p>TL News published the list of currencies recognised in The LoL's territory: Emerald, Diamond, Netherite Ingot, Gold Ingot and, for the first time, <strong>The LoL Dollar (TL$)</strong>. The official exchange board of the time read 1 TL$ = 10 Emerald = 32 Iron Block = 5 Gold Ingot.</p>
+          <span class="src">Source: TL News, 27 Dec 2023 · Legal Archive LOG-2023-12-27</span>
+        </li>
+        <li>
+          <div class="tl-date"><time datetime="2024-06-23">23 JUN 2024</time></div>
+          <h3>The LoL Service Tax</h3>
+          <p>The LoL Service Tax (TST) was introduced: 1% on every transaction made through a computer. Citizens of The LoL buying goods were not charged; only non-members paid.</p>
+          <span class="src">Source: The LoL community chat · Legal Archive LOG-2024-06-23</span>
+        </li>
+        <li class="key">
+          <div class="tl-date"><time datetime="2024-07-02">2 JUL 2024</time></div>
+          <h3>First shop and the Transaction Log</h3>
+          <p>The LoL's first public sales opened, starting with Shulker Boxes priced in diamonds, each sale issued with a written receipt. The same afternoon the Transaction Log was set up: every transaction in The LoL must now be reported there using a standard template, and record #001 was filed that night.</p>
+          <span class="src">Source: The LoL community chat · Transaction Log · Legal Archive LOG-2024-07-02</span>
+        </li>
+        <li>
+          <div class="tl-date"><time datetime="2024-07-03">3 JUL 2024</time></div>
+          <h3>Citizens trade tax-free</h3>
+          <p>All extra charges and taxes, including the delivery charge, were waived for citizens of The LoL.</p>
+          <span class="src">Source: The LoL community chat</span>
+        </li>
+        <li class="key">
+          <div class="tl-date"><time datetime="2026-09-02">2 SEP 2026</time></div>
+          <h3>The LoL Dollar Act 2026</h3>
+          <p>On Kawaiisho: Season 3 the Treasury enacted The LoL Dollar Act. TL$ became the official currency for pricing goods and services, pegged 1:1 to Kawaiisho's Skycoin, with an Official Price List and a market review every 30 days.</p>
+          <span class="src">Source: THELOLGOV-2026-0006 · TL$ Treasury Model, Rate History</span>
+        </li>
+        <li>
+          <div class="tl-date"><time datetime="2026-12-19">19 DEC 2026</time></div>
+          <h3>Consolidated edition</h3>
+          <p>The Act was reissued in the 2026 consolidated edition of the National Records. Its reference changed from THELOLGOV-02-09-2026-0001 to <strong>THELOLGOV-2026-0006</strong>, because 0001 was already used by the Citizenship Act. The text did not change in substance.</p>
+          <span class="src">Source: THELOLGOV-2026-0006, Amendment History</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ 02 THE DOLLAR ACT ══ -->
+  <section id="act" class="eco-sec eco-alt" aria-labelledby="act-title">
+    <div class="eco-wrap">
+      <div class="sec-hd-p">
+        <div>
+          <div class="sec-eyebrow">02 // THE LAW</div>
+          <h2 class="sec-title-p" id="act-title">The LoL Dollar <em>Act 2026.</em></h2>
+          <p class="sec-desc-p">The Act that establishes TL$, fixes it to Skycoin and tells the Treasury how to keep its value in step with the Kawaiisho market. A summary of its eight Articles follows; the full text is in the Legal Archive.</p>
+        </div>
+        <div class="sec-hd-right">THELOLGOV-2026-0006<br>IN FORCE</div>
+      </div>
+
+      <dl class="act-meta">
+        <div><dt>REFERENCE NO.</dt><dd>THELOLGOV-2026-0006</dd></div>
+        <div><dt>FORMER REFERENCE</dt><dd>THELOLGOV-02-09-2026-0001</dd></div>
+        <div><dt>ENACTED</dt><dd><time datetime="2026-09-02">2 September 2026</time></dd></div>
+        <div><dt>ADMINISTERED BY</dt><dd>Office of the Government / Treasury</dd></div>
+      </dl>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-num">ART. I // CITATION</div>
+          <h3>Short title</h3>
+          <p>Cited as The LoL Dollar Act 2026. In force on enactment; governs how the official currency is established, valued and run.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. II // DEFINITIONS</div>
+          <h3>Key terms</h3>
+          <p>Defines TL$, Skycoin (SC), Kawaii Credit (KC), the Peg, the Treasury and the Kawaiisho Store that The LoL's prices are drawn from.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. III // CURRENCY</div>
+          <h3>Official currency</h3>
+          <p>TL$ is the currency for pricing goods and services in The LoL's own markets, shops and subsidiaries, including Paiz™ Corp. Written with the prefix symbol, e.g. TL$1 or TL$50.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. IV // THE PEG</div>
+          <h3>Fixed to Skycoin</h3>
+          <p>The LoL trades on Kawaiisho and relies on its store, so TL$ does not float: 1 TL$ = 1 SC. Every store price reads directly as a TL$ price. KC is tracked for reference at 10 SC.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. V // PRICE LIST</div>
+          <h3>Official Price List</h3>
+          <p>The Treasury keeps a formula-driven price list: each TL$ price is the Kawaiisho store price times the Peg, so it recalculates whenever the Peg changes.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. VI // REVIEW</div>
+          <h3>Market review</h3>
+          <p>Reviewed at least every 30 days. A change in Kawaiisho's SC-per-KC rate is simply recorded; moving the Peg itself needs a Treasury decree logged in the Rate History.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. VII // TRANSPARENCY</div>
+          <h3>Public disclosure</h3>
+          <p>The Peg, the SC/KC rate and the last review date are published on the Currency Converter. The Rate History and Price List are open to every citizen and merchant.</p>
+        </div>
+        <div class="card">
+          <div class="card-num">ART. VIII // AUTHORITY</div>
+          <h3>Administration</h3>
+          <p>Only the Treasury may revise the Peg, with sign-off recorded in the Rate History. Authorised Treasury administrators may enter routine SC/KC updates.</p>
+        </div>
+      </div>
+
+      <div class="act-actions">
+        <a class="btn-primary" href="https://docs.google.com/document/d/1mwIjF5Bowk7rtnqcfcAM3tvvheXjyquN7OZlteHgLFQ/view" target="_blank" rel="noopener">Read the full Act <span class="sr-only">(opens Google Docs in a new tab)</span></a>
+        <a class="btn-outline" href="/gov/systems/archives/">📂 Legal Archive</a>
+        <a class="btn-outline" href="/gov/finance/">Currency Converter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 03 PEG & PRICES ══ -->
+  <section class="eco-sec" id="peg" aria-labelledby="peg-title">
+    <div class="eco-wrap">
+      <div class="sec-hd-p">
+        <div>
+          <div class="sec-eyebrow">03 // TREASURY</div>
+          <h2 class="sec-title-p" id="peg-title">The Peg &amp; <em>Prices.</em></h2>
+          <p class="sec-desc-p">Current figures from the TL$ Treasury Model, the spreadsheet the Act names as its companion record.</p>
+        </div>
+        <div class="sec-hd-right">TREASURY CONTROL SHEET<br>KAWAIISHO: SEASON 3</div>
+      </div>
+
+      <div class="rate-big">
+        <div><div class="v">1 TL$ = 1 SC</div><div class="l">OFFICIAL PEG (SET BY TREASURY)</div></div>
+        <div><div class="v">1 KC = 10 TL$</div><div class="l">VIA 10 SC PER KC (SET BY KAWAIISHO)</div></div>
+        <div><div class="v"><time datetime="2026-09-02">2 Sep 2026</time></div><div class="l">PEG EFFECTIVE SINCE</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="stack">
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Rate history (scrollable)">
+            <table class="eco-table">
+              <caption>RATE HISTORY</caption>
+              <thead>
+                <tr><th scope="col">EFFECTIVE</th><th scope="col">PEG</th><th scope="col">SC PER KC</th><th scope="col">REASON</th><th scope="col">AUTHORISED BY</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><time datetime="2026-09-02">2 Sep 2026</time></td>
+                  <td class="num">1 TL$ = 1 SC</td>
+                  <td class="num">10</td>
+                  <td>Founding peg under The LoL Dollar Act 2026.</td>
+                  <td>Treasury / Faiz4224</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="tbl-wrap" tabindex="0" role="region" aria-label="Review log (scrollable)">
+            <table class="eco-table">
+              <caption>REVIEW LOG</caption>
+              <tbody>
+                <tr><th scope="row">Last market review</th><td class="num"><time datetime="2026-09-02">2 Sep 2026</time></td></tr>
+                <tr><th scope="row">Review cadence</th><td class="num">Every 30 days</td></tr>
+                <tr><th scope="row">Next review due</th><td class="num"><time datetime="2026-10-02">2 Oct 2026</time></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <strong>How prices work.</strong> Kawaiisho sets its own store prices and may change them at any time. Because 1 TL$ = 1 SC, a Kawaiisho price of 40 SC is simply TL$40 in The LoL. Past Rate History entries are never edited or deleted: they are the public record of what TL$ has been worth.
+          </div>
+        </div>
+
+        <div class="tbl-wrap" tabindex="0" role="region" aria-label="Official price list (scrollable)">
+          <table class="eco-table">
+            <caption>OFFICIAL PRICE LIST — SELECTED ITEMS</caption>
+            <thead>
+              <tr><th scope="col">ITEM</th><th scope="col">PACK</th><th scope="col" class="num">TL$</th><th scope="col" class="num">KC</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Rail</td><td>1x</td><td class="num">6</td><td class="num">0.6</td></tr>
+              <tr><td>Minecart</td><td>1x</td><td class="num">10</td><td class="num">1</td></tr>
+              <tr><td>Hopper</td><td>1x–8x</td><td class="num">25</td><td class="num">2.5</td></tr>
+              <tr><td>Coal</td><td>16x–32x</td><td class="num">5</td><td class="num">0.5</td></tr>
+              <tr><td>Copper Ingot</td><td>16x</td><td class="num">6</td><td class="num">0.6</td></tr>
+              <tr><td>Emerald</td><td>8x</td><td class="num">30</td><td class="num">3</td></tr>
+              <tr><td>Diamond</td><td>8x</td><td class="num">40</td><td class="num">4</td></tr>
+              <tr><td>Netherite Scrap</td><td>4x</td><td class="num">100</td><td class="num">10</td></tr>
+              <tr><td>Fiery Ingot</td><td>4x</td><td class="num">200</td><td class="num">20</td></tr>
+              <tr><td>Common Lootbag</td><td>1x</td><td class="num">50</td><td class="num">5</td></tr>
+              <tr><td>Rare Lootbag</td><td>1x</td><td class="num">250</td><td class="num">25</td></tr>
+              <tr><td>End Crystal</td><td>1x</td><td class="num">250</td><td class="num">25</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ 04 TAXES ══ -->
+  <section id="taxes" class="eco-sec eco-alt" aria-labelledby="taxes-title">
+    <div class="eco-wrap">
+      <div class="sec-hd-p">
+        <div>
+          <div class="sec-eyebrow">04 // TAXES &amp; CHARGES</div>
+          <h2 class="sec-title-p" id="taxes-title">What a Sale <em>Costs.</em></h2>
+          <p class="sec-desc-p">The charges that appeared on The LoL's receipts when its shops opened in July 2024. Citizens of The LoL pay none of them.</p>
+        </div>
+        <div class="sec-hd-right">LOG-2024-06-23<br>CITIZENS EXEMPT</div>
+      </div>
+
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Taxes and charges (scrollable)">
+        <table class="eco-table">
+          <thead>
+            <tr><th scope="col">CHARGE</th><th scope="col">WHAT IT IS</th><th scope="col">WHO PAYS</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>The LoL Service Tax (TST)</td><td>Introduced 23 Jun 2024 at 1% on every transaction made through a computer. July 2024 receipts show it at 2–5%.</td><td>Non-citizen buyers only</td></tr>
+            <tr><td>The LoL Tax</td><td>A second national levy on receipts, shown at 1–3%.</td><td>Non-citizen buyers only</td></tr>
+            <tr><td>Delivery charge (<span lang="ms">caj penghantaran</span>)</td><td>5–6% for delivery. Free inside The LoL's territory, except The End and old The LoL. Nothing charged on pickup. Goes to the courier.</td><td>Non-citizen buyers only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-desc-p" style="margin-top:1rem;max-width:none">On the early receipts these charges were written as percentages but collected as whole diamonds (for example "Service Tax 5% (5 diamonds)"), since a percentage of a one-diamond item cannot be paid in-game.</p>
+    </div>
+  </section>
+
+  <!-- ══ 05 TRANSACTION LOG ══ -->
+  <section class="eco-sec" id="transactions" aria-labelledby="tx-title">
+    <div class="eco-wrap">
+      <div class="sec-hd-p">
+        <div>
+          <div class="sec-eyebrow">05 // TRANSACTION LOG</div>
+          <h2 class="sec-title-p" id="tx-title">Every Sale, <em>Recorded.</em></h2>
+          <p class="sec-desc-p">Since 2 July 2024 every transaction in The LoL must be reported to the Transaction Log, so the government can see what is traded, for how much, and what tax was paid.</p>
+        </div>
+        <div class="sec-hd-right">EST. 2 JUL 2024<br>LOG-2024-07-02</div>
+      </div>
+
+      <div class="two-col">
+        <div class="template">
+          <div class="template-hd">REPORT TEMPLATE</div>
+          <ol>
+            <li>Buyer's in-game name <span><span lang="ms">Nama/Gamertag si pembeli</span></span></li>
+            <li>Delivery method: delivery, pickup or by computer <span><span lang="ms">Cara penghantaran</span></span></li>
+            <li>Items: quantity and item name <span>Item</span></li>
+            <li>Amount: the price of the items <span>Amount</span></li>
+            <li>Total amount including tax <span>Total Amount</span></li>
+            <li>Payment: what the buyer actually paid <span>Payment</span></li>
+          </ol>
+        </div>
+
+        <div class="receipt" aria-labelledby="rec-title">
+          <div class="receipt-hd"><span id="rec-title">TRANSACTION #001</span><span><time datetime="2024-07-02">2 JUL 2024</time></span></div>
+          <dl>
+            <dt>Buyer</dt><dd>Withheld on this page</dd>
+            <dt>Items</dt><dd>3× Shulker Box</dd>
+            <dt>Launch gift</dt><dd>+1 Shulker Box, +1 Trident</dd>
+            <dt>Method</dt><dd>Pickup</dd>
+            <dt>Item amount</dt><dd>3 Diamond</dd>
+            <dt>Service Tax</dt><dd>5 Diamond</dd>
+            <dt>The LoL Tax</dt><dd>3 Diamond</dd>
+            <dt>Delivery charge</dt><dd>0 Diamond</dd>
+            <dt class="total">Total paid</dt><dd class="total">11 Diamond</dd>
+          </dl>
+          <div class="receipt-ft">The first record in the Transaction Log, shown as filed. Prices were in diamonds then; under the 2026 Act new prices are set in TL$. Buyers' names stay in the Treasury's records and are not published.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  {% include footer.html %}
+
+  <script src="/gov/assets/js/script.js" defer></script>
+  <script type="module" src="/gov/assets/js/stats.js"></script>
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
