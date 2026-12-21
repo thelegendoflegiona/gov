@@ -1,5 +1,7 @@
 ---
 # Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition: gov/ms/systems/citizenship/apply.html (keep the two in step).
+alt_url: /gov/ms/systems/citizenship/apply
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -9,6 +11,10 @@
   <title>Apply for Citizenship — The Legend of Legiona</title>
   <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
   <meta name="description" content="Submit your official citizenship application or renewal for The Legend of Legiona on Kawaiisho.">
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/apply">
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/apply">
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/citizenship/apply">
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/apply">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -92,12 +98,12 @@
     <div id="formWrapper">
 
       <div class="type-selector" id="typeSelector">
-        <button class="type-btn selected" data-type="apply" onclick="selectType('apply')">
+        <button type="button" class="type-btn selected" data-type="apply" aria-pressed="true" onclick="selectType('apply')">
           <span class="type-btn-tag">TYPE-01 // NEW</span>
           <h3>New Application</h3>
           <p>First time applying for citizenship in The LoL during this Kawaiisho season.</p>
         </button>
-        <button class="type-btn" data-type="renew" onclick="selectType('renew')">
+        <button type="button" class="type-btn" data-type="renew" aria-pressed="false" onclick="selectType('renew')">
           <span class="type-btn-tag">TYPE-02 // RENEWAL</span>
           <h3>Renewal</h3>
           <p>Previously a citizen. Renewing after a server reset or expired status.</p>
@@ -136,8 +142,8 @@
             <label>Contact Method <span class="req">*</span></label>
             <p class="field-note">Provide either your Discord username or WhatsApp number. The Government will use this to notify you of your application status. Discord is preferred: a WhatsApp number is a real phone number, so only give it if you (and, if you are under 18, your parent or guardian) are comfortable. It is only ever seen by Government administrators.</p>
             <div class="contact-toggle">
-              <button type="button" class="ct-btn active" id="ctDiscord" onclick="setContact('discord')">Discord</button>
-              <button type="button" class="ct-btn" id="ctWhatsapp" onclick="setContact('whatsapp')">WhatsApp</button>
+              <button type="button" class="ct-btn active" id="ctDiscord" aria-pressed="true" onclick="setContact('discord')">Discord</button>
+              <button type="button" class="ct-btn" id="ctWhatsapp" aria-pressed="false" onclick="setContact('whatsapp')">WhatsApp</button>
             </div>
             <input type="text" id="contactInput" name="contact" placeholder="Discord username (e.g. faiz4224)" autocomplete="on" spellcheck="false">
             <input type="hidden" id="contactMethod" name="contactMethod" value="discord">
@@ -264,247 +270,7 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const t = params.get('type');
-      if (t === 'renew') selectType('renew');
-    })();
-
-    function selectType(type) {
-      document.getElementById('appType').value = type;
-      document.querySelectorAll('.type-btn').forEach(btn => {
-        btn.classList.toggle('selected', btn.dataset.type === type);
-      });
-      document.getElementById('submitLabel').textContent =
-        type === 'renew' ? 'Submit Renewal →' : 'Submit Application →';
-    }
-
-    function setContact(method) {
-      document.getElementById('contactMethod').value = method;
-      document.getElementById('ctDiscord').classList.toggle('active', method === 'discord');
-      document.getElementById('ctWhatsapp').classList.toggle('active', method === 'whatsapp');
-      const input = document.getElementById('contactInput');
-      if (method === 'discord') {
-        input.type = 'text';
-        input.placeholder = 'Discord username (e.g. faiz4224)';
-      } else {
-        input.type = 'tel';
-        input.placeholder = 'WhatsApp number with country code (e.g. +60123456789)';
-      }
-    }
-
-    function setFieldError(id, msg) {
-      const el = document.getElementById(id);
-      el.classList.add('invalid');
-      if (msg) { const errEl = el.querySelector('.field-error'); if (errEl) errEl.textContent = msg; }
-    }
-    function clearFieldError(id) { document.getElementById(id)?.classList.remove('invalid'); }
-
-    function validateForm() {
-      let valid = true;
-      const callName = document.getElementById('callName').value.trim();
-      if (!callName) { setFieldError('fieldCallName'); valid = false; } else clearFieldError('fieldCallName');
-      const ign = document.getElementById('ign').value.trim();
-      if (!ign) { setFieldError('fieldIGN'); valid = false; } else clearFieldError('fieldIGN');
-      const contact = document.getElementById('contactInput').value.trim();
-      if (!contact) { document.getElementById('fieldContact').classList.add('invalid'); valid = false; } else clearFieldError('fieldContact');
-      const checks = document.querySelectorAll('.decl-check');
-      const allChecked = Array.from(checks).every(c => c.checked);
-      if (!allChecked) { document.getElementById('declError').style.display = 'block'; valid = false; }
-      else document.getElementById('declError').style.display = 'none';
-      return valid;
-    }
-
-    let ignCheckTimer = null, ignBlocked = false, ignFoundRecord = null;
-    const ignInput = document.getElementById('ign');
-    const ignResult = document.getElementById('ignCheckResult');
-    const ignField  = document.getElementById('fieldIGN');
-
-    async function checkIgnExists(username) {
-      if (!username || username.length < 3) { ignResult.style.display = 'none'; ignBlocked = false; return; }
-      ignResult.style.display = 'block';
-      ignResult.innerHTML = `<div class="ign-check-box checking"><span class="ign-check-tag">// Checking NIS registry...</span></div>`;
-      let attempts = 0;
-      while (!window._nisReady && attempts < 30) { await new Promise(r => setTimeout(r, 100)); attempts++; }
-      if (!window._nisReady) { ignResult.style.display = 'none'; ignBlocked = false; return; }
-      try {
-        const { doc, getDoc } = window._nisQuery;
-        // Looks up citizen_usernames/{lowercased username} — a minimal
-        // public index of { id, status }, NOT the private citizens
-        // collection (which is admin-only). A single getDoc, not a query.
-        const snap = await getDoc(doc(window._nisDB, 'citizen_usernames', username.toLowerCase()));
-        if (!snap.exists()) { ignResult.style.display = 'none'; ignBlocked = false; ignFoundRecord = null; ignField.classList.remove('ign-blocked'); return; }
-        const docData = snap.data();
-        const docId   = docData.id;
-        const status  = (docData.status || 'active').toLowerCase();
-        ignFoundRecord = { ...docData, id: docId };
-        if (status === 'active' || status === 'suspended') {
-          ignBlocked = true; ignField.classList.add('ign-blocked');
-          const statusLabel = status === 'suspended' ? 'Suspended' : 'Active';
-          const statusColor = status === 'suspended' ? 'color:var(--amber,#c8962a)' : 'color:var(--gold)';
-          window.statsTrackEvent?.('ign_check_hits');
-          ignResult.innerHTML = `
-            <div class="ign-check-box found-active">
-              <span class="ign-check-tag">// NIS Record Found · ${statusLabel}</span>
-              <div class="ign-check-title">${username} is already registered</div>
-              <p class="ign-check-body">
-                This Minecraft username already holds a citizenship record in the NIS.<br>
-                National ID: <strong style="font-family:var(--fm);${statusColor}">${docId}</strong>
-                ${status === 'suspended' ? '<br><br>Note: this citizenship is currently <strong>suspended</strong> and under review by The Black House.' : ''}
-                <br><br>If this is you, use the links below to view your ID card or submit a renewal. If this is not you, contact the Government — username conflicts must be resolved before applying.
-              </p>
-              <div class="ign-check-actions">
-                <a href="/gov/systems/id/registry?id=${encodeURIComponent(docId)}" class="ign-check-btn ign-check-btn-gold" target="_blank" rel="noopener noreferrer">Check Registry</a>
-                <a href="/gov/systems/citizenship/apply?type=renew" class="ign-check-btn ign-check-btn-ghost">Submit Renewal →</a>
-              </div>
-            </div>`;
-        } else if (status === 'revoked') {
-          ignBlocked = false; ignField.classList.remove('ign-blocked');
-          ignResult.innerHTML = `
-            <div class="ign-check-box found-revoked">
-              <span class="ign-check-tag">// NIS Record Found · Revoked</span>
-              <div class="ign-check-title">Previous citizenship revoked</div>
-              <p class="ign-check-body">A previous citizenship record was found for this username but it has been <strong>revoked</strong>. You may still submit a new application — however, your prior record will be visible to The Government during review.</p>
-              <div class="ign-check-actions">
-                <button class="ign-check-btn ign-check-btn-red" onclick="this.closest('.ign-check-box').style.display='none'">I Understand — Continue</button>
-              </div>
-            </div>`;
-        }
-      } catch (err) { ignResult.style.display = 'none'; ignBlocked = false; }
-    }
-
-    const ignAvatar = document.getElementById('ignAvatar');
-    function updateIgnAvatar() {
-      const val = ignInput.value.trim();
-      if (val.length >= 3) { ignAvatar.style.display = 'inline-flex'; mcSetAvatar(ignAvatar, val, 'java', val[0]); }
-      else { ignAvatar.style.display = 'none'; }
-    }
-
-    ignInput.addEventListener('input', () => {
-      clearTimeout(ignCheckTimer); ignField.classList.remove('ign-blocked'); ignBlocked = false; ignResult.style.display = 'none';
-      const val = ignInput.value.trim();
-      updateIgnAvatar();
-      if (val.length >= 3) ignCheckTimer = setTimeout(() => checkIgnExists(val), 600);
-    });
-    ignInput.addEventListener('blur', () => { clearTimeout(ignCheckTimer); const val = ignInput.value.trim(); if (val.length >= 3) checkIgnExists(val); });
-    updateIgnAvatar();
-
-    const PRIVACY_VERSION = '1.1'; // keep in step with site.legal.privacy_version on the root site
-
-    function genRef() {
-      const year = new Date().getFullYear();
-      const num  = String(Math.floor(1000 + Math.random() * 8999 + (Date.now() % 97))).slice(0, 4);
-      return `THELOL-CTZN-${year}-${num}`;
-    }
-
-    function copyRef() {
-      const ref = document.getElementById('successRef').textContent;
-      navigator.clipboard.writeText(ref).then(() => {
-        const btn = document.getElementById('copyBtn');
-        const icon = document.getElementById('copyIcon');
-        const txt  = document.getElementById('copyTxt');
-        btn.classList.add('copied'); icon.textContent = '✓'; txt.textContent = 'Copied!';
-        setTimeout(() => { btn.classList.remove('copied'); icon.textContent = '⧉'; txt.textContent = 'Copy Reference'; }, 2500);
-      });
-    }
-
-    async function writeApplicationToFirestore(data) {
-      try {
-        let attempts = 0;
-        while (!window._nisReady && attempts < 20) { await new Promise(r => setTimeout(r, 100)); attempts++; }
-        if (!window._nisReady || !window._nisWrite) return;
-        const { doc, setDoc } = window._nisWrite;
-        // PDPA: contact details go in applications_private/{ref}, which only
-        // admins can read. applications/{ref} stays publicly readable by ref
-        // (the status page needs it), so it must not hold contact details.
-        let contactStoredPrivately = false;
-        try {
-          await setDoc(doc(window._nisDB, 'applications_private', data.ref), {
-            ref: data.ref, contact: data.contact, contactMethod: data.contactMethod,
-            admin_note: '', privacy_version: PRIVACY_VERSION, consented_at: new Date().toISOString(),
-          });
-          contactStoredPrivately = true;
-        } catch (e) {
-          // Rules for applications_private not published yet: keep the old
-          // behaviour so no application loses its contact details.
-          console.warn('[NIS] applications_private write failed, using fallback:', e.message);
-        }
-        await setDoc(doc(window._nisDB, 'applications', data.ref), {
-          ref: data.ref, status: 'pending', ign: data.ign, callName: data.callName,
-          type: data.type,
-          ...(contactStoredPrivately ? {} : { contact: data.contact, contactMethod: data.contactMethod }),
-          submitted: new Date().toISOString().split('T')[0], processed: '',
-          era: 'KAWAIISHO: SEASON 3', thelol_id: '', public_note: '',
-        });
-      } catch (e) { console.warn('[NIS] Application Firestore write failed:', e.message); }
-    }
-
-    document.getElementById('citizenForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!validateForm()) return;
-      if (ignBlocked) { ignInput.focus(); ignResult.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.classList.add('loading'); submitBtn.disabled = true;
-
-      const ref              = genRef();
-      const type             = document.getElementById('appType').value;
-      const callName         = document.getElementById('callName').value.trim();
-      const ign              = document.getElementById('ign').value.trim();
-      const contactMethodVal = document.getElementById('contactMethod').value;
-      const contact          = document.getElementById('contactInput').value.trim();
-
-      const fd = new FormData();
-      fd.append('Application Type', type === 'renew' ? 'RENEWAL' : 'NEW APPLICATION');
-      fd.append('Reference Number', ref);
-      fd.append('Call Name',        callName);
-      fd.append('Minecraft IGN',    ign);
-      fd.append('Contact Method',   contactMethodVal === 'discord' ? 'Discord' : 'WhatsApp');
-      fd.append('Contact Details',  contact);
-      fd.append('Era',              'KAWAIISHO: SEASON 3');
-      fd.append('Privacy Notice',   `Accepted v${PRIVACY_VERSION} on ${new Date().toISOString()}`);
-      fd.append('_subject',         `[${type === 'renew' ? 'RENEWAL' : 'NEW APPLICATION'}] The LoL Citizenship — ${callName} (${ign}) // ${ref}`);
-
-      try {
-        const res  = await fetch('https://formspree.io/f/xvzldagr', { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
-        const data = await res.json();
-        if (res.ok && data.ok) {
-          writeApplicationToFirestore({ ref, ign, callName, type, contact, contactMethod: contactMethodVal });
-          window.statsTrackEvent?.('app_submissions');
-          document.getElementById('formWrapper').style.display = 'none';
-          document.getElementById('successRef').textContent = ref;
-          document.getElementById('statusLink').href = `/gov/systems/citizenship/status?ref=${encodeURIComponent(ref)}`;
-          document.getElementById('panelSuccess').classList.add('show');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          const errMsg = (data.errors && data.errors.length) ? data.errors.map(err => err.message).join(' ') : 'Submission rejected by server. Check your details and try again.';
-          throw new Error(errMsg);
-        }
-      } catch (err) {
-        document.getElementById('panelError').classList.add('show');
-        document.getElementById('errorMsg').textContent = err.message || 'An error occurred. Check your connection and try again.';
-        submitBtn.classList.remove('loading'); submitBtn.disabled = false;
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    });
-
-    function resetError() {
-      document.getElementById('panelError').classList.remove('show');
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.classList.remove('loading'); submitBtn.disabled = false;
-    }
-
-    document.getElementById('callName').addEventListener('input',    () => clearFieldError('fieldCallName'));
-    document.getElementById('ign').addEventListener('input',         () => clearFieldError('fieldIGN'));
-    document.getElementById('contactInput').addEventListener('input', () => clearFieldError('fieldContact'));
-    document.querySelectorAll('.decl-check').forEach(c => {
-      c.addEventListener('change', () => {
-        const all = Array.from(document.querySelectorAll('.decl-check')).every(x => x.checked);
-        if (all) document.getElementById('declError').style.display = 'none';
-      });
-    });
-  </script>
+  <script src="/gov/assets/js/citizenship-apply.js"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";

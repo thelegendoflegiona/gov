@@ -1,5 +1,7 @@
 ---
 # Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition: gov/ms/systems/archives/index.html (keep the two in step).
+alt_url: /gov/ms/systems/archives/
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +11,12 @@
   <title>Legal Archive — The Legend of Legiona</title>
   <meta name="description" content="The official legal archive of The Legend of Legiona — proclamations, acts, and government documents spanning every era, including the current Kawaiisho: Season 3." />
   <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/systems/archives/" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/archives/" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/archives/" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/archives/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:locale:alternate" content="ms_MY" />
   <meta property="og:title" content="Legal Archive — The Legend of Legiona" />
   <meta property="og:description" content="The official legal archive of The Legend of Legiona — proclamations, acts, and government documents spanning every era, including the current Kawaiisho: Season 3." />
   <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/systems/archives/" />
@@ -95,7 +102,7 @@
     <div class="search-bar-inner">
       <div class="search-input-wrap">
         <span class="search-icon">⌕</span>
-        <input type="text" id="searchInput" placeholder="Search documents, policies, decrees…" oninput="filterDocs()" />
+        <input type="text" id="searchInput" placeholder="Search documents, policies, decrees…" aria-label="Search documents" oninput="filterDocs()" />
       </div>
       <div class="filter-btns">
         <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
@@ -113,115 +120,8 @@
   <!-- MAIN -->
   <div class="main-wrap">
 
-    {%- assign A = site.data.archive -%}
-    {%- assign feat = A.documents | where: "ref", A.featured | first %}
-    <!-- FEATURED -->
-    <div class="featured-strip">
-      <div>
-        <div class="label">📌 Featured Document · {{ feat.ref }}</div>
-        <h3>{{ feat.title | escape }}{% if feat.subtitle %} · {{ feat.subtitle | escape }}{% endif %}</h3>
-      </div>
-      <div class="btns">
-        {%- if A.consolidated_public and feat.doc %}
-        <a href="https://docs.google.com/document/d/{{ feat.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read 2026 edition</a>
-        <a href="https://drive.google.com/file/d/{{ feat.original }}/view" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ Original PDF</a>
-        {%- else %}
-        <a href="https://drive.google.com/file/d/{{ feat.original }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open PDF</a>
-        {%- endif %}
-      </div>
-    </div>
-
-    <!-- INFO BOX -->
-    <div class="info-box">
-      <span class="icon">ℹ</span>
-      <p>Every document here is an official sovereign record of The Legend of Legiona, listed under its national register reference (<code class="ref-code">THELOL-</code>, <code class="ref-code">THELOLGOV-</code>, <code class="ref-code">BH-</code>, <code class="ref-code">ISC-</code>). Old references are shown on each card, so earlier citations still match.
-        The original signed files are in the <a href="https://drive.google.com/drive/folders/{{ A.drive.originals }}" target="_blank" rel="noopener noreferrer">Government Drive folder</a>.
-        {%- if A.consolidated_public %} The <a href="https://drive.google.com/drive/folders/{{ A.drive.consolidated }}" target="_blank" rel="noopener noreferrer">National Records, Consolidated Edition 2026</a> brings every document up to date as of 19 December 2026, with one numbering system and an amendment history in each file.{% else %} A Consolidated Edition 2026 of every document, with one numbering system and an amendment history, was prepared on 19 December 2026 and will be linked here once published.{% endif %}
-        The full register is also available as <a href="https://thelegendoflegiona.github.io/data/documents.json" target="_blank" rel="noopener noreferrer">open data</a>.</p>
-    </div>
-
-    <!-- QUICK JUMP -->
-    <div class="archive-jump">
-      {%- for g in A.groups %}
-      <a href="#grp-{{ g.id }}" class="filter-btn">{{ g.jump | escape }}</a>
-      {%- endfor %}
-    </div>
-
-    <!-- DOCUMENT GRID (cards are built from _data/archive.yml) -->
-    <div class="doc-grid" id="docGrid">
-{% for g in A.groups %}
-      <div class="doc-group-hd" id="grp-{{ g.id }}" data-group="{{ g.id }}">
-        <span class="form-section-title">{{ g.title | escape }}</span>
-        {%- if g.id == "historic" %}
-        <p class="doc-group-note">Laws announced in the founding group and kept in its log. They were never issued as separate signed documents, so there is no file to open.</p>
-        {%- endif %}
-      </div>
-{% if g.id == "historic" %}{% for r in A.historic %}
-      <div class="doc-card doc-card-log" data-type="historic" data-title="{{ r.title | escape }}" data-tags="{{ r.tags | escape }} {{ r.ref }} historic law national log">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-historic">Historic Law</div>
-          <div class="doc-id">{{ r.ref }} // {{ r.date | upcase }} // NATIONAL LOG</div>
-          <h3>{{ r.title | escape }}</h3>
-        </div>
-        <div class="doc-card-body">
-          <p>{{ r.text | escape }}</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>{{ r.date }}</span></div>
-            <div class="doc-meta-item">Source: <span>National log</span></div>
-          </div>
-        </div>
-      </div>
-{% endfor %}{% else %}{% assign docs = A.documents | where: "type", g.id %}{% for d in docs %}
-      <div class="doc-card" data-type="{{ d.type }}" data-title="{{ d.title | escape }}" data-tags="{{ d.tags | escape }} {{ d.ref }} {{ d.former | escape }} {{ d.subtitle | escape }}">
-        <div class="doc-card-head">
-          <div class="doc-type-badge type-{{ d.type }}">{{ d.badge | escape }}</div>
-          <div class="doc-id">{{ d.ref }} // {{ d.date | upcase }} // {{ d.status | upcase }}</div>
-          <h3>{{ d.title | escape }}</h3>
-          {%- if d.subtitle %}
-          <div class="doc-sub">{{ d.subtitle | escape }}</div>
-          {%- endif %}
-        </div>
-        <div class="doc-card-body">
-          <p>{{ d.summary | escape }}</p>
-          <div class="doc-meta">
-            <div class="doc-meta-item">Date: <span>{{ d.date }}</span></div>
-            {%- if d.issuer %}
-            <div class="doc-meta-item">Issued by: <span>{{ d.issuer | escape }}</span></div>
-            {%- endif %}
-            {%- if d.lang %}
-            <div class="doc-meta-item">Language: <span>{{ d.lang }}</span></div>
-            {%- endif %}
-            <div class="doc-meta-item">Status: <span>{{ d.status }}</span></div>
-            {%- if d.former %}
-            <div class="doc-meta-item">Former ref: <span>{{ d.former | escape }}</span></div>
-            {%- endif %}
-          </div>
-        </div>
-        <div class="doc-card-foot">
-          {%- if d.pending %}
-          <span class="doc-btn doc-btn-disabled">File Pending</span>
-          {%- else %}
-            {%- if d.original_kind == "gdoc" %}{% capture orig %}https://docs.google.com/document/d/{{ d.original }}/view{% endcapture %}{% else %}{% capture orig %}https://drive.google.com/file/d/{{ d.original }}/view{% endcapture %}{% endif %}
-            {%- if d.original == nil and d.doc %}
-          <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read document</a>
-            {%- elsif A.consolidated_public and d.doc %}
-          <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Read 2026 edition</a>
-          <a href="{{ orig }}" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ Original</a>
-            {%- else %}
-          <a href="{{ orig }}" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ Open document</a>
-            {%- endif %}
-          {%- endif %}
-        </div>
-      </div>
-{% endfor %}{% endif %}{% endfor %}
-      <!-- NO RESULTS -->
-      <div id="noResults">
-        <div class="icon">📂</div>
-        <h3>No documents found</h3>
-        <p>Try adjusting your search or filter.</p>
-      </div>
-
-    </div><!-- /doc-grid -->
+    {%- comment %} Featured strip, info box and every card: _includes/archive-main.html (shared with the BM page). {% endcomment %}
+    {%- include archive-main.html %}
 
   </div><!-- /main-wrap -->
 

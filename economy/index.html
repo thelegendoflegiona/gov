@@ -1,5 +1,7 @@
 ---
 # Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition: gov/ms/economy/index.html (keep the two in step).
+alt_url: /gov/ms/economy/
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +11,12 @@
   <title>TL$ Economy — The Legend of Legiona</title>
   <meta name="description" content="The LoL Dollar (TL$): its history from 2023, The LoL Dollar Act 2026 (THELOLGOV-2026-0006), the Skycoin peg, taxes and the Transaction Log. TL$ is an in-game currency with no real-world value." />
   <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/economy/" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/economy/" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/economy/" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/economy/" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:locale:alternate" content="ms_MY" />
   <meta property="og:title" content="TL$ Economy — The Legend of Legiona" />
   <meta property="og:description" content="The LoL Dollar (TL$): its history, The LoL Dollar Act 2026, the Skycoin peg, taxes and the Transaction Log. In-game currency only, no real-world value." />
   <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/economy/" />
@@ -35,108 +42,7 @@
   </noscript>
   <link rel="stylesheet" href="/brand/v1/lol.css">
   <link rel="stylesheet" href="/gov/assets/css/style.css">
-  <style>
-    /* ── Layout ─────────────────────────────────────────────── */
-    .eco-wrap { max-width: 1200px; margin: 0 auto; padding: 5rem 5%; }
-    section.eco-sec { max-width: none; margin: 0; padding: 0; }
-    .eco-alt  { background: var(--bg-2); border-top: 1px solid var(--border-solid); border-bottom: 1px solid var(--border-solid); }
-
-    .sec-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 3px; color: var(--gold-light); margin-bottom: 0.4rem; }
-    .sec-title-p { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.8vw, 2.2rem); color: var(--text-bright); margin-bottom: 0.5rem; }
-    .sec-title-p em { font-style: italic; color: var(--gold-light); }
-    .sec-desc-p { font-size: 0.92rem; color: var(--text-mid); line-height: 1.8; font-weight: 300; max-width: 640px; }
-    .sec-hd-p { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-solid); flex-wrap: wrap; gap: 12px; margin-bottom: 2rem; }
-    .sec-hd-right { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; color: var(--text-dim); text-align: right; line-height: 2; }
-
-    /* ── No-value notice ─────────────────────────────────────── */
-    .novalue { max-width: 1200px; margin: 2.5rem auto 0; padding: 0 5%; }
-    .novalue-box { border: 1px solid var(--gold-border); background: var(--gold-dim); padding: 1.2rem 1.4rem; display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: start; }
-    .novalue-icon { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: #000; background: var(--gold); padding: 4px 8px; white-space: nowrap; }
-    .novalue-box p { font-size: 0.88rem; color: var(--text); line-height: 1.75; margin: 0; }
-    .novalue-box p + p { margin-top: 0.5rem; color: var(--text-mid); }
-
-    /* ── Timeline ─────────────────────────────────────────────── */
-    .tl { list-style: none; margin: 0; padding: 0; position: relative; }
-    .tl::before { content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: var(--border-solid); }
-    .tl li { position: relative; padding: 0 0 2rem 2.2rem; }
-    .tl li::before { content: ''; position: absolute; left: 0; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
-    .tl li.key::before { background: var(--gold); }
-    .tl-date { font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 2px; color: var(--gold-light); }
-    .tl h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--text-bright); margin: 0.25rem 0 0.4rem; }
-    .tl p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; max-width: 760px; margin: 0; }
-    .tl .src { display: block; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1px; color: var(--text-dim); margin-top: 0.4rem; }
-
-    /* ── Cards ───────────────────────────────────────────────── */
-    .card-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-solid); border: 1px solid var(--border-solid); }
-    .card { background: var(--bg); padding: 1.6rem 1.4rem; }
-    .eco-alt .card { background: var(--bg-2); }
-    .card-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; color: var(--gold-light); margin-bottom: 0.6rem; }
-    .card h3 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--text-bright); margin: 0 0 0.5rem; }
-    .card p { font-size: 0.86rem; color: var(--text-mid); line-height: 1.7; margin: 0; }
-
-    .act-meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; background: var(--border-solid); border: 1px solid var(--border-solid); margin-bottom: 2rem; }
-    .act-meta div { background: var(--bg-2); padding: 1rem 1.2rem; }
-    .act-meta dt { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 0.3rem; }
-    .act-meta dd { margin: 0; font-size: 0.92rem; color: var(--text); }
-    .act-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2rem; }
-
-    /* ── Tables ──────────────────────────────────────────────── */
-    .tbl-wrap { overflow-x: auto; border: 1px solid var(--border-solid); }
-    .tbl-wrap:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
-    .eco-table { width: 100%; border-collapse: collapse; background: var(--bg-2); }
-    .eco-alt .eco-table { background: var(--bg); }
-    .eco-table caption { text-align: left; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: var(--text-dim); padding: 12px 14px; border-bottom: 1px solid var(--border-solid); caption-side: top; }
-    .eco-table th { text-align: left; font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; color: var(--text-dim); padding: 11px 14px; border-bottom: 1px solid var(--border-solid); font-weight: 500; }
-    .eco-table td { padding: 11px 14px; font-size: 0.86rem; color: var(--text-mid); border-bottom: 1px solid var(--border); vertical-align: top; }
-    .eco-table tr:last-child td { border-bottom: none; }
-    .eco-table .num { font-family: 'DM Mono', monospace; color: var(--gold-light); white-space: nowrap; text-align: right; }
-    .eco-table th.num { color: var(--text-dim); }
-    .eco-table .strong td { color: var(--text); font-weight: 500; }
-
-    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
-    .two-col > * { min-width: 0; }
-    .stack > * + * { margin-top: 24px; }
-
-    .rate-big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--border-solid); border: 1px solid var(--border-solid); margin-bottom: 24px; }
-    .rate-big div { background: var(--bg); padding: 1.4rem; }
-    .rate-big .v { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; color: var(--gold-light); line-height: 1.2; }
-    .rate-big .l { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 1.5px; color: var(--text-dim); margin-top: 0.4rem; }
-
-    .note { background: var(--gold-dim); border: 1px solid var(--gold-border); padding: 1rem 1.2rem; font-size: 0.86rem; color: var(--text-mid); line-height: 1.8; }
-    .note strong { color: var(--gold-light); font-weight: 500; }
-
-    /* ── Transaction template ────────────────────────────────── */
-    .template { background: var(--bg); border: 1px solid var(--border-solid); }
-    .template-hd { padding: 0.9rem 1.2rem; border-bottom: 1px solid var(--border-solid); font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 2px; color: var(--text-dim); }
-    .template ol { margin: 0; padding: 1.1rem 1.2rem 1.1rem 2.6rem; }
-    .template li { font-size: 0.88rem; color: var(--text); line-height: 1.7; margin-bottom: 0.5rem; }
-    .template li span { display: block; font-size: 0.8rem; color: var(--text-mid); font-style: italic; }
-
-    .receipt { background: var(--bg); border: 1px dashed var(--gold-border); font-family: 'DM Mono', monospace; }
-    .receipt-hd { padding: 0.9rem 1.2rem; border-bottom: 1px dashed var(--gold-border); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.72rem; letter-spacing: 2px; color: var(--gold-light); }
-    .receipt dl { margin: 0; padding: 1rem 1.2rem; display: grid; grid-template-columns: 1fr auto; gap: 0.45rem 1rem; font-size: 0.8rem; }
-    .receipt dt { color: var(--text-mid); }
-    .receipt dd { margin: 0; color: var(--text); text-align: right; }
-    .receipt .total { border-top: 1px dashed var(--gold-border); padding-top: 0.6rem; margin-top: 0.2rem; color: var(--gold-light); font-weight: 500; }
-    .receipt dl { column-gap: 0; }
-    .receipt dt.total { padding-right: 1rem; }
-    .receipt-ft { padding: 0.8rem 1.2rem; border-top: 1px dashed var(--gold-border); font-size: 0.7rem; color: var(--text-dim); line-height: 1.7; font-family: 'Outfit', sans-serif; }
-
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-
-    /* ── Responsive ──────────────────────────────────────────── */
-    @media (max-width: 1000px) {
-      .card-grid { grid-template-columns: 1fr 1fr; }
-      .act-meta  { grid-template-columns: 1fr 1fr; }
-      .two-col   { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 640px) {
-      .card-grid, .act-meta, .rate-big { grid-template-columns: 1fr; }
-      .eco-wrap  { padding: 3rem 5%; }
-      .novalue-box { grid-template-columns: 1fr; }
-      .sec-hd-right { text-align: left; }
-    }
-  </style>
+  {% include page-css/economy.html %}
 </head>
 <body data-lol-register="state">
   <script src="/brand/v1/network-bar.js"></script>

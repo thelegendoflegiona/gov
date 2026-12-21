@@ -1,0 +1,321 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition of /gov/systems/id/id-card (keep in step with it).
+# Card drawing and sign-in are shared: /gov/assets/js/id-card.js + id-card-auth.js.
+lang: ms
+alt_url: /gov/systems/id/id-card
+---
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kad ID Saya — Portal ID Kebangsaan · The Legend of Legiona</title>
+  <meta name="description" content="Lihat kad ID rakyat digital anda (dalam permainan) bagi The Legend of Legiona. Perlu log masuk: kad adalah peribadi. Bukan dokumen pengenalan sebenar." />
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/ms/systems/id/id-card" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/id/id-card" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/id/id-card" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/id/id-card" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ms_MY" />
+  <meta property="og:locale:alternate" content="en_MY" />
+  <meta property="og:title" content="Kad ID Saya — Portal ID Kebangsaan · The Legend of Legiona" />
+  <meta property="og:description" content="Lihat kad ID rakyat digital anda (dalam permainan) bagi The Legend of Legiona. Perlu log masuk: kad adalah peribadi. Bukan dokumen pengenalan sebenar." />
+  <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/ms/systems/id/id-card" />
+  <meta property="og:site_name" content="The Legend of Legiona" />
+  <meta property="og:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <meta property="og:image:width" content="500" />
+  <meta property="og:image:height" content="500" />
+  <meta property="og:image:type" content="image/png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Kad ID Saya — Portal ID Kebangsaan · The Legend of Legiona" />
+  <meta name="twitter:description" content="Lihat kad ID rakyat digital anda (dalam permainan) bagi The Legend of Legiona. Perlu log masuk: kad adalah peribadi. Bukan dokumen pengenalan sebenar." />
+  <meta name="twitter:image" content="https://thelegendoflegiona.github.io/gov/assets/images/logo.png" />
+  <link rel="icon" type="image/png" href="/gov/assets/images/logo.png"/>
+  <meta name="theme-color" content="#27ae60" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
+  <link rel="stylesheet" href="/gov/assets/css/style.css">
+  {% include page-css/id-card.html %}
+</head>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
+
+  <!-- TOPBAR (gov/_includes/topbar.html; BM labels because lang: ms) -->
+  {% include topbar.html %}
+
+  <!-- NOTICE BANNER -->
+  <div class="notice-banner"></div>
+
+  <script src="/gov/assets/js/partials.js"></script>
+
+  <!-- NAV -->
+  <div class="nav-wrapper">
+    <nav>
+      <div class="nav-logo">THELOL GOV // PORTAL ID</div>
+      <ul class="nav-links">
+        <li><a href="/gov/ms/systems/id/">UTAMA ID</a></li>
+        <li><a href="/gov/ms/systems/id/registry">SEMAKAN PANTAS</a></li>
+        <li><a href="/gov/ms/systems/id/id-card" class="active">KAD ID SAYA</a></li>
+        <li><a href="/gov/ms/">UTAMA KERAJAAN</a></li>
+      </ul>
+      <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="/ms/" onclick="toggleMenu()">Hab</a>
+      <a href="/gov/ms/systems/id/" onclick="toggleMenu()">Utama ID</a>
+      <a href="/gov/ms/systems/id/registry" onclick="toggleMenu()">Semakan Pantas</a>
+      <a href="/gov/ms/systems/id/id-card" onclick="toggleMenu()">Kad ID Saya</a>
+      <a href="/gov/ms/" onclick="toggleMenu()">Kerajaan</a>
+      <a href="/isc/ms/" onclick="toggleMenu()">ISC</a>
+    </div>
+  </div>
+
+  <!-- PAGE TOP -->
+  <div class="page-top">
+    <div class="breadcrumb">
+      <a href="/gov/ms/">Kerajaan</a>
+      <span>/</span>
+      <a href="/gov/ms/systems/id/">Portal ID Kebangsaan</a>
+      <span>/</span>
+      <span>Kad ID Saya</span>
+    </div>
+    <div class="page-eyebrow">Paparan Rakyat · Peribadi &amp; Perlu Log Masuk</div>
+    <h1 class="page-h1">Kad ID Saya</h1>
+    <p class="page-desc">Kad ID digital anda adalah peribadi. Hanya anda boleh melihatnya selepas log masuk akaun. Anda tidak boleh mencari kad orang lain di sini, dan tiada orang boleh mencari kad anda.</p>
+  </div>
+
+  <!-- CARD SECTION -->
+  <div class="card-section">
+
+    <!-- SIGN-IN GATE — shown when no one is signed in. -->
+    <div class="signin-gate" id="signinGate">
+      <div class="signin-gate-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="#2a2a2a"/><rect x="12" y="17" width="16" height="14" stroke="#3d6b52" stroke-width="1.2"/><path d="M15 17v-4a5 5 0 0 1 10 0v4" stroke="#3d6b52" stroke-width="1.2"/><circle cx="20" cy="23" r="1.6" fill="#3d6b52"/></svg>
+      </div>
+      <div class="signin-gate-title">Log masuk untuk melihat kad anda</div>
+      <p class="signin-gate-desc">Dahulu, kad ID digital boleh dilihat oleh sesiapa sahaja yang menaip nombor ID yang sah. Itu telah diubah: butiran penuh rakyat (nama pengguna, peringkat, status dompet) kini peribadi dan terikat kepada akaun anda sendiri.</p>
+      <div class="signin-gate-actions">
+        <button type="button" class="action-btn primary" onclick="window._idSignIn && window._idSignIn()">Log masuk dengan Google →</button>
+        <a href="/gov/ms/systems/id/registry" class="action-btn secondary">Semak Status Daftar →</a>
+      </div>
+      <div class="signin-gate-err" id="signinErr"></div>
+      <div class="signin-gate-note">// Perlukan kad anda segera? Hubungi The Black House melalui Konsol Admin.</div>
+    </div>
+
+    <!-- CLAIM GATE — shown once signed in if this Google account isn't
+         linked to a citizen record yet (one-time). Enter the citizen ID
+         AND the one-time claim code from the approval DM. The ID alone is
+         not enough — citizens_private/{id} is never read before ownership
+         is proven, so this is a direct write attempt: firestore.rules
+         checks the code server-side and only then attaches ownerUid. -->
+    <div class="signin-gate" id="claimGate" style="display:none">
+      <div class="signin-gate-icon">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="1" y="1" width="38" height="38" stroke="#2a2a2a"/><rect x="12" y="17" width="16" height="14" stroke="#3d6b52" stroke-width="1.2"/><path d="M15 17v-4a5 5 0 0 1 10 0v4" stroke="#3d6b52" stroke-width="1.2"/><circle cx="20" cy="23" r="1.6" fill="#3d6b52"/></svg>
+      </div>
+      <div class="signin-gate-title">Pautkan ID rakyat anda</div>
+      <p class="signin-gate-desc">Akaun ini belum dipautkan kepada rekod rakyat. Masukkan ID dan kod tuntutan sekali guna daripada kelulusan kewarganegaraan anda untuk memautkannya. Ini hanya perlu dibuat sekali.</p>
+      <div class="claim-input-row">
+        <input class="search-input" id="claimIdInput" type="text" placeholder="THELOL-2026-00001" maxlength="17" autocomplete="off" spellcheck="false" aria-label="ID rakyat" />
+        <input class="search-input" id="claimCodeInput" type="text" placeholder="Kod tuntutan" aria-label="Kod tuntutan" maxlength="8" autocomplete="off" spellcheck="false" style="text-transform:uppercase;" />
+      </div>
+      <div class="signin-gate-actions">
+        <button type="button" class="action-btn primary" onclick="window._claimId && window._claimId(document.getElementById('claimIdInput').value, document.getElementById('claimCodeInput').value)">Pautkan Akaun →</button>
+        <button type="button" class="action-btn secondary" onclick="window._idSignOut && window._idSignOut()">Log masuk dengan akaun lain</button>
+      </div>
+      <div class="signin-gate-err" id="claimErr"></div>
+      <div class="signin-gate-note">// Tiada ID anda sekarang? Semak <a href="/gov/ms/systems/citizenship/status" style="color:inherit;">Status Permohonan</a> atau hubungi The Black House melalui Konsol Admin.</div>
+    </div>
+
+    <!-- ─────────────────────────────────────────────────────────────
+         CARD STATES — driven by auth + Firestore below. No automatic
+         ?id= lookup runs (that was the mechanism that used to expose
+         arbitrary citizens' cards); a card only loads for the
+         signed-in citizen's own linked record.
+    ────────────────────────────────────────────────────────────────── -->
+    <div class="state-loading" id="stateLoading" style="display:none">
+      <div class="loader"></div>
+      <span class="loader-text">Memuatkan rekod rakyat anda...</span>
+    </div>
+
+    <div class="state-error" id="stateError" style="display:none">
+      <div class="state-error-code" id="errCode">RALAT</div>
+      <div class="state-error-msg" id="errMsg">Kad Tidak Dapat Dimuatkan</div>
+      <div class="state-error-sub" id="errSub"></div>
+    </div>
+
+    <div class="state-result" id="stateResult" style="display:none">
+
+      <div class="revoked-banner" id="adminPreviewBanner" style="display:none; border-color:#c8962a; background:rgba(200,150,42,0.08);">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="1" stroke="#c8962a"/><path d="M4 6h8M4 8h5" stroke="#c8962a" stroke-width="1.2"/></svg>
+        <span class="revoked-banner-text" style="color:#c8962a;">PRATONTON ADMIN — melihat rekod ini melalui akses admin, bukan log masuk sebagai rakyat ini.</span>
+      </div>
+
+      <div class="revoked-banner" id="revokedBanner">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="0.5" y="0.5" width="15" height="15" stroke="#c0392b"/><line x1="4" y1="4" x2="12" y2="12" stroke="#c0392b" stroke-width="1.5"/><line x1="12" y1="4" x2="4" y2="12" stroke="#c0392b" stroke-width="1.5"/></svg>
+        <span class="revoked-banner-text" id="revokedText">NOTIS: Kewarganegaraan ini telah ditarik balik. Kad ini tidak lagi sah.</span>
+      </div>
+
+      <div class="id-card-wrap">
+        <div class="id-card" id="theCard">
+          <div class="id-card-status-bar" id="cardStatusBar"></div>
+          <div class="id-card-status-stamp" id="cardStatusStamp" aria-hidden="true"></div>
+          <div class="id-card-bg">
+            <div class="id-card-bg-base"></div>
+            <div class="id-card-bg-grid"></div>
+            <div class="id-card-bg-stripe"></div>
+            <div class="id-card-bg-glow-tl"></div>
+            <div class="id-card-bg-glow-br"></div>
+          </div>
+          <div class="id-card-holo"></div>
+          <div class="id-card-body">
+            <div class="id-card-left">
+              <div class="id-card-nation">
+                <div class="id-card-nation-label">Kawaiisho · Season 3</div>
+                <div class="id-card-nation-name" lang="en">The Legend of Legiona</div>
+              </div>
+              <div class="id-card-avatar">
+                <img class="id-card-avatar-img" id="cardAvatarImg" alt="" />
+                <div class="id-card-avatar-placeholder" id="cardAvatarPlaceholder">
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="10" r="5" stroke="#3d6b52" stroke-width="1.3"/><path d="M4 24c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#3d6b52" stroke-width="1.3"/></svg>
+                  <span class="id-card-avatar-placeholder-text">Tiada Avatar</span>
+                </div>
+              </div>
+              <div class="id-card-tier-badge citizen" id="cardTierBadge">Rakyat</div>
+              <div class="id-card-security">
+                <div class="id-card-qr" id="cardQr" aria-hidden="true"></div>
+                <div>
+                  <div class="id-card-security-label">Sahkan</div>
+                  <div class="id-card-security-code" id="cardVerifyCode">NIS-000000</div>
+                </div>
+              </div>
+              <div class="id-card-crest-wrap">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" fill="none" stroke="rgba(61,107,82,0.3)" stroke-width="0.75"/><text x="14" y="19" font-family="serif" font-size="10" font-weight="900" fill="rgba(61,107,82,0.7)" text-anchor="middle">L</text></svg>
+              </div>
+            </div>
+            <div class="id-card-right">
+              <div class="id-card-doctype-row">
+                <div>
+                  <div class="id-card-doctype">KAD ID KEBANGSAAN · DALAM PERMAINAN</div>
+                  <div class="id-card-doctype-sub">THELOLGOV · Bahagian NIS · The Black House</div>
+                </div>
+                <div class="id-card-status-chip active" id="cardStatusChip">
+                  <span class="status-chip-dot"></span>
+                  <span id="cardStatusText">AKTIF</span>
+                </div>
+              </div>
+              <div class="id-card-fields">
+                <div class="id-card-field-row full">
+                  <div class="id-card-field">
+                    <div class="id-card-field-label">Nama Pengguna Minecraft</div>
+                    <div class="id-card-field-val lg" id="cardUsername">—</div>
+                  </div>
+                </div>
+                <div class="id-card-field-row">
+                  <div class="id-card-field"><div class="id-card-field-label">Tarikh Dikeluarkan</div><div class="id-card-field-val" id="cardIssued">—</div></div>
+                  <div class="id-card-field"><div class="id-card-field-label">Wilayah</div><div class="id-card-field-val" id="cardTerritory">—</div></div>
+                </div>
+                <div class="id-card-field-row">
+                  <div class="id-card-field"><div class="id-card-field-label">Peringkat Kewarganegaraan</div><div class="id-card-field-val em" id="cardTierText">—</div></div>
+                  <div class="id-card-field"><div class="id-card-field-label">Status Dompet</div><div class="id-card-field-val" id="cardWallet">—</div></div>
+                </div>
+                <div class="id-card-field-row">
+                  <div class="id-card-field"><div class="id-card-field-label">Musim Pelayan</div><div class="id-card-field-val" style="font-size:8.5px;letter-spacing:0.05em;">KAWAIISHO: SEASON 3</div></div>
+                  <div class="id-card-field"><div class="id-card-field-label">Pihak Yang Mengeluarkan</div><div class="id-card-field-val gold" style="font-size:8.5px;">The Black House</div></div>
+                </div>
+                <div class="id-card-field-row">
+                  <div class="id-card-field"><div class="id-card-field-label">Pengesahan</div><div class="id-card-field-val em" id="cardVerification">Daftar Masa Nyata</div></div>
+                  <div class="id-card-field"><div class="id-card-field-label">Sah Sehingga</div><div class="id-card-field-val" id="cardValidUntil">Tiada tarikh luput</div></div>
+                </div>
+              </div>
+              <div class="id-card-number-wrap">
+                <div class="id-card-number-label">Nombor ID Kebangsaan</div>
+                <div class="id-card-number"><span class="dim">THELOL-</span><span id="cardIdYear"></span><span class="dim">-</span><span id="cardIdSeq"></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="id-card-roleplay-mark">MINECRAFT ROLEPLAY · NOT AN IDENTITY DOCUMENT · BUKAN DOKUMEN PENGENALAN</div>
+          <div class="id-card-mrz">
+            <div class="id-card-mrz-text" id="cardMrz">THELOL&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+            <div class="id-card-mrz-logo">THE LEGEND OF LEGIONA · NIS</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="action-btn primary" onclick="statsPrint()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="2" y="1" width="8" height="4" stroke="currentColor" stroke-width="1"/><rect x="1" y="4" width="10" height="5" stroke="currentColor" stroke-width="1"/><rect x="3" y="7" width="6" height="4" stroke="currentColor" stroke-width="1"/></svg>
+          Cetak Kad
+        </button>
+        <button class="action-btn download" onclick="downloadCardPNG()">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v6" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 4.8 6 7.3l2.5-2.5" stroke="currentColor" stroke-width="1.1"/><path d="M2 10.5h8" stroke="currentColor" stroke-width="1.1"/></svg>
+          Muat Turun PNG
+        </button>
+        <button class="action-btn secondary" onclick="copyID(event)">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><rect x="1" y="3" width="8" height="8" stroke="currentColor" stroke-width="1"/><path d="M3 3V1h8v8h-2" stroke="currentColor" stroke-width="1"/></svg>
+          Salin ID
+        </button>
+        <div class="action-sep"></div>
+        <a id="registryLink" href="/gov/ms/systems/id/registry" class="action-btn gold-btn">Lihat dalam Daftar →</a>
+        <span class="action-meta" id="actionMeta"></span>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="name" lang="en">The Legend of <em>Legiona</em></div>
+          <p>Portal ID Kebangsaan The LoL (dalam permainan). Kad ID digital dikeluarkan oleh The Black House apabila kewarganegaraan diluluskan dan adalah peribadi bagi setiap rakyat.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Portal ID</h5>
+          <a href="/gov/ms/systems/id/">Utama Portal</a>
+          <a href="/gov/ms/systems/id/registry">Semakan Pantas</a>
+          <a href="/gov/ms/systems/id/id-card">Kad ID Saya</a>
+        </div>
+        <div class="footer-col">
+          <h5>Kerajaan</h5>
+          <a href="/gov/ms/">Utama Kerajaan</a>
+          <a href="/gov/ms/systems/citizenship/">Kewarganegaraan</a>
+          <a href="/gov/ms/systems/archives/">Arkib Perundangan</a>
+          <a href="/isc/ms/">ISC</a>
+        </div>
+        <div class="footer-col">
+          <h5>Rangkaian</h5>
+          <a href="/ms/">Hab The LoL</a>
+          <a href="/gov/ms/about/">Tentang The LoL</a>
+          <a href="/gov/ms/systems/citizenship/apply">Mohon Kewarganegaraan</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copy">© 2026 THE LEGEND OF LEGIONA // PORTAL ID KEBANGSAAN</div>
+        <div class="era">KAWAIISHO: SEASON 3 // THE BLACK HOUSE</div>
+      </div>
+      <div class="disclaimer">
+        <strong>PENAFIAN:</strong> The Legend of Legiona (The LoL) ialah projek komuniti main peranan bebas di dalam Minecraft. Ia bukan kerajaan sebenar dan tiada kaitan dengan Kerajaan Malaysia atau mana-mana pihak berkuasa Malaysia; kewarganegaraan, kad ID, dokumen dan mata wangnya tiada kesan undang-undang atau nilai di dunia sebenar. "Kawaiisho: Season 3" merujuk kepada musim semasa pelayan Minecraft tempat komuniti ini bermain dan digunakan sebagai rujukan sahaja; The Legend of Legiona tidak bergabung secara rasmi dengan, disokong oleh atau berkaitan dengan Kawaiisho. BUKAN PRODUK RASMI MINECRAFT. Tidak diluluskan oleh atau berkaitan dengan Mojang AB atau Microsoft Corporation.
+      </div>
+    </div>
+  </footer>
+
+  <script src="/gov/assets/js/id-card.js"></script>
+
+  <!-- ═══ FIREBASE AUTH + CARD LOOKUP ═══ -->
+  <script type="module" src="/gov/assets/js/id-card-auth.js"></script>
+  <script type="module" src="/gov/assets/js/stats.js"></script>
+  <div data-lol-footer></div>
+</body>
+</html>
