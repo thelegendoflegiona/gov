@@ -1,5 +1,7 @@
 ---
 # Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition: gov/ms/systems/id/id-card.html (keep the two in step).
+alt_url: /gov/ms/systems/id/id-card
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +11,12 @@
   <title>My ID Card — National ID Portal · The Legend of Legiona</title>
   <meta name="description" content="View your official digital citizen ID card for The Legend of Legiona. Sign in required — cards are private." />
   <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/systems/id/id-card" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/id/id-card" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/id/id-card" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/id/id-card" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:locale:alternate" content="ms_MY" />
   <meta property="og:title" content="My ID Card — National ID Portal · The Legend of Legiona" />
   <meta property="og:description" content="View your official digital citizen ID card for The Legend of Legiona. Sign in required — cards are private." />
   <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/systems/id/id-card" />
@@ -35,145 +42,7 @@
   </noscript>
   <link rel="stylesheet" href="/brand/v1/lol.css">
   <link rel="stylesheet" href="/gov/assets/css/style.css">
-  <style>
-    /* ── PAGE-SPECIFIC: ID CARD VISUAL (unchanged — kept for Phase 2 reuse) ── */
-    .id-card-wrap { width:100%; max-width:760px; min-width:0; position:relative; }
-    .id-card-wrap::before { content:''; position:absolute; inset:-40px; background:radial-gradient(ellipse at 50% 50%, rgba(61,107,82,0.12) 0%, transparent 70%); pointer-events:none; z-index:0; }
-    .id-card { position:relative; z-index:1; width:100%; aspect-ratio:1.586/1; background:#111; border:1px solid #333; box-shadow:0 32px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.04); overflow:hidden; display:flex; flex-direction:column; min-width:0; transition:transform 0.4s ease, box-shadow 0.4s ease; }
-    .id-card:hover { transform:translateY(-4px) rotateX(1deg); box-shadow:0 48px 100px rgba(0,0,0,0.7), 0 0 40px rgba(61,107,82,0.1); }
-    .id-card-bg { position:absolute; inset:0; z-index:0; }
-    .id-card-bg-base { position:absolute; inset:0; background:linear-gradient(135deg, #131a16 0%, #0d0d0d 40%, #111a14 100%); }
-    .id-card-bg-grid { position:absolute; inset:0; background-image:repeating-linear-gradient(0deg, transparent, transparent 19px, rgba(61,107,82,0.05) 20px),repeating-linear-gradient(90deg, transparent, transparent 19px, rgba(61,107,82,0.05) 20px); }
-    .id-card-bg-stripe { position:absolute; inset:0; background:repeating-linear-gradient(-55deg, transparent 0px, transparent 18px, rgba(61,107,82,0.025) 18px, rgba(61,107,82,0.025) 20px); }
-    .id-card-bg-glow-tl { position:absolute; top:-60px; left:-60px; width:220px; height:220px; background:radial-gradient(circle, rgba(200,150,42,0.08) 0%, transparent 65%); }
-    .id-card-bg-glow-br { position:absolute; bottom:-40px; right:-40px; width:200px; height:200px; background:radial-gradient(circle, rgba(61,107,82,0.1) 0%, transparent 65%); }
-    .id-card-holo { position:absolute; top:0; right:0; bottom:0; width:8px; background:linear-gradient(180deg, rgba(200,150,42,0.5) 0%, rgba(61,107,82,0.5) 25%, rgba(200,150,42,0.3) 50%, rgba(61,107,82,0.5) 75%, rgba(200,150,42,0.5) 100%); opacity:0.6; }
-    .id-card-status-bar { position:relative; z-index:2; height:6px; background:linear-gradient(90deg, var(--emerald) 0%, var(--emerald-l) 100%); flex-shrink:0; }
-    .id-card-status-bar.revoked { background:linear-gradient(90deg, #8b3a3a, #c0392b); }
-    .id-card-status-bar.suspended { background:linear-gradient(90deg, #7a6020, #c8962a); }
-    .id-card-status-stamp { position:absolute; z-index:4; inset:auto 44px 74px auto; display:none; align-items:center; justify-content:center; min-width:190px; padding:10px 18px; border:2px solid currentColor; font-family:var(--font-mono); font-size:18px; font-weight:700; letter-spacing:0.24em; text-transform:uppercase; transform:rotate(-12deg); pointer-events:none; background:rgba(10,10,10,0.5); mix-blend-mode:screen; }
-    .id-card-status-stamp.show { display:flex; }
-    /* Malaysian-law review (Dec 2026): the card must never pass as real ID. */
-    .id-card-roleplay-mark { position:relative; z-index:2; padding:3px 10px; text-align:center; font-family:var(--font-mono); font-size:7px; letter-spacing:0.18em; color:rgba(255,255,255,0.6); background:rgba(0,0,0,0.35); border-top:1px solid rgba(255,255,255,0.05); pointer-events:none; }
-    .id-card-status-stamp.revoked { color:rgba(192,57,43,0.8); }
-    .id-card-status-stamp.suspended { color:rgba(200,150,42,0.82); }
-    .id-card-body { position:relative; z-index:2; flex:1; display:flex; padding:0; }
-    .id-card-left { width:36%; border-right:1px solid rgba(255,255,255,0.06); padding:20px 20px 16px; display:flex; flex-direction:column; align-items:center; gap:12px; background:rgba(0,0,0,0.2); }
-    .id-card-nation { width:100%; text-align:center; border-bottom:1px solid rgba(200,150,42,0.2); padding-bottom:10px; margin-bottom:4px; }
-    .id-card-nation-label { font-family:var(--font-mono); font-size:6.5px; letter-spacing:0.22em; color:rgba(200,150,42,0.8); text-transform:uppercase; margin-bottom:2px; }
-    .id-card-nation-name { font-family:var(--font-display); font-size:9.5px; font-weight:700; color:rgba(200,150,42,0.9); letter-spacing:0.04em; line-height:1.2; }
-    .id-card-avatar { width:86px; height:86px; border:2px solid rgba(61,107,82,0.5); background:rgba(61,107,82,0.08); display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; flex-shrink:0; }
-    .id-card-avatar-img { width:100%; height:100%; object-fit:cover; display:none; }
-    .id-card-avatar-placeholder { display:flex; flex-direction:column; align-items:center; gap:4px; }
-    .id-card-avatar-placeholder svg { opacity:0.3; }
-    .id-card-avatar-placeholder-text { font-family:var(--font-mono); font-size:4px; letter-spacing:0.15em; color:var(--text-dim); text-transform:uppercase; }
-    .id-card-tier-badge { font-family:var(--font-mono); font-size:7px; letter-spacing:0.18em; text-transform:uppercase; padding:4px 10px; border:1px solid; text-align:center; width:100%; }
-    .id-card-tier-badge.citizen  { color:rgba(200,200,200,0.7); border-color:rgba(200,200,200,0.2); }
-    .id-card-tier-badge.senior   { color:rgba(78,143,107,0.9);  border-color:rgba(61,107,82,0.4);  background:rgba(61,107,82,0.08); }
-    .id-card-tier-badge.elder    { color:rgba(200,150,42,0.9);  border-color:rgba(200,150,42,0.4); background:rgba(200,150,42,0.06); }
-    .id-card-tier-badge.founding { color:#e0be6f; border-color:rgba(200,150,42,0.6); background:rgba(200,150,42,0.1); }
-    .id-card-security { width:100%; display:flex; align-items:center; justify-content:center; gap:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.05); }
-    .id-card-qr { width:34px; height:34px; flex:0 0 auto; border:1px solid rgba(200,150,42,0.35); background-color:rgba(0,0,0,0.35); background-image:linear-gradient(90deg, rgba(200,150,42,0.6) 50%, transparent 50%),linear-gradient(rgba(78,143,107,0.6) 50%, transparent 50%),linear-gradient(90deg, transparent 62%, rgba(255,255,255,0.18) 62% 75%, transparent 75%); background-size:8px 8px, 10px 10px, 14px 14px; image-rendering:pixelated; opacity:0.8; }
-    .id-card-security-label { font-family:var(--font-mono); font-size:5.5px; letter-spacing:0.2em; color:rgba(255,255,255,0.6); text-transform:uppercase; }
-    .id-card-security-code { font-family:var(--font-mono); font-size:7px; letter-spacing:0.12em; color:rgba(200,150,42,0.88); margin-top:2px; white-space:nowrap; }
-    .id-card-crest-wrap { margin-top:auto; opacity:0.5; }
-    .id-card-right { flex:1; padding:18px 20px 14px 22px; display:flex; flex-direction:column; gap:0; }
-    .id-card-doctype-row { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:10px; }
-    .id-card-doctype { font-family:var(--font-display); font-size:13px; font-weight:900; color:rgba(255,255,255,0.9); line-height:1.1; letter-spacing:0.02em; }
-    .id-card-doctype-sub { font-family:var(--font-mono); font-size:6px; letter-spacing:0.2em; color:rgba(61,107,82,0.8); text-transform:uppercase; margin-top:2px; }
-    .id-card-status-chip { font-family:var(--font-mono); font-size:6.5px; letter-spacing:0.18em; text-transform:uppercase; padding:3px 8px; border:1px solid; display:flex; align-items:center; gap:4px; }
-    .id-card-status-chip.active    { color:rgba(78,143,107,0.9);  border-color:rgba(61,107,82,0.4);  background:rgba(61,107,82,0.08); }
-    .id-card-status-chip.revoked   { color:rgba(192,57,43,0.9);   border-color:rgba(192,57,43,0.4);  background:rgba(192,57,43,0.08); }
-    .id-card-status-chip.suspended { color:rgba(200,150,42,0.9);  border-color:rgba(200,150,42,0.4); background:rgba(200,150,42,0.06); }
-    .status-chip-dot { width:4px; height:4px; border-radius:50%; }
-    .id-card-status-chip.active    .status-chip-dot { background:rgba(78,143,107,0.9); }
-    .id-card-status-chip.revoked   .status-chip-dot { background:rgba(192,57,43,0.9); }
-    .id-card-status-chip.suspended .status-chip-dot { background:rgba(200,150,42,0.9); }
-    .id-card-fields { display:flex; flex-direction:column; gap:0; flex:1; }
-    .id-card-field-row { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid rgba(255,255,255,0.04); }
-    .id-card-field-row.full { grid-template-columns:1fr; }
-    .id-card-field { padding:7px 12px 7px 0; }
-    .id-card-field-label { font-family:var(--font-mono); font-size:6px; letter-spacing:0.18em; color:rgba(255,255,255,0.6); text-transform:uppercase; margin-bottom:2px; }
-    .id-card-field-val { font-family:var(--font-mono); font-size:9.5px; letter-spacing:0.04em; color:rgba(255,255,255,0.85); }
-    .id-card-field-val.em { color:rgba(78,143,107,0.95); }
-    .id-card-field-val.gold { color:rgba(200,150,42,0.95); }
-    .id-card-field-val.lg { font-size:12.5px; letter-spacing:0.05em; color:#fff; }
-    .id-card-number-wrap { margin-top:auto; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px; }
-    .id-card-number-label { font-family:var(--font-mono); font-size:6px; letter-spacing:0.18em; color:rgba(255,255,255,0.6); text-transform:uppercase; margin-bottom:4px; }
-    .id-card-number { font-family:var(--font-mono); font-size:16px; letter-spacing:0.12em; color:rgba(200,150,42,0.95); text-shadow:0 0 20px rgba(200,150,42,0.3); }
-    .id-card-number .dim { color:rgba(255,255,255,0.6); }
-    .id-card-mrz { position:relative; z-index:2; background:rgba(0,0,0,0.35); border-top:1px solid rgba(255,255,255,0.04); padding:8px 20px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
-    .id-card-mrz-text { font-family:var(--font-mono); font-size:5.5px; letter-spacing:0.16em; color:rgba(255,255,255,0.15); overflow:hidden; white-space:nowrap; }
-    .id-card-mrz-logo { font-family:var(--font-mono); font-size:5.5px; letter-spacing:0.18em; color:rgba(61,107,82,0.5); white-space:nowrap; flex-shrink:0; }
-
-    /* ── ACTION BAR ── */
-    .action-bar { display:flex; align-items:center; gap:12px; flex-wrap:wrap; max-width:760px; width:100%; }
-    .action-btn { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:9px; letter-spacing:0.18em; text-transform:uppercase; padding:12px 24px; border:1px solid; cursor:pointer; transition:all 0.2s; background:transparent; }
-    .action-btn.primary { color:var(--emerald-l); border-color:var(--emerald); }
-    .action-btn.primary:hover { background:var(--emerald-dim); }
-    .action-btn.secondary { color:var(--text-mid); border-color:var(--border-solid); }
-    .action-btn.secondary:hover { border-color:#444; color:var(--text); }
-    .action-btn.download { color:#fff; border-color:rgba(78,143,107,0.55); background:rgba(61,107,82,0.14); }
-    .action-btn.download:hover { border-color:var(--emerald-l); background:rgba(61,107,82,0.22); }
-    .action-btn.gold-btn { color:var(--gold); border-color:rgba(200,150,42,0.35); }
-    .action-btn.gold-btn:hover { background:var(--gold-dim); }
-    .action-sep { width:1px; height:28px; background:var(--border-solid); }
-    .action-meta { font-family:var(--font-mono); font-size:9px; letter-spacing:0.08em; color:var(--text-dim); margin-left:auto; }
-
-    /* ── REVOKED BANNER ── */
-    .revoked-banner { max-width:760px; width:100%; border:1px solid var(--red); background:var(--red-bg); padding:16px 24px; display:none; }
-    .revoked-banner.show { display:flex; align-items:center; gap:16px; }
-    .revoked-banner-text { font-family:var(--font-mono); font-size:10px; letter-spacing:0.12em; color:var(--red); text-transform:uppercase; }
-
-    /* ── SIGN-IN GATE (new) ── */
-    .signin-gate { max-width:520px; margin:0 auto; text-align:center; border:1px solid var(--border-solid); background:var(--bg-3); padding:48px 36px; }
-    .signin-gate-icon { opacity:0.35; margin-bottom:20px; }
-    .signin-gate-title { font-family:var(--font-display); font-size:20px; color:#fff; margin-bottom:10px; }
-    .signin-gate-desc { font-family:var(--font-body); font-size:13px; color:var(--text-mid); line-height:1.65; margin-bottom:24px; }
-    .signin-gate-note { font-family:var(--font-mono); font-size:9px; letter-spacing:0.1em; color:var(--text-dim); text-transform:uppercase; border-top:1px solid var(--border-solid); padding-top:18px; margin-top:8px; }
-    .signin-gate-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
-    .signin-gate-err { font-family:var(--font-mono); font-size:11px; color:var(--red); min-height:14px; margin-top:2px; }
-    .claim-input-row { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:10px; }
-    .claim-input-row .search-input { max-width:220px; text-align:center; }
-
-    /* ── PRINT ── */
-    @media print {
-      @page { size: A4 landscape; margin: 10mm; }
-      html, body { background:#fff !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      #topbar, .notice-banner, .nav-wrapper, .page-top, .action-bar, .revoked-banner, body::before, .id-card-wrap::before { display:none !important; }
-      .card-section { min-height:calc(100vh - 20mm); padding:0; display:flex; align-items:center; justify-content:center; background:#fff !important; page-break-inside:avoid; }
-      .signin-gate { display:none !important; }
-      .state-result { display:flex !important; align-items:center; justify-content:center; width:100%; min-height:calc(100vh - 20mm); gap:0; }
-      .id-card-wrap { width:min(100%, 235mm) !important; max-width:235mm !important; margin:0 auto !important; }
-      .id-card { width:100% !important; aspect-ratio:1.586/1 !important; transform:none !important; box-shadow:none !important; border:1px solid rgba(0,0,0,0.35) !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
-      .id-card:hover { transform:none !important; box-shadow:none !important; }
-    }
-
-    /* ── MOBILE CARD OVERRIDES ── */
-    @media (max-width:600px) {
-      .id-card { aspect-ratio:auto; min-height:540px; }
-      .id-card:hover { transform:none; }
-      .id-card-body { flex-direction:column; }
-      .id-card-left { width:100%; min-height:122px; border-right:none; border-bottom:1px solid rgba(255,255,255,0.06); padding:12px; display:grid; grid-template-columns:64px 1fr; grid-template-areas:"avatar nation" "avatar tier" "security security"; align-items:center; gap:8px 12px; }
-      .id-card-nation { grid-area:nation; width:auto; text-align:left; border-bottom:none; padding-bottom:0; margin-bottom:0; }
-      .id-card-avatar { grid-area:avatar; width:64px; height:64px; }
-      .id-card-tier-badge { grid-area:tier; width:auto; min-width:96px; justify-self:start; }
-      .id-card-security { grid-area:security; width:100%; padding-top:0; border-top:none; justify-content:flex-start; }
-      .id-card-qr { width:30px; height:30px; }
-      .id-card-crest-wrap { display:none; }
-      .id-card-right { padding:15px 16px 14px; }
-      .id-card-doctype-row { flex-direction:column; gap:12px; }
-      .id-card-field-row { grid-template-columns:1fr; }
-      .id-card-number { font-size:14px; word-break:break-word; }
-      .id-card-status-stamp { inset:auto 18px 88px auto; min-width:150px; font-size:14px; }
-      .id-card-mrz { flex-direction:column; }
-      .action-bar { display:grid; grid-template-columns:1fr; gap:12px; }
-      .action-btn { justify-content:center; }
-      .action-sep { display:none; }
-      .action-meta { margin-left:0; }
-      .signin-gate { padding:36px 20px; }
-    }
-  </style>
+  {% include page-css/id-card.html %}
 </head>
 <body data-lol-register="state">
   <script src="/brand/v1/network-bar.js"></script>
@@ -255,8 +124,8 @@
       <div class="signin-gate-title">Link your citizen ID</div>
       <p class="signin-gate-desc">This account isn't linked to a citizen record yet. Enter the ID and the one-time claim code from your citizenship approval to link it — this only needs to happen once.</p>
       <div class="claim-input-row">
-        <input class="search-input" id="claimIdInput" type="text" placeholder="THELOL-2026-00001" maxlength="17" autocomplete="off" spellcheck="false" />
-        <input class="search-input" id="claimCodeInput" type="text" placeholder="Claim code" maxlength="8" autocomplete="off" spellcheck="false" style="text-transform:uppercase;" />
+        <input class="search-input" id="claimIdInput" type="text" placeholder="THELOL-2026-00001" maxlength="17" autocomplete="off" spellcheck="false" aria-label="Citizen ID" />
+        <input class="search-input" id="claimCodeInput" type="text" placeholder="Claim code" aria-label="Claim code" maxlength="8" autocomplete="off" spellcheck="false" style="text-transform:uppercase;" />
       </div>
       <div class="signin-gate-actions">
         <button type="button" class="action-btn primary" onclick="window._claimId && window._claimId(document.getElementById('claimIdInput').value, document.getElementById('claimCodeInput').value)">Link Account →</button>
@@ -440,234 +309,10 @@
     </div>
   </footer>
 
-  <script>
-    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-
-    function showState(id) {
-      ['signinGate','claimGate','stateLoading','stateError','stateResult'].forEach(x => {
-        const el = document.getElementById(x);
-        if (!el) return;
-        el.style.display = (x === id) ? (id === 'stateResult' ? 'flex' : 'block') : 'none';
-      });
-    }
-
-    function showLoadError(code, msg, sub) {
-      document.getElementById('errCode').textContent = code;
-      document.getElementById('errMsg').textContent = msg;
-      document.getElementById('errSub').textContent = sub || '';
-      showState('stateError');
-    }
-
-    const STATUS_CFG = {
-      active:    { text:'REVOKED', chip:'active',    bar:'',           tierCard:'Citizen'  },
-      revoked:   { text:'REVOKED', chip:'revoked',   bar:'revoked',    tierCard:'Revoked'   },
-      suspended: { text:'UNDER REVIEW', chip:'suspended', bar:'suspended', tierCard:'Suspended' },
-    };
-    const TIER_CFG = {
-      citizen:  { badge:'citizen',  label:'Citizen',          cardLabel:'Standard Citizen' },
-      senior:   { badge:'senior',   label:'Senior Citizen',   cardLabel:'Senior Citizen'    },
-      elder:    { badge:'elder',    label:'Elder',            cardLabel:'Elder Citizen'     },
-      founding: { badge:'founding', label:'Founding Citizen', cardLabel:'Founding Citizen'  },
-    };
-
-    function formatDateLike(v) { return v || null; }
-    function hashID(id) { let h=0; for(let i=0;i<id.length;i++){ h=(h*31+id.charCodeAt(i))|0; } return Math.abs(h); }
-    function makeVerifyCode(id) { return 'NIS-'+String(hashID(id)).slice(0,6).padStart(6,'0'); }
-
-    function renderCard(id, data) {
-      document.getElementById('adminPreviewBanner').style.display = 'none';
-      const parts=id.split('-'), year=parts[1]||'????', seq=parts[2]||'?????';
-      const status=(data.status||'active').toLowerCase(), tier=(data.tier||'citizen').toLowerCase();
-      const sCfg=STATUS_CFG[status]||STATUS_CFG.active, tCfg=TIER_CFG[tier]||TIER_CFG.citizen;
-      const bar=document.getElementById('cardStatusBar'); bar.className='id-card-status-bar'+(sCfg.bar?' '+sCfg.bar:'');
-      const chip=document.getElementById('cardStatusChip'); chip.className='id-card-status-chip '+sCfg.chip;
-      document.getElementById('cardStatusText').textContent=status==='active'?'ACTIVE':sCfg.text;
-      const stamp=document.getElementById('cardStatusStamp'); stamp.className='id-card-status-stamp'; stamp.textContent='';
-      if(status==='revoked'||status==='suspended'){ stamp.classList.add('show',status); stamp.textContent=sCfg.text; }
-      const rb=document.getElementById('revokedBanner'); rb.style.borderColor=''; rb.style.background=''; rb.querySelector('.revoked-banner-text').style.color='';
-      if(status==='revoked'){ rb.classList.add('show'); document.getElementById('revokedText').textContent='NOTICE: This citizenship has been revoked. This card is no longer valid for official use.'; }
-      else if(status==='suspended'){ rb.classList.add('show'); document.getElementById('revokedText').textContent='NOTICE: This citizenship is currently suspended and under review by The Black House.'; rb.style.borderColor='var(--gold)'; rb.style.background='var(--gold-dim)'; rb.querySelector('.revoked-banner-text').style.color='var(--gold)'; }
-      else { rb.classList.remove('show'); }
-      const tb=document.getElementById('cardTierBadge'); tb.className='id-card-tier-badge '+tCfg.badge; tb.textContent=tCfg.label;
-      document.getElementById('cardTierText').textContent=tCfg.cardLabel;
-      document.getElementById('cardUsername').textContent=data.username||'—';
-      document.getElementById('cardIssued').textContent=data.issuedDate||'—';
-      document.getElementById('cardTerritory').textContent=data.territory||'Mainland Legiona';
-      const wEl=document.getElementById('cardWallet'); wEl.textContent=data.walletLinked?'TL$ Linked':'Not Linked'; wEl.className='id-card-field-val '+(data.walletLinked?'em':'');
-      document.getElementById('cardVerification').textContent=status==='revoked'?'Invalidated':status==='suspended'?'Under Review':'Live Registry';
-      document.getElementById('cardValidUntil').textContent=formatDateLike(data.validUntil||data.expiryDate||data.expiresAt)||(status==='revoked'?'Invalidated':status==='suspended'?'Under review':'No expiry');
-      const vc=makeVerifyCode(id); document.getElementById('cardVerifyCode').textContent=vc;
-      const qrSeed=hashID(id); document.getElementById('cardQr').style.backgroundPosition=`${qrSeed%8}px ${qrSeed%6}px, ${qrSeed%10}px ${qrSeed%7}px, ${qrSeed%14}px 0`;
-      document.getElementById('cardIdYear').textContent=year; document.getElementById('cardIdSeq').textContent=seq;
-      const uname=(data.username||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-      const mrz=`THELOL${uname.padEnd(10,'<').slice(0,10)}${year}${seq}<<${tCfg.label.replace(/ /g,'<').toUpperCase()}`;
-      document.getElementById('cardMrz').textContent=mrz+'<'.repeat(Math.max(0,80-mrz.length));
-      const img=document.getElementById('cardAvatarImg'), ph=document.getElementById('cardAvatarPlaceholder');
-      img.style.display='none'; img.removeAttribute('src'); ph.style.display='flex';
-      if(data.username){ img.crossOrigin='anonymous'; img.src=(!data.platform||data.platform==='java')?`https://tabavatars.net/avatar/?username=${encodeURIComponent(data.username)}&type=helm`:`https://tabavatars.net/avatar/?username=${encodeURIComponent(data.username)}&type=helm&platform=bedrock`; img.onload=()=>{img.style.display='block';ph.style.display='none';}; img.onerror=()=>{img.style.display='none';ph.style.display='flex';}; }
-      document.getElementById('registryLink').href=`/gov/systems/id/registry?id=${encodeURIComponent(id)}`;
-      document.getElementById('actionMeta').textContent=`Retrieved: ${new Date().toUTCString()}`;
-      showState('stateResult');
-    }
-    window.renderCard = renderCard;
-
-    function statsPrint(){ window.statsTrackEvent?.('id_card_prints'); window.print(); }
-
-    async function downloadCardPNG(){
-      const card=document.getElementById('theCard'), meta=document.getElementById('actionMeta'); if(!card) return;
-      const fid=`THELOL-${document.getElementById('cardIdYear').textContent}-${document.getElementById('cardIdSeq').textContent}`; meta.textContent='Preparing PNG…';
-      try {
-        if(!window.html2canvas){ await new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'; s.onload=res; s.onerror=()=>rej(new Error('Renderer failed.')); document.head.appendChild(s); }); }
-        await document.fonts?.ready;
-        const pt=card.style.transition, pf=card.style.transform; card.style.transition='none'; card.style.transform='none';
-        const canvas=await html2canvas(card,{scale:3,useCORS:true,allowTaint:false,backgroundColor:'#111111',logging:false,imageTimeout:10000});
-        card.style.transition=pt; card.style.transform=pf;
-        canvas.toBlob(blob=>{ if(!blob){meta.textContent='Export failed — try Print instead.';return;} const url=URL.createObjectURL(blob),a=document.createElement('a'); a.href=url; a.download=`${fid}-card.png`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000); meta.textContent=`Downloaded ${fid}-card.png`; window.statsTrackEvent?.('id_card_downloads'); },'image/png');
-      } catch(err){ meta.textContent=`Failed: ${err.message}`; }
-    }
-    window.downloadCardPNG=downloadCardPNG;
-
-    function copyID(evt){
-      const year=document.getElementById('cardIdYear').textContent, seq=document.getElementById('cardIdSeq').textContent;
-      if(year&&seq&&year!=='????'){ const cid=`THELOL-${year}-${seq}`; navigator.clipboard.writeText(cid).then(()=>{ const btn=evt?.target?.closest('button'),meta=document.getElementById('actionMeta'); if(!btn) return; const orig=btn.innerHTML; btn.textContent='Copied'; meta.textContent=`Copied ${cid} to clipboard`; setTimeout(()=>{btn.innerHTML=orig;},1600); }); }
-    }
-    window.copyID=copyID;
-  </script>
+  <script src="/gov/assets/js/id-card.js"></script>
 
   <!-- ═══ FIREBASE AUTH + CARD LOOKUP ═══ -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
-    import {
-      getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-auth.js";
-    import {
-      getFirestore, doc, getDoc, setDoc, updateDoc, collection, query, where, getDocs
-    } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey:            "AIzaSyAgrLJDO8F6yyVLFubiZdRGiEl5ICRSAdQ",
-      authDomain:        "the-legend-of-legiona-the-lol.firebaseapp.com",
-      projectId:         "the-legend-of-legiona-the-lol",
-      storageBucket:     "the-legend-of-legiona-the-lol.firebasestorage.app",
-      messagingSenderId: "29247096448",
-      appId:             "1:29247096448:web:370f536ad630c088b94865",
-      measurementId:     "G-VX3M8X2P43"
-    };
-
-    const app      = initializeApp(firebaseConfig);
-    const auth     = getAuth(app);
-    const db       = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-
-    window._idSignIn = () => {
-      document.getElementById('signinErr').textContent = '';
-      signInWithPopup(auth, provider).catch(e => {
-        document.getElementById('signinErr').textContent = 'Sign-in failed — please try again.';
-        console.warn('[ID] sign-in failed:', e.message);
-      });
-    };
-    window._idSignOut = () => signOut(auth);
-
-    // Admin preview: if the dashboard embeds this page with ?id=..., an
-    // ADMIN (checked server-side via isAdmin(), not just "someone's typed
-    // it into the URL") gets a direct read-only view of that citizen's
-    // card. A non-admin visiting with ?id= is silently dropped into their
-    // normal personal flow instead — arbitrary lookup by a regular citizen
-    // was exactly what the Phase 2 rebuild removed, and this doesn't
-    // reopen it.
-    const previewId = new URLSearchParams(location.search).get('id');
-
-    async function checkIsAdmin(uid) {
-      try {
-        const snap = await getDoc(doc(db, 'admins', uid));
-        return snap.exists();
-      } catch (e) { return false; }
-    }
-
-    async function loadCitizenForAdminPreview(id) {
-      showState('stateLoading');
-      try {
-        const snap = await getDoc(doc(db, 'citizens_private', id));
-        if (!snap.exists()) {
-          showLoadError('PREVIEW-404', 'Record Not Found', `No citizen record exists for ${id}.`);
-          return;
-        }
-        renderCard(id, snap.data());
-        document.getElementById('adminPreviewBanner').style.display = 'flex';
-      } catch (e) {
-        showLoadError('PREVIEW-ERR', 'Unable to Load Preview', e.message);
-      }
-    }
-
-    // Step (1): Firebase Auth check — react to sign-in state.
-    onAuthStateChanged(auth, async user => {
-      if (!user) { showState('signinGate'); return; }
-      if (previewId) {
-        const admin = await checkIsAdmin(user.uid);
-        if (admin) { loadCitizenForAdminPreview(previewId); return; }
-        // Signed in but not an admin — ?id= is ignored, fall through below.
-      }
-      loadCitizenForUser(user);
-    });
-
-    // Step (2): fetch citizens_private/{id} where ownerUid === signed-in uid.
-    async function loadCitizenForUser(user) {
-      showState('stateLoading');
-      try {
-        const q = query(collection(db, 'citizens_private'), where('ownerUid', '==', user.uid));
-        const snap = await getDocs(q);
-        if (snap.empty) { showState('claimGate'); return; }
-        const d = snap.docs[0];
-        // Step (3): call renderCard(id, data).
-        renderCard(d.id, d.data());
-      } catch (e) {
-        showLoadError('LOAD-ERR', 'Unable to Load Card', e.message);
-      }
-    }
-
-    // One-time account linking. IMPORTANT: this never reads
-    // citizens_private/{id} before ownership is established — an unclaimed
-    // record's PII must not be visible to anyone who merely guesses the
-    // (sequential, guessable) ID. Instead this is a direct write attempt:
-    // the ID + claim code are sent as the update, and firestore.rules
-    // checks claimCodeGuess against the stored claimCode server-side,
-    // only allowing the write (and therefore the claim) if it matches. A
-    // wrong ID or wrong code both surface as the same permission-denied
-    // error, so neither can be probed separately.
-    window._claimId = async function (rawId, rawCode) {
-      const errEl = document.getElementById('claimErr');
-      const id = String(rawId || '').trim().toUpperCase();
-      const code = String(rawCode || '').trim().toUpperCase();
-      if (!/^THELOL-\d{4}-\d{5}$/.test(id)) {
-        errEl.textContent = 'Enter your ID as THELOL-YYYY-#####.';
-        return;
-      }
-      if (!code) {
-        errEl.textContent = 'Enter the claim code from your approval DM.';
-        return;
-      }
-      if (!auth.currentUser) { errEl.textContent = 'Please sign in again.'; showState('signinGate'); return; }
-      errEl.textContent = '';
-      showState('stateLoading');
-      try {
-        const ref = doc(db, 'citizens_private', id);
-        await updateDoc(ref, {
-          ownerUid: auth.currentUser.uid,
-          claimCode: null,
-          claimCodeGuess: code
-        });
-        // Write succeeded, so the code was correct and we now own this
-        // record — reading it is allowed from here on.
-        const snap = await getDoc(ref);
-        renderCard(id, snap.data());
-      } catch (e) {
-        // permission-denied covers: wrong ID, wrong code, already-claimed
-        // record, or record doesn't exist — deliberately indistinguishable.
-        showState('claimGate');
-        errEl.textContent = 'That ID and code don\'t match an unclaimed record. Double-check both, or contact The Black House.';
-      }
-    };
-  </script>
+  <script type="module" src="/gov/assets/js/id-card-auth.js"></script>
   <script type="module" src="/gov/assets/js/stats.js"></script>
   <div data-lol-footer></div>
 </body>

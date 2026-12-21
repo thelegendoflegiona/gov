@@ -1,0 +1,139 @@
+{%- comment -%}
+  Legal Archive body: featured strip, info box, quick jump and every
+  document card. Shared by /gov/systems/archives/ (English) and
+  /gov/ms/systems/archives/ (Bahasa Malaysia, page.lang == "ms").
+  Cards come from _data/archive.yml. On the BM page each field uses the
+  item's optional `ms:` map and falls back to English; labels come from
+  archive.yml `ui:`. The documents themselves stay as issued (mostly
+  English), so the BM page says so.
+{%- endcomment -%}
+{%- assign A = site.data.archive -%}
+{%- assign bm = false %}{% if page.lang == "ms" %}{% assign bm = true %}{% endif -%}
+{%- if bm %}{% assign L = A.ui.ms %}{% else %}{% assign L = A.ui.en %}{% endif -%}
+{%- assign feat = A.documents | where: "ref", A.featured | first %}
+{%- assign feat_title = feat.title %}{% assign feat_sub = feat.subtitle %}{% assign feat_sub_en = false %}
+{%- if bm and feat.ms.title %}{% assign feat_title = feat.ms.title %}{% assign feat_sub = feat.ms.sub | default: feat.title %}{% assign feat_sub_en = true %}{% endif %}
+    <!-- FEATURED -->
+    <div class="featured-strip">
+      <div>
+        <div class="label">📌 {{ L.featured }} · {{ feat.ref }}</div>
+        <h3>{{ feat_title | escape }}{% if feat_sub %} · {% if feat_sub_en %}<span lang="en">{{ feat_sub | escape }}</span>{% else %}{{ feat_sub | escape }}{% endif %}{% endif %}</h3>
+      </div>
+      <div class="btns">
+        {%- if A.consolidated_public and feat.doc %}
+        <a href="https://docs.google.com/document/d/{{ feat.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ {{ L.read_2026 }}</a>
+        <a href="https://drive.google.com/file/d/{{ feat.original }}/view" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ {{ L.original_pdf }}</a>
+        {%- else %}
+        <a href="https://drive.google.com/file/d/{{ feat.original }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ {{ L.open_pdf }}</a>
+        {%- endif %}
+      </div>
+    </div>
+
+    <!-- INFO BOX -->
+    <div class="info-box">
+      <span class="icon">ℹ</span>
+      {%- if bm %}
+      <p>Setiap dokumen di sini ialah rekod rasmi (dalam permainan) The Legend of Legiona, disenaraikan mengikut nombor rujukan daftar kebangsaannya (<code class="ref-code">THELOL-</code>, <code class="ref-code">THELOLGOV-</code>, <code class="ref-code">BH-</code>, <code class="ref-code">ISC-</code>). Rujukan lama turut ditunjukkan pada setiap kad, jadi petikan terdahulu masih sepadan.
+        Tajuk dan ringkasan di halaman ini diterjemahkan untuk rujukan. Kebanyakan dokumen dikeluarkan dalam bahasa Inggeris, dan teks asal itulah teks rasminya.
+        Fail asal yang ditandatangani ada dalam <a href="https://drive.google.com/drive/folders/{{ A.drive.originals }}" target="_blank" rel="noopener noreferrer">folder Drive Kerajaan</a>.
+        {%- if A.consolidated_public %} <a href="https://drive.google.com/drive/folders/{{ A.drive.consolidated }}" target="_blank" rel="noopener noreferrer" lang="en">National Records, Consolidated Edition 2026</a> mengemas kini setiap dokumen setakat 19 Disember 2026, dengan satu sistem penomboran dan sejarah pindaan dalam setiap fail.{% else %} Edisi Disatukan 2026 bagi setiap dokumen, dengan satu sistem penomboran dan sejarah pindaan, telah disediakan pada 19 Disember 2026 dan akan dipautkan di sini setelah diterbitkan.{% endif %}
+        Daftar penuh juga tersedia sebagai <a href="https://thelegendoflegiona.github.io/data/documents.json" target="_blank" rel="noopener noreferrer">data terbuka</a>.</p>
+      {%- else %}
+      <p>Every document here is an official sovereign record of The Legend of Legiona, listed under its national register reference (<code class="ref-code">THELOL-</code>, <code class="ref-code">THELOLGOV-</code>, <code class="ref-code">BH-</code>, <code class="ref-code">ISC-</code>). Old references are shown on each card, so earlier citations still match.
+        The original signed files are in the <a href="https://drive.google.com/drive/folders/{{ A.drive.originals }}" target="_blank" rel="noopener noreferrer">Government Drive folder</a>.
+        {%- if A.consolidated_public %} The <a href="https://drive.google.com/drive/folders/{{ A.drive.consolidated }}" target="_blank" rel="noopener noreferrer">National Records, Consolidated Edition 2026</a> brings every document up to date as of 19 December 2026, with one numbering system and an amendment history in each file.{% else %} A Consolidated Edition 2026 of every document, with one numbering system and an amendment history, was prepared on 19 December 2026 and will be linked here once published.{% endif %}
+        The full register is also available as <a href="https://thelegendoflegiona.github.io/data/documents.json" target="_blank" rel="noopener noreferrer">open data</a>.</p>
+      {%- endif %}
+    </div>
+
+    <!-- QUICK JUMP -->
+    <div class="archive-jump">
+      {%- for g in A.groups %}
+      <a href="#grp-{{ g.id }}" class="filter-btn">{% if bm and g.ms.jump %}{{ g.ms.jump | escape }}{% else %}{{ g.jump | escape }}{% endif %}</a>
+      {%- endfor %}
+    </div>
+
+    <!-- DOCUMENT GRID (cards are built from _data/archive.yml) -->
+    <div class="doc-grid" id="docGrid">
+{% for g in A.groups %}
+      <div class="doc-group-hd" id="grp-{{ g.id }}" data-group="{{ g.id }}">
+        <span class="form-section-title">{% if bm and g.ms.title %}{{ g.ms.title | escape }}{% else %}{{ g.title | escape }}{% endif %}</span>
+        {%- if g.id == "historic" %}
+        <p class="doc-group-note">{{ L.historic_note }}</p>
+        {%- endif %}
+      </div>
+{% if g.id == "historic" %}{% for r in A.historic %}
+{%- assign r_title = r.title %}{% assign r_text = r.text %}{% assign r_date = r.date %}
+{%- if bm %}{% assign r_title = r.ms.title | default: r.title %}{% assign r_text = r.ms.text | default: r.text %}{% assign r_date = r.date | replace: "Mar", "Mac" | replace: "May", "Mei" | replace: "Aug", "Ogo" | replace: "Oct", "Okt" | replace: "Dec", "Dis" %}{% endif %}
+      <div class="doc-card doc-card-log" data-type="historic" data-title="{{ r_title | escape }}" data-tags="{{ r.tags | escape }} {{ r.ref }} historic law national log{% if bm %} {{ r.title | escape }} undang-undang sejarah log kebangsaan{% endif %}">
+        <div class="doc-card-head">
+          <div class="doc-type-badge type-historic">{{ L.historic_badge }}</div>
+          <div class="doc-id">{{ r.ref }} // {{ r_date | upcase }} // {{ L.national_log | upcase }}</div>
+          <h3>{{ r_title | escape }}</h3>
+        </div>
+        <div class="doc-card-body">
+          <p>{{ r_text | escape }}</p>
+          <div class="doc-meta">
+            <div class="doc-meta-item">{{ L.date }}: <span>{{ r_date }}</span></div>
+            <div class="doc-meta-item">{{ L.source }}: <span>{{ L.national_log }}</span></div>
+          </div>
+        </div>
+      </div>
+{% endfor %}{% else %}{% assign docs = A.documents | where: "type", g.id %}{% for d in docs %}
+{%- assign t = d.title %}{% assign sub = d.subtitle %}{% assign summary = d.summary %}{% assign badge = d.badge %}{% assign issuer = d.issuer %}{% assign date = d.date %}{% assign status = d.status %}{% assign sub_en = false %}
+{%- if bm %}
+  {%- if d.ms.title %}{% assign t = d.ms.title %}{% assign sub = d.ms.sub | default: d.title %}{% assign sub_en = true %}{% if d.ms.sub %}{% assign sub_en = false %}{% endif %}{% endif %}
+  {%- assign summary = d.ms.summary | default: d.summary %}{% assign badge = d.ms.badge | default: d.badge %}{% assign issuer = d.ms.issuer | default: d.issuer %}
+  {%- assign status = L.status[d.status] | default: d.status %}
+  {%- assign date = d.date | replace: "Mar", "Mac" | replace: "May", "Mei" | replace: "Aug", "Ogo" | replace: "Oct", "Okt" | replace: "Dec", "Dis" | replace: "TBD", L.tbd %}
+{%- endif %}
+      <div class="doc-card" data-type="{{ d.type }}" data-title="{{ t | escape }}" data-tags="{{ d.tags | escape }} {{ d.ref }} {{ d.former | escape }} {{ d.subtitle | escape }}{% if bm %} {{ d.title | escape }} {{ d.ms.tags | escape }}{% endif %}">
+        <div class="doc-card-head">
+          <div class="doc-type-badge type-{{ d.type }}">{{ badge | escape }}</div>
+          <div class="doc-id">{{ d.ref }} // {{ date | upcase }} // {{ status | upcase }}</div>
+          <h3>{{ t | escape }}</h3>
+          {%- if sub %}
+          <div class="doc-sub"{% if sub_en %} lang="en"{% endif %}>{{ sub | escape }}</div>
+          {%- endif %}
+        </div>
+        <div class="doc-card-body">
+          <p>{{ summary | escape }}</p>
+          <div class="doc-meta">
+            <div class="doc-meta-item">{{ L.date }}: <span>{{ date }}</span></div>
+            {%- if issuer %}
+            <div class="doc-meta-item">{{ L.issued_by }}: <span>{{ issuer | escape }}</span></div>
+            {%- endif %}
+            {%- if d.lang %}
+            <div class="doc-meta-item">{{ L.language }}: <span>{{ d.lang }}</span></div>
+            {%- endif %}
+            <div class="doc-meta-item">{{ L.status_label }}: <span>{{ status }}</span></div>
+            {%- if d.former %}
+            <div class="doc-meta-item">{{ L.former }}: <span>{{ d.former | escape }}</span></div>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="doc-card-foot">
+          {%- if d.pending %}
+          <span class="doc-btn doc-btn-disabled">{{ L.pending }}</span>
+          {%- else %}
+            {%- if d.original_kind == "gdoc" %}{% capture orig %}https://docs.google.com/document/d/{{ d.original }}/view{% endcapture %}{% else %}{% capture orig %}https://drive.google.com/file/d/{{ d.original }}/view{% endcapture %}{% endif %}
+            {%- if d.original == nil and d.doc %}
+          <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ {{ L.read_doc }}</a>
+            {%- elsif A.consolidated_public and d.doc %}
+          <a href="https://docs.google.com/document/d/{{ d.doc }}/view" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ {{ L.read_2026 }}</a>
+          <a href="{{ orig }}" class="doc-btn doc-btn-outline" target="_blank" rel="noopener noreferrer">↗ {{ L.original }}</a>
+            {%- else %}
+          <a href="{{ orig }}" class="doc-btn doc-btn-primary" target="_blank" rel="noopener noreferrer">↗ {{ L.open_doc }}</a>
+            {%- endif %}
+          {%- endif %}
+        </div>
+      </div>
+{% endfor %}{% endif %}{% endfor %}
+      <!-- NO RESULTS -->
+      <div id="noResults">
+        <div class="icon">📂</div>
+        <h3>{{ L.no_results }}</h3>
+        <p>{{ L.no_results_sub }}</p>
+      </div>
+
+    </div><!-- /doc-grid -->

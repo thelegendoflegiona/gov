@@ -1,5 +1,7 @@
 ---
 # Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition: gov/ms/systems/id/registry.html (keep the two in step).
+alt_url: /gov/ms/systems/id/registry
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -9,7 +11,12 @@
   <title>Quick Verify — National ID Portal · The Legend of Legiona</title>
   <meta name="description" content="Publicly verify whether a The LoL ID number is a currently registered citizenship record." />
   <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/systems/id/registry" />
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/id/registry" />
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/id/registry" />
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/id/registry" />
   <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_MY" />
+  <meta property="og:locale:alternate" content="ms_MY" />
   <meta property="og:title" content="Quick Verify — National ID Portal · The Legend of Legiona" />
   <meta property="og:description" content="Publicly verify whether a The LoL ID number is a currently registered citizenship record." />
   <meta property="og:url" content="https://thelegendoflegiona.github.io/gov/systems/id/registry" />
@@ -35,41 +42,7 @@
   </noscript>
   <link rel="stylesheet" href="/brand/v1/lol.css">
   <link rel="stylesheet" href="/gov/assets/css/style.css">
-  <style>
-    /* ── PAGE-SPECIFIC: QUICK VERIFY RESULT CARD ── */
-    .result-card { border:1px solid var(--border-solid); background:var(--bg-3); overflow:hidden; }
-    .result-card-header { background:var(--bg-2); border-bottom:1px solid var(--border-solid); padding:24px 32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
-    .result-card-header-left { display:flex; flex-direction:column; gap:4px; }
-    .result-verified-badge { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px; }
-    .result-verified-badge.active    { color:var(--emerald-l); }
-    .result-verified-badge.revoked   { color:var(--red); }
-    .result-verified-badge.suspended { color:var(--gold); }
-    .result-verified-badge.not_found { color:var(--text-dim); }
-    .result-verified-dot { width:6px; height:6px; border-radius:50%; }
-    .result-verified-badge.active    .result-verified-dot { background:var(--emerald-l); animation:pulse 2s infinite; }
-    .result-verified-badge.revoked   .result-verified-dot { background:var(--red); }
-    .result-verified-badge.suspended .result-verified-dot { background:var(--gold); animation:pulse 2s infinite; }
-    .result-id-display { font-family:var(--font-mono); font-size:26px; letter-spacing:0.08em; color:#fff; }
-    .result-id-display .dim { color:var(--text-dim); }
-    .result-id-seq { color:var(--emerald-l); }
-    .result-grid { display:grid; grid-template-columns:1fr; border-top:1px solid var(--border-solid); }
-    .result-field { padding:28px 32px; border-bottom:1px solid var(--border-solid); }
-    .result-field-label { font-family:var(--font-mono); font-size:10px; letter-spacing:0.2em; color:var(--text-dim); text-transform:uppercase; margin-bottom:8px; }
-    .result-field-val { font-family:var(--font-body); font-size:15px; font-weight:500; color:#fff; }
-    .result-field-val.emerald { color:var(--emerald-l); }
-    .result-field-val.gold    { color:var(--gold); }
-    .result-field-val.red     { color:var(--red); }
-    .result-field-val.muted   { color:var(--text-muted); }
-    .result-privacy-note { padding:20px 32px; border-top:1px solid var(--border-solid); font-family:var(--font-mono); font-size:11px; line-height:1.6; color:var(--text-dim); }
-    .result-privacy-note strong { color:var(--text-mid); }
-    .result-footer { padding:16px 32px; border-top:1px solid var(--border-solid); background:var(--bg-2); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    .result-footer-note, .result-footer-ts { font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; color:var(--text-dim); }
-    /* page-top meta badges */
-    .page-top-inner { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
-    .page-top-meta { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
-    .meta-badge { font-family:var(--font-mono); font-size:10px; letter-spacing:0.15em; color:var(--text-dim); border:1px solid var(--border-solid); padding:6px 12px; }
-    .recent-item-name { display:none; } /* no personal data kept in session history anymore */
-  </style>
+  {% include page-css/id-registry.html %}
 </head>
 <body data-lol-register="state">
   <script src="/brand/v1/network-bar.js"></script>
@@ -250,84 +223,7 @@
     window._fbReady = true;
   </script>
 
-  <script>
-    function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
-
-    const inp = document.getElementById('idInput');
-    inp.addEventListener('input', function() { this.value = this.value.toUpperCase().replace(/[^0-9-]/g,''); });
-    inp.addEventListener('keydown', e => { if(e.key==='Enter') lookupID(); });
-
-    function showState(name) {
-      ['stateIdle','stateLoading','stateError','stateResult'].forEach(id => {
-        const el=document.getElementById(id);
-        el.style.display = id===name ? (id==='stateLoading'?'flex':'block') : 'none';
-      });
-    }
-    function showError(code,msg,sub){ document.getElementById('errCode').textContent=code; document.getElementById('errMsg').textContent=msg; document.getElementById('errSub').textContent=sub; showState('stateError'); }
-
-    const STATUS_CFG = {
-      active:    { label:'VERIFIED · ACTIVE CITIZEN',   cls:'active',    valCls:'emerald', valText:'Active'    },
-      revoked:   { label:'REVOKED · CITIZENSHIP ENDED', cls:'revoked',   valCls:'red',     valText:'Revoked'   },
-      suspended: { label:'SUSPENDED · UNDER REVIEW',    cls:'suspended', valCls:'gold',    valText:'Suspended' },
-    };
-
-    // Session-only, ID + status. No names — nothing personal ever
-    // enters this page's memory in the first place.
-    const session = [];
-    function addRecent(id, status) {
-      if(session.find(r=>r.id===id)) return;
-      session.unshift({id,status,ts:new Date()});
-      const list=document.getElementById('recentList'), empty=document.getElementById('recentEmpty');
-      if(empty) empty.style.display='none';
-      list.innerHTML='';
-      session.slice(0,8).forEach(r=>{
-        const div=document.createElement('div'); div.className='recent-item';
-        div.onclick=()=>{ inp.value=r.id.replace('THELOL-',''); lookupID(); window.scrollTo({top:0,behavior:'smooth'}); };
-        const ts=r.ts.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-        const cfg=STATUS_CFG[r.status]||STATUS_CFG.active;
-        div.innerHTML=`<span class="recent-item-id">${String(r.id).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}</span><span class="recent-item-ts">${cfg.valText} · ${ts}</span>`;
-        list.appendChild(div);
-      });
-    }
-
-    function renderResult(id, data) {
-      const parts=id.split('-'), year=parts[1]||'????', seq=parts[2]||'?????';
-      const status=(data.status||'active').toLowerCase();
-      const sCfg=STATUS_CFG[status]||STATUS_CFG.active;
-      const badge=document.getElementById('resBadge'); badge.className=`result-verified-badge ${sCfg.cls}`;
-      document.getElementById('resBadgeText').textContent=sCfg.label;
-      document.getElementById('resIdYear').textContent=year;
-      document.getElementById('resIdSeq').textContent=seq;
-      const sEl=document.getElementById('resStatus'); sEl.textContent=sCfg.valText; sEl.className=`result-field-val ${sCfg.valCls}`;
-      document.getElementById('resFooterTs').textContent=`Queried: ${new Date().toUTCString()}`;
-      showState('stateResult');
-      addRecent(id, status);
-      window.statsTrackEvent?.('registry_searches');
-    }
-
-    async function lookupID() {
-      const raw=inp.value.trim().toUpperCase(); if(!raw) return;
-      let fullID;
-      if(/^THELOL-\d{4}-\d{5}$/.test(raw)) fullID=raw;
-      else if(/^\d{4}-\d{5}$/.test(raw)) fullID='THELOL-'+raw;
-      else { showError('ERROR · INVALID FORMAT','Invalid ID Format','Expected format: YYYY-##### (e.g. 2026-00001)'); return; }
-      showState('stateLoading');
-      let attempts=0; while(!window._fbReady&&attempts<30){ await new Promise(r=>setTimeout(r,100)); attempts++; }
-      if(!window._fbReady||!window._db){ showError('ERROR · DB UNAVAILABLE','Database Not Configured','The registry database is not connected.'); return; }
-      try {
-        const {doc,getDoc}=window._firetop;
-        // NOTE: reads from citizens_public — only { status } lives here.
-        // Requires the Firestore split migration + rules to be deployed first.
-        const snap=await getDoc(doc(window._db,'citizens_public',fullID));
-        if(!snap.exists()){ showError('ERROR · 404 NOT FOUND','No Record Found',`"${fullID}" does not exist in the registry.`); return; }
-        renderResult(fullID,snap.data());
-      } catch(err){ showError('ERROR · QUERY FAILED','Registry Unavailable',`${err.message}`); }
-    }
-    window.lookupID=lookupID;
-
-    const queryID=new URLSearchParams(window.location.search).get('id');
-    if(queryID){ inp.value=queryID.toUpperCase().replace('THELOL-',''); setTimeout(()=>lookupID(),600); }
-  </script>
+  <script src="/gov/assets/js/id-registry.js"></script>
   <script type="module" src="/gov/assets/js/stats.js"></script>
   <div data-lol-footer></div>
 </body>

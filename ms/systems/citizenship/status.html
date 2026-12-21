@@ -1,0 +1,194 @@
+---
+# Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition of /gov/systems/citizenship/status (keep in step with it).
+# Same checker: the logic is shared in /gov/assets/js/citizenship-status.js.
+lang: ms
+alt_url: /gov/systems/citizenship/status
+---
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status Permohonan — The Legend of Legiona</title>
+  <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
+  <meta name="description" content="Semak status permohonan kewarganegaraan dalam permainan anda untuk The Legend of Legiona, negara main peranan Minecraft di Kawaiisho.">
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/ms/systems/citizenship/status">
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/status">
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/citizenship/status">
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/status">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap"
+        onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600;700&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="/brand/v1/lol.css">
+  <link rel="stylesheet" href="/gov/assets/css/style.css">
+</head>
+<body data-lol-register="state">
+  <script src="/brand/v1/network-bar.js"></script>
+
+  <!-- TOPBAR (gov/_includes/topbar.html; BM labels because lang: ms) -->
+  {% include topbar.html %}
+
+  <!-- NOTICE BANNER — sitewide admin announcements -->
+  <div class="notice-banner"></div>
+
+  <script src="/gov/assets/js/partials.js"></script>
+  <script src="/gov/assets/js/avatar.js"></script>
+
+  <!-- NOTICE BAR — page-specific citizenship CTA, kept as-is -->
+  <div class="notice-bar">
+    PORTAL PERMOHONAN KEWARGANEGARAAN // KAWAIISHO: SEASON 3 //
+    <a href="/gov/ms/systems/citizenship/apply">HANTAR PERMOHONAN BAHARU →</a>
+  </div>
+
+  <div style="padding: 16px 28px; border-bottom: 1px solid var(--border-solid);">
+    <div class="breadcrumb">
+      <a href="/gov/ms/">Kerajaan</a>
+      <span>//</span>
+      <a href="/gov/ms/systems/citizenship/">Kewarganegaraan</a>
+      <span>//</span>
+      Status Permohonan
+    </div>
+  </div>
+
+  <main class="page">
+
+    <div class="page-hd">
+      <span class="page-tag">THELOL GOV // STATUS KEWARGANEGARAAN // ERA ALTAËR</span>
+      <h1>Status <em>Permohonan</em></h1>
+      <p>
+        Masukkan nombor rujukan anda untuk menyemak status terkini permohonan kewarganegaraan anda.
+        Nombor rujukan diberikan selepas permohonan berjaya dihantar. Formatnya:
+        <code style="font-family:var(--fm);font-size:12px;color:var(--gold);">THELOL-CTZN-YYYY-####</code>
+      </p>
+      <div class="live-indicator">
+        <span class="live-dot"></span>
+        Daftar masa nyata: perubahan status dipaparkan serta-merta
+      </div>
+    </div>
+
+    <div class="search-block">
+      <label class="search-label" for="refInput">Nombor Rujukan</label>
+      <div class="search-row">
+        <input
+          type="text"
+          id="refInput"
+          placeholder="THELOL-CTZN-2026-0000"
+          maxlength="24"
+          autocomplete="off"
+          spellcheck="false"
+          onkeydown="if(event.key==='Enter') checkStatus()"
+        />
+        <button id="checkBtn" onclick="checkStatus()">
+          <span class="spin"></span>
+          <span class="btn-txt">SEMAK STATUS →</span>
+        </button>
+      </div>
+      <p class="search-hint">Huruf besar atau kecil tidak dibezakan. Contoh: THELOL-CTZN-2026-4821. Anda boleh menyimpan URL keputusan sebagai penanda halaman.</p>
+    </div>
+
+    <div id="resultPanel"></div>
+
+    <div class="how-section" id="howSection">
+      <span class="how-tag">Cara Semakan Status Berfungsi</span>
+      <div class="how-grid">
+        <div class="how-item">
+          <span class="how-n">01 //</span>
+          <div>
+            <h4>Hantar Permohonan Anda</h4>
+            <p>Selepas menghantar borang permohonan, anda menerima nombor rujukan seperti <code style="font-family:var(--fm);font-size:11px;color:var(--gold);">THELOL-CTZN-2026-####</code>. Simpan nombor ini: anda memerlukannya untuk menyemak status.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <span class="how-n">02 //</span>
+          <div>
+            <h4>Semakan Kerajaan</h4>
+            <p>Pejabat Presiden menyemak semua permohonan. Ini mungkin mengambil masa bergantung pada jumlah permohonan yang diterima dalam era semasa.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <span class="how-n">03 //</span>
+          <div>
+            <h4>Semak di Sini / Simpan Penanda Halaman</h4>
+            <p>Sebaik sahaja keputusan dibuat, status anda dipaparkan di sini serta-merta tanpa perlu muat semula. URL dikemas kini dengan nombor rujukan anda supaya anda boleh menanda buku dan kembali terus.</p>
+          </div>
+        </div>
+        <div class="how-item">
+          <span class="how-n">04 //</span>
+          <div>
+            <h4>ID The LoL Anda</h4>
+            <p>Apabila diluluskan, <strong style="color:var(--emerald-l)">ID Kebangsaan The LoL</strong> anda (THELOL-YYYY-#####) akan dipaparkan di sini. Ia kunci tunggal anda untuk semua perkhidmatan kerajaan dalam permainan, termasuk Dompet Digital TL$.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 lang="en">The Legend of <em>Legiona</em></h3>
+          <p>Portal kewarganegaraan The LoL, negara main peranan di pelayan Minecraft Kawaiisho, sejak 2021. Pentadbiran saksama. Terbuka kepada semua pemain aktif.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Kewarganegaraan</h4>
+          <ul>
+            <li><a href="/gov/ms/systems/citizenship/">Gambaran</a></li>
+            <li><a href="/gov/ms/systems/citizenship/apply">Mohon / Perbaharui</a></li>
+            <li><a href="/gov/ms/systems/citizenship/status">Semak Status</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kerajaan</h4>
+          <ul>
+            <li><a href="/gov/ms/">Portal Kerajaan</a></li>
+            <li><a href="/gov/ms/systems/archives/">Arkib Perundangan</a></li>
+            <li><a href="/gov/ms/systems/id/">Portal Kad ID</a></li>
+            <li><a href="/isc/ms/">Portal ISC</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copy">© 2026 THE LEGEND OF LEGIONA // PORTAL KEWARGANEGARAAN</div>
+        <div class="era">KAWAIISHO: SEASON 3 // THELOL GOV</div>
+      </div>
+      <p class="disclaimer">
+        <strong>PENAFIAN:</strong> The Legend of Legiona (The LoL) ialah projek komuniti main peranan bebas di dalam Minecraft. Ia bukan kerajaan sebenar dan tiada kaitan dengan Kerajaan Malaysia atau mana-mana pihak berkuasa Malaysia; kewarganegaraan, kad ID, dokumen dan mata wangnya tiada kesan undang-undang atau nilai di dunia sebenar.
+        "Kawaiisho: Season 3" merujuk kepada musim semasa pelayan Minecraft tempat komuniti ini bermain dan digunakan sebagai rujukan sahaja; The Legend of Legiona tidak bergabung secara rasmi dengan, disokong oleh atau berkaitan dengan Kawaiisho.
+        Projek ini BUKAN PRODUK RASMI MINECRAFT. Tidak diluluskan oleh atau berkaitan dengan Mojang AB atau Microsoft Corporation.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/gov/assets/js/citizenship-status.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-firestore.js";
+    const firebaseConfig = {
+      apiKey: "AIzaSyAgrLJDO8F6yyVLFubiZdRGiEl5ICRSAdQ",
+      authDomain: "the-legend-of-legiona-the-lol.firebaseapp.com",
+      projectId: "the-legend-of-legiona-the-lol",
+      storageBucket: "the-legend-of-legiona-the-lol.firebasestorage.app",
+      messagingSenderId: "29247096448",
+      appId: "1:29247096448:web:370f536ad630c088b94865",
+      measurementId: "G-VX3M8X2P43"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db  = getFirestore(app);
+    window._statusDB   = db;
+    window._statusFire = { doc, getDoc };
+    window._fbReady    = true;
+  </script>
+  <script type="module" src="/gov/assets/js/stats.js"></script>
+  <div data-lol-footer></div>
+</body>
+</html>

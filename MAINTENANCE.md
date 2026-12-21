@@ -141,8 +141,24 @@ surface automatically — this was fixed in the June 2026 performance audit.)
 
 ### Bahasa Malaysia pages
 
-BM copies live under `/gov/ms/` with the same slugs: `ms/index.html`,
-`ms/about/index.html`, `ms/systems/citizenship/index.html`.
+BM copies live under `/gov/ms/` with the same slugs as the English pages:
+
+| English page | BM copy |
+|---|---|
+| `index.html` | `ms/index.html` |
+| `about/index.html` | `ms/about/index.html` |
+| `economy/index.html` | `ms/economy/index.html` |
+| `systems/citizenship/index.html` | `ms/systems/citizenship/index.html` |
+| `systems/citizenship/apply.html` | `ms/systems/citizenship/apply.html` |
+| `systems/citizenship/status.html` | `ms/systems/citizenship/status.html` |
+| `systems/archives/index.html` | `ms/systems/archives/index.html` |
+| `systems/id/index.html` | `ms/systems/id/index.html` |
+| `systems/id/registry.html` | `ms/systems/id/registry.html` |
+| `systems/id/id-card.html` | `ms/systems/id/id-card.html` |
+
+Still English only: `finance/` (currency converter), `systems/transport/`,
+`systems/publicworks/`, `login/` and the admin dashboard. Links to them from
+a BM page get `hreflang="en"`.
 
 - Front matter on a BM page: `lang: ms` and `alt_url:` pointing to the English
   page. The English page gets `alt_url:` pointing back. The topbar and footer
@@ -152,10 +168,29 @@ BM copies live under `/gov/ms/` with the same slugs: `ms/index.html`,
 - When you change an English page that has a BM copy, change the BM copy in the
   same PR. Links from a BM page to a page that only exists in English get
   `hreflang="en"`.
-- Forms (apply, status), the archive and ID pages are English only for now.
+- Logic is shared, never copied. Each script reads `<html lang>` and has an
+  `en` and an `ms` string table; edit both tables together:
+  - `assets/js/citizenship-apply.js` (apply form, Formspree + Firestore writes)
+  - `assets/js/citizenship-status.js` (status checker)
+  - `assets/js/id-registry.js` (Quick Verify)
+  - `assets/js/id-card.js` + `assets/js/id-card-auth.js` (My ID Card)
+  The Formspree e-mail and Firestore fields stay in English whatever the form
+  language ("Form Language" in the e-mail says which form was used).
+- Page styles that both copies need are Jekyll includes in
+  `_includes/page-css/` (ID portal, Quick Verify, ID card, economy).
+- The Legal Archive cards come from `_includes/archive-main.html` and
+  `_data/archive.yml`. Give each new document an `ms:` map (title, summary,
+  badge, issuer; optional sub) and each historic law `ms: { title, text }`;
+  anything missing falls back to English. Labels are under `ui:`.
 - Keep proper names in English: The LoL City, TLSRL, The Black House,
-  Proclamation of Sovereignty. BM text keeps the same roleplay wording
+  Proclamation of Sovereignty, The Landen Accord. BM text keeps the same roleplay wording
   ("dalam permainan sahaja", no real value, not a real government).
+- Write BM as standard Bahasa Melayu (DBP: PRPM / Kamus Dewan spelling and terms, the
+  register used on gov.my sites), not a word-for-word translation. House terms: the
+  language is "Bahasa Melayu"; the currency is "Dolar The LoL (TL$)" and the law
+  "Akta Dolar The LoL 2026"; "masa nyata" for live; "RALAT" for error; Minecraft items
+  in Malay (berlian, zamrud, jongkong emas, kotak shulker, trisula), with the English
+  item name in brackets in price lists; month names Mac, Mei, Ogo/Ogos, Okt, Dis.
 - Root site BM pages are under `/ms/` (see the root repo `_data/i18n.yml`);
   ISC BM pages are under `/isc/ms/`. Add new BM pages to the root `sitemap.xml`.
 
@@ -170,8 +205,8 @@ surface automatically on public pages via `loadActiveBanner()`.
 Check all related pages:
 
 - `systems/citizenship/index.html`
-- `systems/citizenship/apply.html`
-- `systems/citizenship/status.html`
+- `systems/citizenship/apply.html` (+ `ms/` copy, logic in `assets/js/citizenship-apply.js`)
+- `systems/citizenship/status.html` (+ `ms/` copy, logic in `assets/js/citizenship-status.js`)
 - `systems/dashboard/index.html`
 - `systems/id/registry.html`
 - `systems/id/id-card.html`

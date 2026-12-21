@@ -1,0 +1,36 @@
+{%- comment %} Page styles for systems/id/registry.html and its Bahasa Malaysia copy under ms/ (shared so the two never drift). {% endcomment -%}
+  <style>
+    /* ── PAGE-SPECIFIC: QUICK VERIFY RESULT CARD ── */
+    .result-card { border:1px solid var(--border-solid); background:var(--bg-3); overflow:hidden; }
+    .result-card-header { background:var(--bg-2); border-bottom:1px solid var(--border-solid); padding:24px 32px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+    .result-card-header-left { display:flex; flex-direction:column; gap:4px; }
+    .result-verified-badge { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.15em; text-transform:uppercase; margin-bottom:6px; }
+    .result-verified-badge.active    { color:var(--emerald-l); }
+    .result-verified-badge.revoked   { color:var(--red); }
+    .result-verified-badge.suspended { color:var(--gold); }
+    .result-verified-badge.not_found { color:var(--text-dim); }
+    .result-verified-dot { width:6px; height:6px; border-radius:50%; }
+    .result-verified-badge.active    .result-verified-dot { background:var(--emerald-l); animation:pulse 2s infinite; }
+    .result-verified-badge.revoked   .result-verified-dot { background:var(--red); }
+    .result-verified-badge.suspended .result-verified-dot { background:var(--gold); animation:pulse 2s infinite; }
+    .result-id-display { font-family:var(--font-mono); font-size:26px; letter-spacing:0.08em; color:#fff; }
+    .result-id-display .dim { color:var(--text-dim); }
+    .result-id-seq { color:var(--emerald-l); }
+    .result-grid { display:grid; grid-template-columns:1fr; border-top:1px solid var(--border-solid); }
+    .result-field { padding:28px 32px; border-bottom:1px solid var(--border-solid); }
+    .result-field-label { font-family:var(--font-mono); font-size:10px; letter-spacing:0.2em; color:var(--text-dim); text-transform:uppercase; margin-bottom:8px; }
+    .result-field-val { font-family:var(--font-body); font-size:15px; font-weight:500; color:#fff; }
+    .result-field-val.emerald { color:var(--emerald-l); }
+    .result-field-val.gold    { color:var(--gold); }
+    .result-field-val.red     { color:var(--red); }
+    .result-field-val.muted   { color:var(--text-muted); }
+    .result-privacy-note { padding:20px 32px; border-top:1px solid var(--border-solid); font-family:var(--font-mono); font-size:11px; line-height:1.6; color:var(--text-dim); }
+    .result-privacy-note strong { color:var(--text-mid); }
+    .result-footer { padding:16px 32px; border-top:1px solid var(--border-solid); background:var(--bg-2); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    .result-footer-note, .result-footer-ts { font-family:var(--font-mono); font-size:10px; letter-spacing:0.1em; color:var(--text-dim); }
+    /* page-top meta badges */
+    .page-top-inner { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+    .page-top-meta { display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
+    .meta-badge { font-family:var(--font-mono); font-size:10px; letter-spacing:0.15em; color:var(--text-dim); border:1px solid var(--border-solid); padding:6px 12px; }
+    .recent-item-name { display:none; } /* no personal data kept in session history anymore */
+  </style>

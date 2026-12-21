@@ -1,5 +1,7 @@
 ---
 # Built by Jekyll so the shared bars are in the HTML from the first paint.
+# Bahasa Malaysia edition: gov/ms/systems/citizenship/status.html (keep the two in step).
+alt_url: /gov/ms/systems/citizenship/status
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -9,6 +11,10 @@
   <title>Application Status — The Legend of Legiona</title>
   <link rel="icon" type="image/png" href="/gov/assets/images/logo.png" />
   <meta name="description" content="Check the status of your citizenship application for The Legend of Legiona on Kawaiisho.">
+  <link rel="canonical" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/status">
+  <link rel="alternate" hreflang="en" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/status">
+  <link rel="alternate" hreflang="ms" href="https://thelegendoflegiona.github.io/gov/ms/systems/citizenship/status">
+  <link rel="alternate" hreflang="x-default" href="https://thelegendoflegiona.github.io/gov/systems/citizenship/status">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style"
@@ -161,215 +167,7 @@
     </div>
   </footer>
 
-  <script>
-    const STATUS_CONFIG = {
-      approved: {
-        label: 'Approved', badgeClass: 'badge-approved', cardClass: 'status-approved',
-        message: `Your citizenship application has been <strong>approved</strong> by the Office of the President. You are now a recognised citizen of The Legend of Legiona for the current Kawaiisho: Season 3. Welcome — uphold your obligations and represent the nation with pride.`,
-        actions: [
-          { label: 'Read Your Rights & Obligations →', href: '/gov/systems/citizenship/#obligations', primary: true },
-          { label: 'View Citizenship Act', href: 'https://drive.google.com/file/d/1Wm2S_fShn2nM1zVSt51FC5neLia5VxOK/view?usp=drive_link', primary: false }
-        ]
-      },
-      rejected: {
-        label: 'Rejected', badgeClass: 'badge-rejected', cardClass: 'status-rejected',
-        message: `Your citizenship application has been <strong>rejected</strong> by the Office of the President. The Government's decision on all applications is final. If you believe this is an error, contact the Government via the method provided in your application. Do not resubmit without contacting us first.`,
-        actions: [{ label: '← Back to Citizenship Info', href: '/gov/systems/citizenship/', primary: false }]
-      },
-      pending: {
-        label: 'Pending Review', badgeClass: 'badge-pending', cardClass: 'status-pending',
-        message: `Your application has been <strong>received</strong> by the Office of the President and is awaiting review. No action is required from you at this time. Do not resubmit. You will be contacted once a decision has been made.`,
-        actions: [{ label: '← Back to Citizenship Info', href: '/gov/systems/citizenship/', primary: false }]
-      },
-      under_review: {
-        label: 'Under Review', badgeClass: 'badge-under_review', cardClass: 'status-under_review',
-        message: `Your application is <strong>actively being reviewed</strong> by the Office of the President. A decision is expected soon. No further action is required. You will be notified via your contact details once the review is complete.`,
-        actions: [{ label: '← Back to Citizenship Info', href: '/gov/systems/citizenship/', primary: false }]
-      },
-      not_found: {
-        label: 'Not Found', badgeClass: 'badge-not_found', cardClass: 'status-not_found',
-        message: `No application matching this reference number was found in the official registry. This may mean:<br><br>
-          &nbsp;&nbsp;· The reference number was entered incorrectly — check for typos<br>
-          &nbsp;&nbsp;· Your application has not yet been entered into the registry<br>
-          &nbsp;&nbsp;· The reference number does not exist<br><br>
-          If you submitted recently, allow some time before checking again.`,
-        actions: [
-          { label: 'Submit New Application →', href: '/gov/systems/citizenship/apply', primary: true },
-          { label: '← Citizenship Info', href: '/gov/systems/citizenship/', primary: false }
-        ]
-      }
-    };
-
-    (function () {
-      const params = new URLSearchParams(window.location.search);
-      const ref = params.get('ref');
-      if (ref) {
-        document.getElementById('refInput').value = ref.toUpperCase();
-        setTimeout(checkStatus, 300);
-      }
-    })();
-
-    function buildNisBlock(entry) {
-      if (entry.status === 'approved' && entry.thelol_id) {
-        const id = entry.thelol_id.toUpperCase();
-        return `
-          <div class="nis-block">
-            <div class="nis-block-header">
-              <span class="nis-block-header-dot"></span>
-              <span class="nis-block-header-label">THELOLGOV-NIS · National ID Issued</span>
-              <span class="nis-block-header-badge">ACTIVE</span>
-            </div>
-            <div class="nis-block-body">
-              <span class="nis-id-label">Your The LoL National ID Number</span>
-              <span class="nis-id-number">${id}</span>
-              <p class="nis-id-desc">This is your National Identification number for The Legend of Legiona. Use it to access your Digital ID Card and all linked government services including the TL$ Digital Wallet. First time opening your card: sign in with Google, then enter this ID once to link it to your account.</p>
-              <div class="nis-actions">
-                <a href="/gov/systems/id/id-card" class="nis-btn nis-btn-primary">View Digital ID Card →</a>
-                <a href="/gov/systems/id/registry?id=${encodeURIComponent(id)}" class="nis-btn nis-btn-ghost">Verify in Registry →</a>
-                <button class="nis-btn nis-copy-btn" onclick="copyNisId('${id}', this)">⧉ Copy ID</button>
-              </div>
-            </div>
-          </div>`;
-      }
-      if (entry.status === 'approved') {
-        return `
-          <div class="nis-pending">
-            <span class="nis-pending-icon">⏳</span>
-            <span class="nis-pending-text"><strong>National ID Pending Issuance —</strong> Your citizenship has been approved. The Black House will issue your The LoL National ID shortly. Check back here — your ID number will appear once issued.</span>
-          </div>`;
-      }
-      return '';
-    }
-
-    function copyNisId(id, btn) {
-      navigator.clipboard.writeText(id).then(() => {
-        btn.classList.add('copied'); btn.textContent = '✓ Copied!';
-        setTimeout(() => { btn.classList.remove('copied'); btn.textContent = '⧉ Copy ID'; }, 2400);
-      });
-    }
-
-    function renderResult(entry) {
-      const panel  = document.getElementById('resultPanel');
-      const config = STATUS_CONFIG[entry.status] || STATUS_CONFIG['not_found'];
-      const how    = document.getElementById('howSection');
-
-      if (entry.ref && entry.ref.match(/^THELOL-CTZN-\d{4}-\d{4}$/)) {
-        history.replaceState(null, '', `?ref=${encodeURIComponent(entry.ref)}`);
-      }
-      window.statsTrackEvent?.('status_checks');
-      if (entry.status && entry.status !== 'not_found') {
-        window.statsTrackEvent?.('status_result_' + entry.status);
-      }
-
-      const cells = [];
-      if (entry.ref)       cells.push({ lbl: 'Reference', val: entry.ref });
-      if (entry.ign)       cells.push({ lbl: 'IGN',       val: entry.ign });
-      if (entry.type)      cells.push({ lbl: 'Type',      val: entry.type === 'renew' ? 'Renewal' : 'New Application' });
-      if (entry.submitted) cells.push({ lbl: 'Submitted', val: entry.submitted });
-      if (entry.processed) cells.push({ lbl: 'Processed', val: entry.processed });
-      if (entry.era)       cells.push({ lbl: 'Era',       val: entry.era });
-
-      const metaHTML    = cells.length ? `<div class="result-meta-grid">${cells.map(c => `<div class="meta-cell"><span class="meta-lbl">${c.lbl}</span><span class="meta-val">${c.val}</span></div>`).join('')}</div>` : '';
-      const publicNote  = (entry.public_note || '').trim();
-      const noteHTML    = publicNote ? `<div class="result-public-note"><span class="note-lbl">Note from the Office of the President</span>${publicNote}</div>` : '';
-      const actionsHTML = config.actions.map(a => `<a href="${a.href}" class="action-btn ${a.primary ? 'action-btn-primary' : 'action-btn-ghost'}">${a.label}</a>`).join('');
-      const nisHTML     = buildNisBlock(entry);
-
-      const avatarHTML = entry.ign ? `
-            <div class="mc-avatar" id="statusAvatar" style="margin-right:14px;">
-              <img class="mc-avatar-img" alt="">
-              <span class="mc-avatar-ph">${(entry.ign||'?')[0]}</span>
-            </div>` : '';
-
-      panel.innerHTML = `
-        <div class="result-card ${config.cardClass}">
-          <div class="result-top">
-            <div style="display:flex; align-items:center;">
-              ${avatarHTML}
-              <div>
-                <div class="result-ref">${entry.ref || '—'}</div>
-                <div class="result-title">Citizenship Application</div>
-              </div>
-            </div>
-            <div class="status-badge ${config.badgeClass}">
-              <span class="dot"></span>${config.label}
-            </div>
-          </div>
-          <div class="result-body">
-            ${metaHTML}
-            <div class="result-message">${config.message}</div>
-            ${noteHTML}
-            ${nisHTML}
-            <div class="result-actions">
-              ${actionsHTML}
-              <button onclick="resetSearch()" class="action-btn action-btn-ghost">Check Another</button>
-            </div>
-          </div>
-        </div>`;
-
-      if (entry.ign) mcSetAvatar(document.getElementById('statusAvatar'), entry.ign, entry.platform || 'java');
-
-      panel.classList.add('show');
-      how.style.display = 'none';
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    async function checkStatus() {
-      const input = document.getElementById('refInput').value.trim().toUpperCase();
-      const btn   = document.getElementById('checkBtn');
-      const panel = document.getElementById('resultPanel');
-
-      if (!input) { document.getElementById('refInput').focus(); return; }
-
-      if (!input.match(/^THELOL-CTZN-\d{4}-\d{4}$/)) {
-        renderResult({ status: 'not_found', ref: input, public_note: 'The format entered does not match a valid reference number. Expected: THELOL-CTZN-YYYY-####' });
-        return;
-      }
-
-      btn.classList.add('loading'); btn.disabled = true;
-      panel.classList.remove('show');
-
-      let attempts = 0;
-      while (!window._fbReady && attempts < 40) { await new Promise(r => setTimeout(r, 100)); attempts++; }
-
-      if (!window._fbReady || !window._statusDB) {
-        renderResult({ status: 'not_found', ref: input, public_note: 'The status registry is currently unavailable. If you submitted recently, your application is being processed. Please try again shortly.' });
-        btn.classList.remove('loading'); btn.disabled = false;
-        return;
-      }
-
-      try {
-        const { doc, getDoc } = window._statusFire;
-        const snap = await getDoc(doc(window._statusDB, 'applications', input));
-        if (!snap.exists()) {
-          renderResult({ status: 'not_found', ref: input });
-        } else {
-          renderResult({ ...snap.data(), ref: input });
-        }
-      } catch (err) {
-        renderResult({ status: 'not_found', ref: input, public_note: 'A registry error occurred. Check your connection and try again.' });
-      }
-
-      btn.classList.remove('loading'); btn.disabled = false;
-    }
-
-    function resetSearch() {
-      const panel = document.getElementById('resultPanel');
-      const how   = document.getElementById('howSection');
-      history.replaceState(null, '', location.pathname);
-      panel.classList.remove('show'); panel.innerHTML = '';
-      how.style.display = '';
-      document.getElementById('refInput').value = '';
-      document.getElementById('refInput').focus();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    document.getElementById('refInput').addEventListener('input', function () {
-      const pos = this.selectionStart;
-      this.value = this.value.toUpperCase();
-      this.setSelectionRange(pos, pos);
-    });
-  </script>
+  <script src="/gov/assets/js/citizenship-status.js"></script>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.1/firebase-app.js";
