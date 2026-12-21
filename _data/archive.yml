@@ -83,6 +83,22 @@ documents:
     doc: 1C3eAlbyTtxETGJP2psf5BquD3fHS8crWD2pV-l6oTgY
     original: 1rjQXBMweG3WvYTgKFzQv7T7bS7-JnO_l
 
+  - ref: BH-2023-0001
+    type: proclamation
+    badge: Official Record
+    title: "Record of the 2023 General Election and the Return of Power to the People"
+    date: "15 May 2023"
+    issuer: The Black House
+    status: Historical
+    summary: "The first General Election (6–7 May 2023), won by UltraX2020 of PHRTL, and his announcement on 15 May 2023 dissolving the government and returning full power to the people. Quoted from the national log."
+    tags: "general election 2023 pilihan raya ultrax2020 phrtl result dissolution return of power rakyat record"
+    ms:
+      title: "Rekod Pilihan Raya Umum 2023 dan Pengembalian Kuasa kepada Rakyat"
+      sub: "Record of the 2023 General Election and the Return of Power to the People"
+      badge: "Rekod Rasmi"
+      summary: "Pilihan Raya Umum pertama (6–7 Mei 2023, dalam permainan), dimenangi oleh UltraX2020 daripada PHRTL, dan pengumuman beliau pada 15 Mei 2023 yang membubarkan kerajaan serta mengembalikan kuasa penuh kepada rakyat. Dipetik daripada log kebangsaan."
+    doc: 1EkWaVzgYEmRjxZD1InEQu7RmtsDDbwvkG9NLOLASC4k
+
   - ref: BH-2024-0001
     type: proclamation
     badge: Presidential Proclamation
@@ -190,6 +206,57 @@ documents:
     original: 1xB7xc6ru7ff-XTxjmIqQfQHx0wJ4Wz5zSwZKTTOekMY
     original_kind: gdoc
 
+  - ref: THELOLGOV-2026-0011
+    type: policy
+    badge: Act
+    title: "Elections Act 2026"
+    date: "21 Dec 2026"
+    issuer: Office of the Government
+    status: Awaiting signature
+    summary: "How a President is elected: when an election must be called, who may vote and stand, one citizen one vote, how results are announced, and a term that runs to the end of the Season."
+    tags: "elections act vote voting president candidate party general election term season democracy republic"
+    ms:
+      title: "Akta Pilihan Raya 2026"
+      sub: "Elections Act 2026"
+      badge: "Akta"
+      issuer: "Pejabat Kerajaan"
+      summary: "Cara Presiden dipilih (dalam permainan): bila pilihan raya mesti diadakan, siapa boleh mengundi dan bertanding, satu rakyat satu undi, cara keputusan diumumkan, dan tempoh jawatan hingga akhir Musim."
+    doc: 1ZGvhvcPEl-UOYV5bReLu9m6VsxBAfuqlMlBY-7I_MXs
+
+  - ref: THELOLGOV-2026-0013
+    type: policy
+    badge: Order
+    title: "Historic Laws Record & Continuation Order"
+    date: "21 Dec 2026"
+    issuer: Office of the Government
+    status: Awaiting signature
+    summary: "Records the eight laws announced in the national group in 2023–2024 and says which still apply: the Heritage Act fine, the Service Tax (non-citizens only) and the Transaction Log continue; the rest are historical."
+    tags: "historic laws continuation heritage act service tax transaction log mob farms road standard currencies 2023 2024"
+    ms:
+      title: "Rekod Undang-undang Bersejarah & Perintah Penerusan"
+      sub: "Historic Laws Record & Continuation Order"
+      badge: "Perintah"
+      issuer: "Pejabat Kerajaan"
+      summary: "Merekodkan lapan undang-undang yang diumumkan dalam kumpulan kebangsaan pada 2023–2024 dan menyatakan yang masih terpakai: denda Akta Warisan, Cukai Perkhidmatan (bukan rakyat sahaja) dan Log Transaksi diteruskan; selebihnya menjadi sejarah."
+    doc: 1uDv5qNGJS2fdBfROgETOaHYGuq5qigkFLO88gaPI5Kc
+
+  - ref: THELOLGOV-2026-0012
+    type: policy
+    badge: Transport Policy
+    title: "TLSRL Network Record & Transport Policy"
+    date: "21 Dec 2026"
+    issuer: Ministry of Transport
+    status: Awaiting signature
+    summary: "The Ministry of Transport's first policy: the official TLSRL facts (names, build dates, 4,800+ block route with 3,066 built, structures) and the basic rules for licensed operators, fares, safety and roads."
+    tags: "tlsrl railway transport policy ministry of transport tl railways east west railway line spawn length bridges tunnels operator licence"
+    ms:
+      title: "Rekod Rangkaian TLSRL & Dasar Pengangkutan"
+      sub: "TLSRL Network Record & Transport Policy"
+      badge: "Dasar Pengangkutan"
+      issuer: "Kementerian Pengangkutan"
+      summary: "Dasar pertama Kementerian Pengangkutan: fakta rasmi TLSRL (nama, tarikh pembinaan, laluan 4,800+ blok dengan 3,066 telah dibina, struktur) dan peraturan asas bagi pengendali berlesen, tambang, keselamatan dan jalan raya."
+    doc: 1hn7AAoMCeHF5pl_uXq_BsgXe0HUXvqm28KkdNr3yNlM
+
   - ref: THELOLGOV-2026-0008
     former: DOC-006; Article IV of THELOLGOV-2026-0004
     type: policy
@@ -260,6 +327,39 @@ documents:
       summary: "Menubuhkan secara rasmi Perbendaharaan yang mengurus TL$ di bawah Akta Dolar, menamakan Bendahari, menyenaraikan tugasnya dan menetapkan cara setiap semakan pasaran 30 hari direkodkan. Termasuk semakan susulan, kerana tiada semakan direkodkan sejak 2 Sep 2026."
     doc: 1QgFAsOLqTd7eM3laDOaFIqrQZWJE9KDuNU8G4OSYyDU
 
+  - ref: BH-2026-0004
+    type: decree
+    badge: Presidential Order
+    title: "Presidential Order: Departments of the Government"
+    date: "21 Dec 2026"
+    issuer: The Black House
+    status: Awaiting signature
+    summary: "Formally creates the eight government departments listed on the portal, from the ISC to the Treasury, sets out what each does and says who leads them. Heads are listed in the Office-holders sheet."
+    tags: "departments order ministries justice lore transport public works external relations communications treasury isc heads"
+    ms:
+      title: "Perintah Presiden: Jabatan-jabatan Kerajaan"
+      sub: "Presidential Order: Departments of the Government"
+      badge: "Perintah Presiden"
+      summary: "Menubuhkan secara rasmi lapan jabatan kerajaan yang disenaraikan di portal, daripada ISC hingga Perbendaharaan, menetapkan tugas setiap satu dan siapa yang mengetuainya. Ketua disenaraikan dalam helaian Pemegang Jawatan."
+    doc: 196EInA8081oFRGr4oPDHx3GWy5JrP7IHgundg1hQIZ4
+
+  - ref: THELOLGOV-2026-0010
+    type: decree
+    badge: Ordinance
+    title: "Justice & Offences Ordinance 2026"
+    date: "21 Dec 2026"
+    issuer: Office of the Government
+    status: Awaiting signature
+    summary: "Sets up the Council of Founders as the body that judges cases, gives the Office of National Justice its role, sets a fair process from report to appeal, and lists the national offences with their usual penalties."
+    tags: "justice offences ordinance council of founders court hearing appeal penalty griefing theft heritage harassment"
+    ms:
+      title: "Ordinan Keadilan & Kesalahan 2026"
+      sub: "Justice & Offences Ordinance 2026"
+      badge: "Ordinan"
+      issuer: "Pejabat Kerajaan"
+      summary: "Menubuhkan Majlis Pengasas sebagai badan yang mengadili kes, memberi peranan kepada Pejabat Keadilan Negara, menetapkan proses yang adil daripada laporan hingga rayuan, dan menyenaraikan kesalahan negara (dalam permainan) dengan penalti biasanya."
+    doc: 1BkFt1fdWdmPE2ZG0L96hDR6p5YMnKoCrVhzXgQxt_nU
+
   - ref: BH-2026-0002
     type: decree
     badge: Directive
@@ -293,6 +393,23 @@ documents:
       badge: "Perjanjian"
       summary: "Melantik The LoL sebagai pemaju Neverland Town bagi pihak Star Kiss dan Skyxion. Ia menetapkan kawasan pembangunan, susun atur sekurang-kurangnya 15 lot kediaman, tarikh akhir 31 Ogos 2026 dan dana pembangunan 20,000 KC."
     original: 1_m_KDoQHdXtijlSMoJB2w5htVRgN7NBT
+
+  - ref: NT/DEV/2026/001-R1
+    type: treaty
+    badge: Progress Report
+    title: "Neverland Town Development: Progress Report"
+    date: "21 Dec 2026"
+    issuer: Bureau of External Relations
+    status: Open
+    summary: "Checks the Neverland Town agreement against the national log. The 15-lot layout was due by 31 Aug 2026, but no completion, delay notice or extension is recorded. Lists the steps to close it out."
+    tags: "neverland town progress report agreement development lots deadline extension star kiss skyxion"
+    ms:
+      title: "Pembangunan Neverland Town: Laporan Kemajuan"
+      sub: "Neverland Town Development: Progress Report"
+      badge: "Laporan Kemajuan"
+      issuer: "Biro Hubungan Luar"
+      summary: "Menyemak perjanjian Neverland Town berbanding log kebangsaan. Susun atur 15 lot sepatutnya siap sebelum 31 Ogos 2026, tetapi tiada rekod siap, notis kelewatan atau lanjutan masa. Menyenaraikan langkah untuk menyelesaikannya."
+    doc: 1-EnM4ZlXC3OAJOYjYPnnnquL8SGGrWXSuVWY881gcLw
 
   - ref: THELOLGOV-2026-0007
     former: DOC-005; Article III of THELOLGOV-2026-0004
@@ -382,6 +499,39 @@ documents:
       summary: "Merekodkan bahawa T.L.I.O ditubuhkan semula sebagai Internal Security Control (ISC) pada 2 Mac 2026, dengan bidang kuasa ke atas Kawaiisho, dan kumpulannya dinamakan semula \"ISC - The LoL\" pada 7 Mac 2026."
     doc: 1jnfMHUQhTyX-gATUtbZ4IpmYOy-KdOtPF8-fD8zwrls
 
+  - ref: ISC-2026-0002
+    type: isc
+    badge: Standing Orders
+    title: "ISC Standing Orders"
+    date: "21 Dec 2026"
+    issuer: Internal Security Control
+    status: Awaiting signature
+    summary: "How the ISC works: in-game only, officer roles, clearance levels CL-1 to CL-F, the rules for Player files (in-game names only, yearly review) and what may ever be published on the Case Tracker."
+    tags: "isc standing orders officer roles clearance player files case tracker most wanted publish privacy"
+    ms:
+      title: "Perintah Tetap ISC"
+      sub: "ISC Standing Orders"
+      badge: "Perintah Tetap"
+      summary: "Cara ISC bekerja: dalam permainan sahaja, peranan pegawai, tahap kelulusan CL-1 hingga CL-F, peraturan Fail Pemain (nama dalam permainan sahaja, semakan tahunan) dan apa yang boleh diterbitkan di Penjejak Kes."
+    doc: 1lit62U9UxunBi2sh6cGwmHwXobEAkibn1NsN7eGLCd0
+
+  - ref: ISC-2026-0003
+    former: LOG-030-EQA
+    type: isc
+    badge: Directive
+    title: "Directive: Eternal Equality"
+    date: "21 Dec 2026"
+    issuer: Internal Security Control
+    status: Awaiting signature
+    summary: "The directive behind the ISC board's LOG-030-EQA entry: the ISC watches for in-game abuse of office and reports it to the full Council of Founders, protecting the egalitarian model since 15 May 2023."
+    tags: "eternal equality directive egalitarian model abuse of office isc council of founders"
+    ms:
+      title: "Arahan: Kesaksamaan Abadi"
+      sub: "Directive: Eternal Equality"
+      badge: "Arahan"
+      summary: "Arahan di sebalik entri LOG-030-EQA papan ISC: ISC memantau salah guna jawatan dalam permainan dan melaporkannya kepada Majlis Pengasas penuh, bagi melindungi model kesaksamaan sejak 15 Mei 2023."
+    doc: 1Ann15qN0pLQA-L4kXUGkMJ6pjRyKuJdkBBvzF5XmQ2Y
+
 historic:
   - { ref: "LOG-2023-03-09", date: "9 Mar 2023", title: "Heritage Act 2023", text: "Taking, stealing, damaging or moving anything from a heritage site costs 2 netherite ingots.", tags: "heritage act site netherite fine 2023", ms: { title: "Akta Warisan 2023", text: "Mengambil, mencuri, merosakkan atau memindahkan apa-apa dari tapak warisan dikenakan denda 2 jongkong netherite." } }
   - { ref: "LOG-2023-04-21", date: "21 Apr 2023", title: "No mob farms in the city", text: "No iron, trident, creeper or other mob farms within 500 blocks of The LoL City.", tags: "mob farm ban iron trident creeper city 500 blocks 2023", ms: { title: "Tiada ladang mob di bandar", text: "Tiada ladang besi, trisula, creeper atau ladang mob lain dalam lingkungan 500 blok dari The LoL City." } }
@@ -419,7 +569,7 @@ ui:
     source: Source
     national_log: National log
     historic_badge: Historic Law
-    historic_note: Laws announced in the founding group and kept in its log. They were never issued as separate signed documents, so there is no file to open.
+    historic_note: Laws announced in the founding group and kept in its log. They were never issued as separate signed documents, so there is no file to open. Their wording and current status are recorded in THELOLGOV-2026-0013.
     no_results: No documents found
     no_results_sub: Try adjusting your search or filter.
   ms:
@@ -439,7 +589,7 @@ ui:
     source: Sumber
     national_log: Log kebangsaan
     historic_badge: Undang-undang Bersejarah
-    historic_note: Undang-undang yang diumumkan dalam kumpulan pengasas dan disimpan dalam lognya. Ia tidak pernah dikeluarkan sebagai dokumen bertandatangan yang berasingan, jadi tiada fail untuk dibuka.
+    historic_note: Undang-undang yang diumumkan dalam kumpulan pengasas dan disimpan dalam lognya. Ia tidak pernah dikeluarkan sebagai dokumen bertandatangan yang berasingan, jadi tiada fail untuk dibuka. Teks dan status semasanya direkodkan dalam THELOLGOV-2026-0013.
     no_results: Tiada dokumen ditemui
     no_results_sub: Cuba ubah carian atau penapis anda.
     tbd: Belum ditetapkan
@@ -450,3 +600,4 @@ ui:
       "Declassified": Dinyahklasifikasikan
       "Pending upload": Menunggu muat naik
       "Awaiting signature": Menunggu tandatangan
+      "Open": Terbuka
