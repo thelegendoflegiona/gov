@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Admin console (systems/dashboard): no text under 11px (was 7–10px), red
+  and green status text now pass WCAG AA contrast, bigger tap targets, and a
+  phone layout (tables become cards, full-screen review modal, stacked forms).
 - Expanded project README with /isc/ file map, Discord webhook note, pAIz CDN
   reference, GitHub repo URL, and ISC maintenance note.
 - Added Discord webhook and serviceAccountKey security rules to SECURITY.md.
