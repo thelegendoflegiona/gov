@@ -83,6 +83,40 @@ documents:
     doc: 1C3eAlbyTtxETGJP2psf5BquD3fHS8crWD2pV-l6oTgY
     original: 1rjQXBMweG3WvYTgKFzQv7T7bS7-JnO_l
 
+  - ref: BH-2024-0001
+    type: proclamation
+    badge: Presidential Proclamation
+    title: "Presidential Proclamation: The LoL Becomes a Republic"
+    date: "9 Jun 2024"
+    issuer: The Black House
+    status: In force
+    summary: "On 9 June 2024 the President announced: \"Mulai hari ini, The LoL akan mengamalkan sistem Republic.\" This written record, made from the national log, sets out the background, from the 2023 General Election to the Republic."
+    tags: "republic proclamation 2024 president black house election phrtl democracy"
+    ms:
+      title: "Proklamasi Presiden: The LoL Menjadi Republik"
+      sub: "Presidential Proclamation: The LoL Becomes a Republic"
+      badge: "Proklamasi Presiden"
+      issuer: "The Black House"
+      summary: "Pada 9 Jun 2024 Presiden mengumumkan: \"Mulai hari ini, The LoL akan mengamalkan sistem Republic.\" Rekod bertulis ini, dibuat daripada log kebangsaan, menerangkan latar belakangnya, daripada Pilihan Raya Umum 2023 hingga menjadi Republik."
+    doc: 159NtY8rya3cJI7aE49YPpewRI5M2WKH4Z8PrgG1ZeUU
+
+  - ref: BH-2026-0003
+    type: proclamation
+    badge: Presidential Proclamation
+    title: "Presidential Proclamation: The LoL in Kawaiisho: Season 3"
+    date: "21 Dec 2026"
+    issuer: The Black House
+    status: Awaiting signature
+    summary: "Records The LoL's move to Kawaiisho: Season 3 on 15 August 2026, keeps every law in force in the new world, and opens the seasonal citizenship renewal that the Citizenship Act requires."
+    tags: "season 3 kawaiisho proclamation era altaer skyxion renewal citizenship 2026"
+    ms:
+      title: "Proklamasi Presiden: The LoL dalam Kawaiisho: Season 3"
+      sub: "Presidential Proclamation: The LoL in Kawaiisho: Season 3"
+      badge: "Proklamasi Presiden"
+      issuer: "The Black House"
+      summary: "Merekodkan perpindahan The LoL ke Kawaiisho: Season 3 pada 15 Ogos 2026, mengekalkan semua undang-undang di dunia baharu, dan membuka pembaharuan kewarganegaraan bermusim seperti yang dikehendaki oleh Akta Kewarganegaraan."
+    doc: 17k_ROAkjoeBf5vvBtY8OKqsbKxnwkKuExs2BQwsQHls
+
   - ref: THELOLGOV-2026-0001
     former: THELOLGOV-29-03-2026-0001 (DOC-007)
     type: policy
@@ -156,6 +190,24 @@ documents:
     original: 1xB7xc6ru7ff-XTxjmIqQfQHx0wJ4Wz5zSwZKTTOekMY
     original_kind: gdoc
 
+  - ref: THELOLGOV-2026-0008
+    former: DOC-006; Article IV of THELOLGOV-2026-0004
+    type: policy
+    badge: Doctrine
+    title: "Doctrine of Neutrality & Diplomacy"
+    date: "31 Mar 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "The LoL is a neutral nation that offers friendship and trade to all. Neutrality holds only while no one attacks The LoL or its territories, and only the President can declare that it has been broken. First enacted as Article IV of the Policy Framework; standalone text written 21 Dec 2026."
+    tags: "neutrality doctrine diplomacy foreign policy peace friendship security condition kawaiisho"
+    ms:
+      title: "Doktrin Berkecuali & Diplomasi"
+      sub: "Doctrine of Neutrality & Diplomacy"
+      badge: "Doktrin"
+      issuer: "Pejabat Kerajaan"
+      summary: "The LoL ialah negara berkecuali yang menawarkan persahabatan dan perdagangan kepada semua. Sikap berkecuali kekal selagi tiada pihak menyerang The LoL atau wilayahnya, dan hanya Presiden boleh mengisytiharkan bahawa ia telah dilanggar. Mula digubal sebagai Perkara IV Rangka Kerja Dasar; teks tersendiri ditulis pada 21 Dis 2026."
+    doc: 1bSKFsamq-h8E9ylZPbgimoNEFUZVdqWQs0SYjxyGj2Q
+
   - ref: THELOLGOV-2026-0002
     former: THELOLGOV-29-03-2026-0002 (DOC-009)
     type: decree
@@ -191,6 +243,23 @@ documents:
     doc: 1vfFb4PLfEoI4Fv4IIDuhkwu4TxayWJsZMDvAtm168Lc
     original: 1FWhszOQK_HYUcogRL8qlrnHm0DRcGDkm
 
+  - ref: THELOLGOV-2026-0009
+    type: decree
+    badge: Ordinance
+    title: "Treasury Ordinance 2026"
+    date: "21 Dec 2026"
+    issuer: Office of the Government
+    status: Awaiting signature
+    summary: "Formally sets up the Treasury that runs TL$ under the Dollar Act, names the Treasurer, lists its duties and sets out how each 30-day market review is recorded. Includes a catch-up review, because none has been recorded since 2 Sep 2026."
+    tags: "treasury ordinance treasurer tl$ dollar market review rate history peg price list 2026"
+    ms:
+      title: "Ordinan Perbendaharaan 2026"
+      sub: "Treasury Ordinance 2026"
+      badge: "Ordinan"
+      issuer: "Pejabat Kerajaan"
+      summary: "Menubuhkan secara rasmi Perbendaharaan yang mengurus TL$ di bawah Akta Dolar, menamakan Bendahari, menyenaraikan tugasnya dan menetapkan cara setiap semakan pasaran 30 hari direkodkan. Termasuk semakan susulan, kerana tiada semakan direkodkan sejak 2 Sep 2026."
+    doc: 1QgFAsOLqTd7eM3laDOaFIqrQZWJE9KDuNU8G4OSYyDU
+
   - ref: BH-2026-0002
     type: decree
     badge: Directive
@@ -206,20 +275,6 @@ documents:
       summary: "Menetapkan nama rasmi negara: \"The Legend of Legiona\" secara penuh dan \"The LoL\" secara ringkas. Singkatan \"LoL\" sahaja tidak dibenarkan."
     doc: 1jlPkNpQbzFdTmwlpZWWUuyZSqT4gbb2W9yczW32Rb8U
     original: 1mw-Mzgnq3h0ZgdO2jyUSAf-VgXtl96OL
-
-  - ref: DOC-006
-    type: decree
-    badge: Doctrine
-    title: "Doctrine of Neutrality & Diplomacy"
-    date: "TBD"
-    status: Pending upload
-    summary: "The LoL's official stance on relations with other nations in the Skyxion world: peaceful neutrality, and when that neutrality may be set aside. Summarised in the Policy Framework."
-    tags: "neutrality doctrine diplomacy foreign policy peace skyxion"
-    ms:
-      title: "Doktrin Berkecuali & Diplomasi"
-      badge: "Doktrin"
-      summary: "Pendirian rasmi The LoL tentang hubungan dengan negara lain di dunia Skyxion: berkecuali secara aman, dan bila sikap berkecuali itu boleh diketepikan. Diringkaskan dalam Rangka Kerja Dasar."
-    pending: true
 
   - ref: NT/DEV/2026/001
     type: treaty
@@ -239,18 +294,23 @@ documents:
       summary: "Melantik The LoL sebagai pemaju Neverland Town bagi pihak Star Kiss dan Skyxion. Ia menetapkan kawasan pembangunan, susun atur sekurang-kurangnya 15 lot kediaman, tarikh akhir 31 Ogos 2026 dan dana pembangunan 20,000 KC."
     original: 1_m_KDoQHdXtijlSMoJB2w5htVRgN7NBT
 
-  - ref: DOC-005
+  - ref: THELOLGOV-2026-0007
+    former: DOC-005; Article III of THELOLGOV-2026-0004
     type: treaty
     badge: Accord
     title: "The Landen Accord"
-    date: "2026"
-    status: Pending upload
-    summary: "Makes Landen a Special Administrative Territory (SAT) of The LoL, with local self-government for ikanuwu and ImanHafizz."
-    tags: "landen accord territory sat special administrative ikanuwu imanhafizz treaty"
+    date: "31 Mar 2026"
+    issuer: Office of the Government
+    status: In force
+    summary: "Makes Landen a Special Administrative Territory (SAT) of The LoL, with local self-government for its Governors ikanuwu and ImanHafizz. National law and ISC security rules still apply there. First enacted as Article III of the Policy Framework; standalone text written 21 Dec 2026."
+    tags: "landen accord territory sat special administrative ikanuwu imanhafizz governors autonomy treaty 2026"
     ms:
+      title: "Perjanjian Landen"
+      sub: "The Landen Accord"
       badge: "Perjanjian"
-      summary: "Menjadikan Landen sebuah Wilayah Pentadbiran Khas (SAT) The LoL, dengan kerajaan sendiri tempatan bagi ikanuwu dan ImanHafizz."
-    pending: true
+      issuer: "Pejabat Kerajaan"
+      summary: "Menjadikan Landen sebuah Wilayah Pentadbiran Khas (SAT) The LoL, dengan pentadbiran sendiri tempatan bagi Gabenornya, ikanuwu dan ImanHafizz. Undang-undang negara dan peraturan keselamatan ISC tetap terpakai di sana. Mula digubal sebagai Perkara III Rangka Kerja Dasar; teks tersendiri ditulis pada 21 Dis 2026."
+    doc: 19BIpDOgCFQsHqgCNLIywLsjrBbo-TsZxebRe_z5OY5I
 
 # Laws recorded in the founding group's own log (exported 20 Dec 2026).
 # Same list as /about/ "From the national log" on the root site
@@ -389,3 +449,4 @@ ui:
       "Closed": Ditutup
       "Declassified": Dinyahklasifikasikan
       "Pending upload": Menunggu muat naik
+      "Awaiting signature": Menunggu tandatangan
